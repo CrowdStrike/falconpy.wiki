@@ -1,5 +1,5 @@
 # Using the Sample Uploads service collection
-![Uber class only](image/uber-only.png)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-X-red.svg)
 ## Table of Contents
 | API Function | Description |
 | :--- | :--- |
@@ -78,11 +78,14 @@ BODY = {
     'Body Payload': 'See body description above'
 }
 
+FILENAME = 'testfile.jpg'
+PAYLOAD = open(FILENAME, 'rb').read()
+
 HEADERS = {
     'X-CS-USERUUID': 'string'
 }
 
-response = falcon.command('UploadSampleV3', parameters=PARAMS, body=BODY, data=PAYLOAD, headers=HEADERS)
+response = falcon.command('UploadSampleV3', parameters=PARAMS, body=BODY, data=PAYLOAD, file_name=FILENAME, content_type='application/octet-stream', headers=HEADERS)
 print(response)
 falcon.deauthenticate()
 ```
