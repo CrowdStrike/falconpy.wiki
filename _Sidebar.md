@@ -5,7 +5,7 @@
     + [Authenticating](Authenticating-to-the-API)
     + [Service Class usage basics](Basic-Service-Class-usage)
     + [Uber Class usage basics](Basic-Uber-Class-usage)
-    * [Samples Collection](../tree/main/samples)
+    * [Code samples](../tree/main/samples)
 * __API Operations__
     + [Alphabetical listing](All-Operations)
     + [Operations by Collection](Operations-by-Collection)
