@@ -45,5 +45,4 @@
     + [User Management](User-Management)
     + [Zero Trust Assessment](Zero-Trust-Assessment)
 
-
 ![CrowdStrike Falcon](https://raw.githubusercontent.com/CrowdStrike/falconpy/main/docs/asset/csfalcon.png)
