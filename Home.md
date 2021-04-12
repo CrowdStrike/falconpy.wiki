@@ -87,6 +87,7 @@ Additionally, code samples are added to the project as the are developed.
 ## CrowdStrike FalconPy is completely _free_
 This is free and unencumbered software released into the public domain.
 &nbsp;&nbsp;&nbsp;  ![PyPI - License](https://img.shields.io/pypi/l/crowdstrike-falconpy)
+
 Anyone is free to copy, modify, publish, use, compile, sell, or
 distribute this software, either in source code form or as a compiled
 binary, for any purpose, commercial or non-commercial, and by any
