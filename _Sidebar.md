@@ -44,4 +44,4 @@
     + [Spotlight Vulnerabilities](Spotlight-Vulnerabilities)
     + [User Management](User-Management)
     + [Zero Trust Assessment](Zero-Trust-Assessment)
-![CrowdStrike Falcon](../main/docs/asset/cs-logo.png)
+![CrowdStrike Falcon](https://github.com/CrowdStrike/falconpy/main/docs/asset/csfalcon.png)
