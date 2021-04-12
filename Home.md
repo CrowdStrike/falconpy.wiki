@@ -47,7 +47,7 @@ There are currently 24 service classes defined that provide an interface to indi
 | [Real Time Response Admin](real-time-response-admin) | CrowdStrike Real Time Response (RTR) Administration API |
 | [Sample Uploads](sample-uploads) | CrowdStrike Sample Uploads API |
 | [Sensor Download](sensor-download) | CrowdStrike Sensor Download API |
-| [Sensor Update Policy](sensor-update-policy) | CrowdStrike Sensor Policy Management API |
+| [Sensor Update Policy](sensor-update-policies) | CrowdStrike Sensor Policy Management API |
 | [Spotlight Vulnerabilities](spotlight-vulnerabilities) | CrowdStrike Spotlight API |
 | [User Management](user-management) | CrowdStrike User and Roles API |
 

@@ -39,7 +39,7 @@
     + [Real Time Response Admin](Real-Time-Response-Admin)
     + [Sample Uploads](Sample-Uploads)
     + [Sensor Download](Sensor-Download)
-    + [Sensor Update Policy](Sensor-Update-Policy)
+    + [Sensor Update Policy](Sensor-Update-Policies)
     + [Sensor Visibility Exclusions](Sensor-Visibility-Exclusions)
     + [Spotlight Vulnerabilities](Spotlight-Vulnerabilities)
     + [User Management](User-Management)
