@@ -80,7 +80,9 @@ For more detailed examples, please review the service collection wiki pages and 
 If you still have questions, feel free to reach out to us on the [discussion board](../discussions).
 + [Basic Service Class usage](Basic-Service-Class-Usage)
 + [Basic Uber Class usage](Basic-Uber-Class-usage)
-- [Samples Collection](../tree/main/samples)
+
+Additionally, code samples are added to the project as the are developed.
+- [Code samples](../tree/main/samples)
 
 ## CrowdStrike FalconPy is completely _free_
 ![PyPI - License](https://img.shields.io/pypi/l/crowdstrike-falconpy)
