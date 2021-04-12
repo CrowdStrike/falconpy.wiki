@@ -84,8 +84,7 @@ If you still have questions, feel free to reach out to us on the [discussion boa
 Additionally, code samples are added to the project as the are developed.
 - [Code samples](../tree/main/samples)
 
-## CrowdStrike FalconPy is completely _free_
-![PyPI - License](https://img.shields.io/pypi/l/crowdstrike-falconpy)
+## CrowdStrike FalconPy is completely _free_  ![PyPI - License](https://img.shields.io/pypi/l/crowdstrike-falconpy?style=for-the-badge)
 
 This is free and unencumbered software released into the public domain.
 
