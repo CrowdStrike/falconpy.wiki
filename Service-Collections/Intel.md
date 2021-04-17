@@ -1,7 +1,9 @@
 ![CrowdStrike Falcon](https://raw.githubusercontent.com/CrowdStrike/falconpy/main/docs/asset/cs-logo.png)
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
+
 # Using the Intel service collection
 ![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+
 ## Table of Contents
 | API Function | Description |
 | :--- | :--- |
@@ -19,11 +21,14 @@
 | [QueryIntelIndicatorIds](#queryintelindicatorids) | Get indicators IDs that match provided FQL filters. |
 | [QueryIntelReportIds](#queryintelreportids) | Get report IDs that match provided FQL filters. |
 | [QueryIntelRuleIds](#queryintelruleids) | Search for rule IDs that match provided filter criteria. |
+
+
 ### QueryIntelActorEntities
 Get info about actors that match provided FQL filters.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -33,8 +38,11 @@ Get info about actors that match provided FQL filters.
 | | __filter__ | query | _string_ | Filter your query by specifying FQL filter parameters. Filter parameters include:  actors, actors.id, actors.name, actors.slug, actors.url, created_date, description, id, last_modified_date, motivations, motivations.id, motivations.slug, motivations.value, name, name.raw, short_description, slug, sub_type, sub_type.id, sub_type.name, sub_type.slug, tags, tags.id, tags.slug, tags.value, target_countries, target_countries.id, target_countries.slug, target_countries.value, target_industries, target_industries.id, target_industries.slug, target_industries.value, type, type.id, type.name, type.slug, url. |
 | | __q__ | query | _string_ | Perform a generic substring search across all fields. |
 | | __fields__ | query | array (_string_) | The fields to return, or a predefined set of fields in the form of the collection name surrounded by two underscores like:  __<collection>__.  Ex: slug __full__.  Defaults to __basic__. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -59,7 +67,9 @@ response = falcon.QueryIntelActorEntities(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -85,11 +95,13 @@ response = falcon.command('QueryIntelActorEntities', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### QueryIntelIndicatorEntities
 Get info about indicators that match provided FQL filters.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -99,8 +111,11 @@ Get info about indicators that match provided FQL filters.
 | | __filter__ | query | _string_ | Filter your query by specifying FQL filter parameters. Filter parameters include:  _marker, actors, deleted, domain_types, id, indicator, ip_address_types, kill_chains, labels, labels.created_on, labels.last_valid_on, labels.name, last_updated, malicious_confidence, malware_families, published_date, reports, targets, threat_types, type, vulnerabilities. |
 | | __q__ | query | _string_ | Perform a generic substring search across all fields. |
 | | __include_deleted__ | query | _boolean_ | If true, include both published and deleted indicators in the response. Defaults to false. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -122,7 +137,9 @@ response = falcon.QueryIntelIndicatorEntities(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -145,11 +162,13 @@ response = falcon.command('QueryIntelIndicatorEntities', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### QueryIntelReportEntities
 Get info about reports that match provided FQL filters.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -159,8 +178,11 @@ Get info about reports that match provided FQL filters.
 | | __filter__ | query | _string_ | Filter your query by specifying FQL filter parameters. Filter parameters include:  actors, actors.id, actors.name, actors.slug, actors.url, created_date, description, id, last_modified_date, motivations, motivations.id, motivations.slug, motivations.value, name, name.raw, short_description, slug, sub_type, sub_type.id, sub_type.name, sub_type.slug, tags, tags.id, tags.slug, tags.value, target_countries, target_countries.id, target_countries.slug, target_countries.value, target_industries, target_industries.id, target_industries.slug, target_industries.value, type, type.id, type.name, type.slug, url. |
 | | __q__ | query | _string_ | Perform a generic substring search across all fields. |
 | | __fields__ | query | array (_string_) | The fields to return, or a predefined set of fields in the form of the collection name surrounded by two underscores like:  __<collection>__.  Ex: slug __full__.  Defaults to __basic__. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -185,7 +207,9 @@ response = falcon.QueryIntelReportEntities(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -211,18 +235,23 @@ response = falcon.command('QueryIntelReportEntities', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### GetIntelActorEntities
 Retrieve specific actors using their actor IDs.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The IDs of the actors you want to retrieve. |
 | | __fields__ | query | array (_string_) | The fields to return, or a predefined set of fields in the form of the collection name surrounded by two underscores like:  __<collection>__.  Ex: slug __full__.  Defaults to __basic__. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -244,7 +273,9 @@ response = falcon.GetIntelActorEntities(parameters=PARAMS, ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -267,18 +298,23 @@ response = falcon.command('GetIntelActorEntities', parameters=PARAMS, ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### GetIntelIndicatorEntities
 Retrieve specific indicators using their indicator IDs.
 
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __body__ | body | _string_ 
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -295,7 +331,9 @@ response = falcon.GetIntelIndicatorEntities(body=BODY)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -313,17 +351,22 @@ response = falcon.command('GetIntelIndicatorEntities', body=BODY)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### GetIntelReportPDF
 Return a Report PDF attachment
 
 #### Content-Type
 - Produces: _application/octet-stream_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __id__ | query | _string_ | The ID of the report you want to download as a PDF. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -340,7 +383,9 @@ response = falcon.GetIntelReportPDF(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -358,18 +403,23 @@ response = falcon.command('GetIntelReportPDF', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### GetIntelReportEntities
 Retrieve specific reports using their report IDs.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The IDs of the reports you want to retrieve. |
 | | __fields__ | query | array (_string_) | The fields to return, or a predefined set of fields in the form of the collection name surrounded by two underscores like:  __<collection>__.  Ex: slug __full__.  Defaults to __basic__. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -391,7 +441,9 @@ response = falcon.GetIntelReportEntities(parameters=PARAMS, ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -414,19 +466,24 @@ response = falcon.command('GetIntelReportEntities', parameters=PARAMS, ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### GetIntelRuleFile
 Download earlier rule sets.
 
 #### Content-Type
 - Produces: _application/zip_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | | __Accept__ | header | _string_ | Choose the format you want the rule set in. |
 | :white_check_mark: | __id__ | query | _integer_ | The ID of the rule set. |
 | | __format__ | query | _string_ | Choose the format you want the rule set in. Valid formats are zip and gzip. Defaults to zip. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -448,7 +505,9 @@ response = falcon.GetIntelRuleFile(parameters=PARAMS, headers=HEADERS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -471,19 +530,24 @@ response = falcon.command('GetIntelRuleFile', parameters=PARAMS, headers=HEADERS
 print(response)
 falcon.deauthenticate()
 ```
+
 ### GetLatestIntelRuleFile
 Download the latest rule set.
 
 #### Content-Type
 - Produces: _application/zip_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | | __Accept__ | header | _string_ | Choose the format you want the rule set in. |
 | :white_check_mark: | __type__ | query | _string_ | The rule news report type. Accepted values:  snort-suricata-master  snort-suricata-update  snort-suricata-changelog  yara-master  yara-update  yara-changelog  common-event-format  netwitness |
 | | __format__ | query | _string_ | Choose the format you want the rule set in. Valid formats are zip and gzip. Defaults to zip. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -505,7 +569,9 @@ response = falcon.GetLatestIntelRuleFile(parameters=PARAMS, headers=HEADERS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -528,17 +594,22 @@ response = falcon.command('GetLatestIntelRuleFile', parameters=PARAMS, headers=H
 print(response)
 falcon.deauthenticate()
 ```
+
 ### GetIntelRuleEntities
 Retrieve details for rule sets for the specified ids.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The ids of rules to return. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -553,7 +624,9 @@ response = falcon.GetIntelRuleEntities(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -569,11 +642,13 @@ response = falcon.command('GetIntelRuleEntities', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### QueryIntelActorIds
 Get actor IDs that match provided FQL filters.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -582,8 +657,11 @@ Get actor IDs that match provided FQL filters.
 | | __sort__ | query | _string_ | Order fields in ascending or descending order.  Ex: created_date|asc. |
 | | __filter__ | query | _string_ | Filter your query by specifying FQL filter parameters. Filter parameters include:  actors, actors.id, actors.name, actors.slug, actors.url, created_date, description, id, last_modified_date, motivations, motivations.id, motivations.slug, motivations.value, name, name.raw, short_description, slug, sub_type, sub_type.id, sub_type.name, sub_type.slug, tags, tags.id, tags.slug, tags.value, target_countries, target_countries.id, target_countries.slug, target_countries.value, target_industries, target_industries.id, target_industries.slug, target_industries.value, type, type.id, type.name, type.slug, url. |
 | | __q__ | query | _string_ | Perform a generic substring search across all fields. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -604,7 +682,9 @@ response = falcon.QueryIntelActorIds(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -626,11 +706,13 @@ response = falcon.command('QueryIntelActorIds', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### QueryIntelIndicatorIds
 Get indicators IDs that match provided FQL filters.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -640,8 +722,11 @@ Get indicators IDs that match provided FQL filters.
 | | __filter__ | query | _string_ | Filter your query by specifying FQL filter parameters. Filter parameters include:  _marker, actors, deleted, domain_types, id, indicator, ip_address_types, kill_chains, labels, labels.created_on, labels.last_valid_on, labels.name, last_updated, malicious_confidence, malware_families, published_date, reports, targets, threat_types, type, vulnerabilities. |
 | | __q__ | query | _string_ | Perform a generic substring search across all fields. |
 | | __include_deleted__ | query | _boolean_ | If true, include both published and deleted indicators in the response. Defaults to false. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -663,7 +748,9 @@ response = falcon.QueryIntelIndicatorIds(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -686,11 +773,13 @@ response = falcon.command('QueryIntelIndicatorIds', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### QueryIntelReportIds
 Get report IDs that match provided FQL filters.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -699,8 +788,11 @@ Get report IDs that match provided FQL filters.
 | | __sort__ | query | _string_ | Order fields in ascending or descending order.  Ex: created_date|asc. |
 | | __filter__ | query | _string_ | Filter your query by specifying FQL filter parameters. Filter parameters include:  actors, actors.id, actors.name, actors.slug, actors.url, created_date, description, id, last_modified_date, motivations, motivations.id, motivations.slug, motivations.value, name, name.raw, short_description, slug, sub_type, sub_type.id, sub_type.name, sub_type.slug, tags, tags.id, tags.slug, tags.value, target_countries, target_countries.id, target_countries.slug, target_countries.value, target_industries, target_industries.id, target_industries.slug, target_industries.value, type, type.id, type.name, type.slug, url. |
 | | __q__ | query | _string_ | Perform a generic substring search across all fields. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -721,7 +813,9 @@ response = falcon.QueryIntelReportIds(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -743,11 +837,13 @@ response = falcon.command('QueryIntelReportIds', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### QueryIntelRuleIds
 Search for rule IDs that match provided filter criteria.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -761,8 +857,11 @@ Search for rule IDs that match provided filter criteria.
 | | __min_created_date__ | query | _integer_ | Filter results to those created on or after a certain date. |
 | | __max_created_date__ | query | _string_ | Filter results to those created on or before a certain date. |
 | | __q__ | query | _string_ | Perform a generic substring search across all fields. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import intel as FalconIntel
 
@@ -797,7 +896,9 @@ response = falcon.QueryIntelRuleIds(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -833,3 +934,4 @@ response = falcon.command('QueryIntelRuleIds', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+

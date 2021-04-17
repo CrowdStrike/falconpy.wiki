@@ -1,7 +1,9 @@
 ![CrowdStrike Falcon](https://raw.githubusercontent.com/CrowdStrike/falconpy/main/docs/asset/cs-logo.png)
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
+
 # Using the Firewall Management service collection
 ![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+
 ## Table of Contents
 | API Function | Description |
 | :--- | :--- |
@@ -25,17 +27,23 @@
 | [query_policy_rules](#query_policy_rules) | Find all firewall rule IDs matching the query with filter, and return them in precedence order |
 | [query_rule_groups](#query_rule_groups) | Find all rule group IDs matching the query with filter |
 | [query_rules](#query_rules) | Find all rule IDs matching the query with filter |
+
+
 ### aggregate_events
 Aggregate events for customer
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __body__ | body | _string_ | Query criteria and settings |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -52,7 +60,9 @@ response = falcon.aggregate_events(body=BODY)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -70,17 +80,22 @@ response = falcon.command('aggregate-events', body=BODY)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### aggregate_policy_rules
 Aggregate rules within a policy for customer
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __body__ | body | _string_ | Query criteria and settings |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -97,7 +112,9 @@ response = falcon.aggregate_policy_rules(body=BODY)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -115,17 +132,22 @@ response = falcon.command('aggregate-policy-rules', body=BODY)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### aggregate_rule_groups
 Aggregate rule groups for customer
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __body__ | body | _string_ | Query criteria and settings |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -142,7 +164,9 @@ response = falcon.aggregate_rule_groups(body=BODY)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -160,17 +184,22 @@ response = falcon.command('aggregate-rule-groups', body=BODY)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### aggregate_rules
 Aggregate rules for customer
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __body__ | body | _string_ | Query criteria and settings |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -187,7 +216,9 @@ response = falcon.aggregate_rules(body=BODY)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -205,17 +236,22 @@ response = falcon.command('aggregate-rules', body=BODY)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### get_events
 Get events entities by ID and optionally version
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The events to retrieve, identified by ID |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -230,7 +266,9 @@ response = falcon.get_events(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -246,17 +284,22 @@ response = falcon.command('get-events', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### get_firewall_fields
 Get the firewall field specifications by ID
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The IDs of the rule types to retrieve |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -271,7 +314,9 @@ response = falcon.get_firewall_fields(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -287,17 +332,22 @@ response = falcon.command('get-firewall-fields', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### get_platforms
 Get platforms by ID, e.g., windows or mac or droid
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The IDs of the platforms to retrieve |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -312,7 +362,9 @@ response = falcon.get_platforms(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -328,17 +380,22 @@ response = falcon.command('get-platforms', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### get_policy_containers
 Get policy container entities by policy ID
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The policy container(s) to retrieve, identified by policy ID |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -353,7 +410,9 @@ response = falcon.get_policy_containers(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -369,19 +428,24 @@ response = falcon.command('get-policy-containers', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### update_policy_container
 Update an identified policy container
 
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __X-CS-USERNAME__ | header | _string_ | The user id |
 | :white_check_mark: | __body__ | body | _string_ 
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -402,7 +466,9 @@ response = falcon.update_policy_container(body=BODY, headers=HEADERS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -424,17 +490,22 @@ response = falcon.command('update-policy-container', body=BODY, headers=HEADERS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### get_rule_groups
 Get rule group entities by ID. These groups do not contain their rule entites, just the rule IDs in precedence order.
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The IDs of the rule groups to retrieve |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -449,7 +520,9 @@ response = falcon.get_rule_groups(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -465,12 +538,14 @@ response = falcon.command('get-rule-groups', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### create_rule_group
 Create new rule group on a platform for a customer with a name and description, and return the ID
 
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -479,8 +554,11 @@ Create new rule group on a platform for a customer with a name and description, 
 | | __library__ | query | _string_ | If this flag is set to true then the rules will be cloned from the clone_id from the CrowdStrike Firewal Rule Groups Library. |
 | | __comment__ | query | _string_ | Audit log comment for this action |
 | :white_check_mark: | __body__ | body | _string_ 
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -507,7 +585,9 @@ response = falcon.create_rule_group(parameters=PARAMS, body=BODY, headers=HEADER
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -535,19 +615,24 @@ response = falcon.command('create-rule-group', parameters=PARAMS, body=BODY, hea
 print(response)
 falcon.deauthenticate()
 ```
+
 ### delete_rule_groups
 Delete rule group entities by ID
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __X-CS-USERNAME__ | header | _string_ | The user id |
 | :white_check_mark: | __ids__ | query | array (_string_) | The IDs of the rule groups to be deleted |
 | | __comment__ | query | _string_ | Audit log comment for this action |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -570,7 +655,9 @@ response = falcon.delete_rule_groups(parameters=PARAMS, headers=HEADERS, ids=IDS
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -594,20 +681,25 @@ response = falcon.command('delete-rule-groups', parameters=PARAMS, headers=HEADE
 print(response)
 falcon.deauthenticate()
 ```
+
 ### update_rule_group
 Update name, description, or enabled status of a rule group, or create, edit, delete, or reorder rules
 
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __X-CS-USERNAME__ | header | _string_ | The user id |
 | | __comment__ | query | _string_ | Audit log comment for this action |
 | :white_check_mark: | __body__ | body | _string_ 
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -632,7 +724,9 @@ response = falcon.update_rule_group(parameters=PARAMS, body=BODY, headers=HEADER
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -658,17 +752,22 @@ response = falcon.command('update-rule-group', parameters=PARAMS, body=BODY, hea
 print(response)
 falcon.deauthenticate()
 ```
+
 ### get_rules
 Get rule entities by ID (64-bit unsigned int as decimal string) or Family ID (32-character hexadecimal string)
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The rules to retrieve, identified by ID |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -683,7 +782,9 @@ response = falcon.get_rules(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -699,11 +800,13 @@ response = falcon.command('get-rules', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### query_events
 Find all event IDs matching the query with filter
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -713,8 +816,11 @@ Find all event IDs matching the query with filter
 | | __offset__ | query | _string_ | Starting index of overall result set from which to return ids. |
 | | __after__ | query | _string_ | A pagination token used with the `limit` parameter to manage pagination of results. On your first request, don't provide an `after` token. On subsequent requests, provide the `after` token from the previous response to continue from that place in the results. |
 | | __limit__ | query | _integer_ | Number of ids to return. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -736,7 +842,9 @@ response = falcon.query_events(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -759,19 +867,24 @@ response = falcon.command('query-events', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### query_firewall_fields
 Get the firewall field specification IDs for the provided platform
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | | __platform_id__ | query | _string_ | Get fields configuration for this platform |
 | | __offset__ | query | _string_ | Starting index of overall result set from which to return ids. |
 | | __limit__ | query | _integer_ | Number of ids to return. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -790,7 +903,9 @@ response = falcon.query_firewall_fields(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -810,18 +925,23 @@ response = falcon.command('query-firewall-fields', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### query_platforms
 Get the list of platform names
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | | __offset__ | query | _string_ | Starting index of overall result set from which to return ids. |
 | | __limit__ | query | _integer_ | Number of ids to return. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -839,7 +959,9 @@ response = falcon.query_platforms(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -858,11 +980,13 @@ response = falcon.command('query-platforms', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### query_policy_rules
 Find all firewall rule IDs matching the query with filter, and return them in precedence order
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -872,8 +996,11 @@ Find all firewall rule IDs matching the query with filter, and return them in pr
 | | __q__ | query | _string_ | Match query criteria, which includes all the filter string fields, plus TODO |
 | | __offset__ | query | _string_ | Starting index of overall result set from which to return ids. |
 | | __limit__ | query | _integer_ | Number of ids to return. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -895,7 +1022,9 @@ response = falcon.query_policy_rules(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -918,11 +1047,13 @@ response = falcon.command('query-policy-rules', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### query_rule_groups
 Find all rule group IDs matching the query with filter
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -932,8 +1063,11 @@ Find all rule group IDs matching the query with filter
 | | __offset__ | query | _string_ | Starting index of overall result set from which to return ids. |
 | | __after__ | query | _string_ | A pagination token used with the `limit` parameter to manage pagination of results. On your first request, don't provide an `after` token. On subsequent requests, provide the `after` token from the previous response to continue from that place in the results. |
 | | __limit__ | query | _integer_ | Number of ids to return. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -955,7 +1089,9 @@ response = falcon.query_rule_groups(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -978,11 +1114,13 @@ response = falcon.command('query-rule-groups', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### query_rules
 Find all rule IDs matching the query with filter
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -992,8 +1130,11 @@ Find all rule IDs matching the query with filter
 | | __offset__ | query | _string_ | Starting index of overall result set from which to return ids. |
 | | __after__ | query | _string_ | A pagination token used with the `limit` parameter to manage pagination of results. On your first request, don't provide an `after` token. On subsequent requests, provide the `after` token from the previous response to continue from that place in the results. |
 | | __limit__ | query | _integer_ | Number of ids to return. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import firewall_management as FalconFM
 
@@ -1015,7 +1156,9 @@ response = falcon.query_rules(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -1038,3 +1181,4 @@ response = falcon.command('query-rules', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+

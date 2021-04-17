@@ -1,23 +1,31 @@
 ![CrowdStrike Falcon](https://raw.githubusercontent.com/CrowdStrike/falconpy/main/docs/asset/cs-logo.png)
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
+
 # Using the Spotlight Vulnerabilities service collection
 ![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+
 ## Table of Contents
 | API Function | Description |
 | :--- | :--- |
 | [getVulnerabilities](#getvulnerabilities) | Get details on vulnerabilities by providing one or more IDs |
 | [queryVulnerabilities](#queryvulnerabilities) | Search for Vulnerabilities in your environment by providing an FQL filter and paging details. Returns a set of Vulnerability IDs which match the filter criteria |
+
+
 ### getVulnerabilities
 Get details on vulnerabilities by providing one or more IDs
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | One or more vulnerability IDs (max: 400). Find vulnerability IDs with GET /spotlight/queries/vulnerabilities/v1 |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import spotlight_vulnerabilities as FalconSV
 
@@ -32,7 +40,9 @@ response = falcon.getVulnerabilities(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -48,11 +58,13 @@ response = falcon.command('getVulnerabilities', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### queryVulnerabilities
 Search for Vulnerabilities in your environment by providing an FQL filter and paging details. Returns a set of Vulnerability IDs which match the filter criteria
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -60,8 +72,11 @@ Search for Vulnerabilities in your environment by providing an FQL filter and pa
 | | __limit__ | query | _integer_ | The number of items to return in this response (default: 100, max: 400). Use with the after parameter to manage pagination of results. |
 | | __sort__ | query | _string_ | Sort vulnerabilities by their properties. Common sort options include:  <ul><li>created_timestamp|desc</li><li>closed_timestamp|asc</li></ul> |
 | :white_check_mark: | __filter__ | query | _string_ | Filter items using a query in Falcon Query Language (FQL). Wildcards * are unsupported.   Common filter options include:  <ul><li>created_timestamp:>'2019-11-25T22:36:12Z'</li><li>closed_timestamp:>'2019-11-25T22:36:12Z'</li><li>aid:'8e7656b27d8c49a34a1af416424d6231'</li></ul> |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import spotlight_vulnerabilities as FalconSV
 
@@ -81,7 +96,9 @@ response = falcon.queryVulnerabilities(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -102,3 +119,4 @@ response = falcon.command('queryVulnerabilities', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+

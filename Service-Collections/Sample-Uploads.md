@@ -1,26 +1,34 @@
 ![CrowdStrike Falcon](https://raw.githubusercontent.com/CrowdStrike/falconpy/main/docs/asset/cs-logo.png)
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
+
 # Using the Sample Uploads service collection
 ![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+
 ## Table of Contents
 | API Function | Description |
 | :--- | :--- |
 | [GetSampleV3](#getsamplev3) | Retrieves the file associated with the given ID (SHA256) |
 | [UploadSampleV3](#uploadsamplev3) | Upload a file for further cloud analysis. After uploading, call the specific analysis API endpoint. |
 | [DeleteSampleV3](#deletesamplev3) | Removes a sample, including file, meta and submissions from the collection |
+
+
 ### GetSampleV3
 Retrieves the file associated with the given ID (SHA256)
 
 #### Content-Type
 - Produces: _application/octet-stream_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | | __X-CS-USERUUID__ | header | _string_ | User UUID |
 | :white_check_mark: | __ids__ | query | _string_ | The file SHA256. |
 | | __password_protected__ | query | _string_ | Flag whether the sample should be zipped and password protected with pass='infected' |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import sample_uploads as FalconSamples
 
@@ -43,7 +51,9 @@ response = falcon.GetSampleV3(parameters=PARAMS, headers=HEADERS, ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -67,12 +77,14 @@ response = falcon.command('GetSampleV3', parameters=PARAMS, headers=HEADERS, ids
 print(response)
 falcon.deauthenticate()
 ```
+
 ### UploadSampleV3
 Upload a file for further cloud analysis. After uploading, call the specific analysis API endpoint.
 
 #### Content-Type
 - Consumes: _application/octet-stream_
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -82,8 +94,11 @@ Upload a file for further cloud analysis. After uploading, call the specific ana
 | :white_check_mark: | __file_name__ | query | _string_ | Name of the file. |
 | | __comment__ | query | _string_ | A descriptive comment to identify the file for other users. |
 | | __is_confidential__ | query | _boolean_ | Defines visibility of this file in Falcon MalQuery, either via the API or the Falcon console.  - `true`: File is only shown to users within your customer account - `false`: File can be seen by other CrowdStrike customers   Default: `true`. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import sample_uploads as FalconSamples
 
@@ -113,7 +128,9 @@ response = falcon.UploadSampleV3(parameters=PARAMS, body=BODY, data=PAYLOAD, fil
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -144,18 +161,23 @@ response = falcon.command('UploadSampleV3', parameters=PARAMS, body=BODY, data=P
 print(response)
 falcon.deauthenticate()
 ```
+
 ### DeleteSampleV3
 Removes a sample, including file, meta and submissions from the collection
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | | __X-CS-USERUUID__ | header | _string_ | User UUID |
 | :white_check_mark: | __ids__ | query | _string_ | The file SHA256. |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import sample_uploads as FalconSamples
 
@@ -174,7 +196,9 @@ response = falcon.DeleteSampleV3(headers=HEADERS, ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -194,3 +218,4 @@ response = falcon.command('DeleteSampleV3', headers=HEADERS, ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+

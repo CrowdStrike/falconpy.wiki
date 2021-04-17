@@ -1,7 +1,9 @@
 ![CrowdStrike Falcon](https://raw.githubusercontent.com/CrowdStrike/falconpy/main/docs/asset/cs-logo.png)
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
+
 # Using the Device Control Policies service collection
 ![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+
 ## Table of Contents
 | API Function | Description |
 | :--- | :--- |
@@ -15,11 +17,14 @@
 | [updateDeviceControlPolicies](#updatedevicecontrolpolicies) | Update Device Control Policies by specifying the ID of the policy and details to update |
 | [queryDeviceControlPolicyMembers](#querydevicecontrolpolicymembers) | Search for members of a Device Control Policy in your environment by providing an FQL filter and paging details. Returns a set of Agent IDs which match the filter criteria |
 | [queryDeviceControlPolicies](#querydevicecontrolpolicies) | Search for Device Control Policies in your environment by providing an FQL filter and paging details. Returns a set of Device Control Policy IDs which match the filter criteria |
+
+
 ### queryCombinedDeviceControlPolicyMembers
 Search for members of a Device Control Policy in your environment by providing an FQL filter and paging details. Returns a set of host details which match the filter criteria
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -28,8 +33,11 @@ Search for members of a Device Control Policy in your environment by providing a
 | | __offset__ | query | _integer_ | The offset to start retrieving records from |
 | | __limit__ | query | _integer_ | The maximum records to return. [1-5000] |
 | | __sort__ | query | _string_ | The property to sort by |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -50,7 +58,9 @@ response = falcon.queryCombinedDeviceControlPolicyMembers(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -72,11 +82,13 @@ response = falcon.command('queryCombinedDeviceControlPolicyMembers', parameters=
 print(response)
 falcon.deauthenticate()
 ```
+
 ### queryCombinedDeviceControlPolicies
 Search for Device Control Policies in your environment by providing an FQL filter and paging details. Returns a set of Device Control Policies which match the filter criteria
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -84,8 +96,11 @@ Search for Device Control Policies in your environment by providing an FQL filte
 | | __offset__ | query | _integer_ | The offset to start retrieving records from |
 | | __limit__ | query | _integer_ | The maximum records to return. [1-5000] |
 | | __sort__ | query | _string_ | The property to sort by |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -105,7 +120,9 @@ response = falcon.queryCombinedDeviceControlPolicies(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -126,18 +143,23 @@ response = falcon.command('queryCombinedDeviceControlPolicies', parameters=PARAM
 print(response)
 falcon.deauthenticate()
 ```
+
 ### performDeviceControlPoliciesAction
 Perform the specified action on the Device Control Policies specified in the request
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __action_name__ | query | _string_ | The action to perform |
 | :white_check_mark: | __body__ | body | _string_ 
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -158,7 +180,9 @@ response = falcon.performDeviceControlPoliciesAction(parameters=PARAMS, body=BOD
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -180,17 +204,22 @@ response = falcon.command('performDeviceControlPoliciesAction', parameters=PARAM
 print(response)
 falcon.deauthenticate()
 ```
+
 ### setDeviceControlPoliciesPrecedence
 Sets the precedence of Device Control Policies based on the order of IDs specified in the request. The first ID specified will have the highest precedence and the last ID specified will have the lowest. You must specify all non-Default Policies for a platform when updating precedence
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __body__ | body | _string_ 
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -207,7 +236,9 @@ response = falcon.setDeviceControlPoliciesPrecedence(body=BODY)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -225,17 +256,22 @@ response = falcon.command('setDeviceControlPoliciesPrecedence', body=BODY)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### getDeviceControlPolicies
 Retrieve a set of Device Control Policies by specifying their IDs
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The IDs of the Device Control Policies to return |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -250,7 +286,9 @@ response = falcon.getDeviceControlPolicies(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -266,17 +304,22 @@ response = falcon.command('getDeviceControlPolicies', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### createDeviceControlPolicies
 Create Device Control Policies by specifying details about the policy to create
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __body__ | body | _string_ 
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -293,7 +336,9 @@ response = falcon.createDeviceControlPolicies(body=BODY)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -311,17 +356,22 @@ response = falcon.command('createDeviceControlPolicies', body=BODY)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### deleteDeviceControlPolicies
 Delete a set of Device Control Policies by specifying their IDs
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __ids__ | query | array (_string_) | The IDs of the Device Control Policies to delete |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -336,7 +386,9 @@ response = falcon.deleteDeviceControlPolicies(ids=IDS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -352,17 +404,22 @@ response = falcon.command('deleteDeviceControlPolicies', ids=IDS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### updateDeviceControlPolicies
 Update Device Control Policies by specifying the ID of the policy and details to update
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | :white_check_mark: | __body__ | body | _string_ 
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -379,7 +436,9 @@ response = falcon.updateDeviceControlPolicies(body=BODY)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -397,11 +456,13 @@ response = falcon.command('updateDeviceControlPolicies', body=BODY)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### queryDeviceControlPolicyMembers
 Search for members of a Device Control Policy in your environment by providing an FQL filter and paging details. Returns a set of Agent IDs which match the filter criteria
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -410,8 +471,11 @@ Search for members of a Device Control Policy in your environment by providing a
 | | __offset__ | query | _integer_ | The offset to start retrieving records from |
 | | __limit__ | query | _integer_ | The maximum records to return. [1-5000] |
 | | __sort__ | query | _string_ | The property to sort by |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -432,7 +496,9 @@ response = falcon.queryDeviceControlPolicyMembers(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -454,11 +520,13 @@ response = falcon.command('queryDeviceControlPolicyMembers', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
 ### queryDeviceControlPolicies
 Search for Device Control Policies in your environment by providing an FQL filter and paging details. Returns a set of Device Control Policy IDs which match the filter criteria
 
 #### Content-Type
 - Produces: _application/json_
+
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
@@ -466,8 +534,11 @@ Search for Device Control Policies in your environment by providing an FQL filte
 | | __offset__ | query | _integer_ | The offset to start retrieving records from |
 | | __limit__ | query | _integer_ | The maximum records to return. [1-5000] |
 | | __sort__ | query | _string_ | The property to sort by |
+
 #### Usage
+
 ##### Service class example
+
 ```python
 from falconpy import device_control_policies as FalconDCP
 
@@ -487,7 +558,9 @@ response = falcon.queryDeviceControlPolicies(parameters=PARAMS)
 print(response)
 
 ```
+
 ##### Uber class example
+
 ```python
 from falconpy import api_complete as FalconSDK
 
@@ -508,3 +581,4 @@ response = falcon.command('queryDeviceControlPolicies', parameters=PARAMS)
 print(response)
 falcon.deauthenticate()
 ```
+
