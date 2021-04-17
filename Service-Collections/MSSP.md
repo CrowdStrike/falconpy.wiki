@@ -106,14 +106,9 @@ falcon = FalconMSSP.Flight_Control(creds={
      'client_secret': falcon_client_secret
 })
 
-PARAMS = {
-    'cid_group_ids': [
-       'string',
-       'string'
-    ]
-}
+CID_GROUP_IDS = 'ID1,ID2,ID3'
 
-response = falcon.getCIDGroupMembersBy(parameters=PARAMS)
+response = falcon.getCIDGroupMembersBy(cid_group_ids=CID_GROUP_IDS)
 print(response)
 
 ```
@@ -271,14 +266,9 @@ falcon = FalconMSSP.Flight_Control(creds={
      'client_secret': falcon_client_secret
 })
 
-PARAMS = {
-    'cid_group_ids': [
-       'string',
-       'string'
-    ]
-}
+CID_GROUP_IDS = 'ID1,ID2,ID3'
 
-response = falcon.getCIDGroupById(parameters=PARAMS)
+response = falcon.getCIDGroupById(cid_group_ids=CID_GROUP_IDS)
 print(response)
 
 ```
@@ -383,14 +373,9 @@ falcon = FalconMSSP.Flight_Control(creds={
      'client_secret': falcon_client_secret
 })
 
-PARAMS = {
-    'cid_group_ids': [
-       'string',
-       'string'
-    ]
-}
+CID_GROUP_IDS = 'ID1,ID2,ID3'
 
-response = falcon.deleteCIDGroups(parameters=PARAMS)
+response = falcon.deleteCIDGroups(cid_group_ids=CID_GROUP_IDS)
 print(response)
 
 ```
@@ -650,11 +635,9 @@ falcon = FalconMSSP.Flight_Control(creds={
      'client_secret': falcon_client_secret
 })
 
-PARAMS = {
-    'user_group_ids': 'string'
-}
+USER_GROUP_IDS = 'ID1,ID2,ID3'
 
-response = falcon.getUserGroupMembersByID(parameters=PARAMS)
+response = falcon.getUserGroupMembersByID(user_group_ids=USER_GROUP_IDS)
 print(response)
 
 ```
@@ -809,14 +792,9 @@ falcon = FalconMSSP.Flight_Control(creds={
      'client_secret': falcon_client_secret
 })
 
-PARAMS = {
-    'user_group_ids': [
-       'string',
-       'string'
-    ]
-}
+USER_GROUP_IDS = 'ID1,ID2,ID3'
 
-response = falcon.getUserGroupsByID(parameters=PARAMS)
+response = falcon.getUserGroupsByID(user_group_ids=USER_GROUP_IDS)
 print(response)
 
 ```
@@ -921,14 +899,9 @@ falcon = FalconMSSP.Flight_Control(creds={
      'client_secret': falcon_client_secret
 })
 
-PARAMS = {
-    'user_group_ids': [
-       'string',
-       'string'
-    ]
-}
+USER_GROUP_IDS = 'ID1,ID2,ID3'
 
-response = falcon.deleteUserGroups(parameters=PARAMS)
+response = falcon.deleteUserGroups(user_group_ids=USER_GROUP_IDS)
 print(response)
 
 ```
