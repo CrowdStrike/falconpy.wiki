@@ -29,7 +29,7 @@
     + [Intel](Intel)
     + [IOA Exclusions](IOA-Exclusions)
     + [IOC](IOC)
-    + [IOCs](IOCs) [Deprecated!]
+    + [IOCs](IOCs) ![Deprecated](https://img.shields.io/badge/-DEPRECATED-red)
     + [MalQuery](MalQuery)
     + [ML Exclusions](ML-Exclusions)
     + [OAuth2](OAuth2)
