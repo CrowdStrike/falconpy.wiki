@@ -28,7 +28,8 @@
     + [Installation Tokens](Installation-Tokens)
     + [Intel](Intel)
     + [IOA Exclusions](IOA-Exclusions)
-    + [IOCs](IOCs)
+    + [IOC](IOC)
+    + [IOCs](IOCs) [Deprecated!]
     + [MalQuery](MalQuery)
     + [ML Exclusions](ML-Exclusions)
     + [OAuth2](OAuth2)
