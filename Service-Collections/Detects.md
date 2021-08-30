@@ -2,19 +2,22 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Detects service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [GetAggregateDetects](#getaggregatedetects) | Get detect aggregates as specified via json in request body. |
-| [UpdateDetectsByIdsV2](#updatedetectsbyidsv2) | Modify the state, assignee, and visibility of detections |
-| [GetDetectSummaries](#getdetectsummaries) | View information about detections |
-| [QueryDetects](#querydetects) | Search for detection IDs that match a given query |
+| <table><tr><td colspan='2'>__[GetAggregateDetects](#getaggregatedetects)__</td></tr><tr><td>PEP8</td><td>[get_aggregate_detects](#getaggregatedetects)</td></tr></table> | Get detect aggregates as specified via json in request body. |
+| <table><tr><td colspan='2'>__[UpdateDetectsByIdsV2](#updatedetectsbyidsv2)__</td></tr><tr><td>PEP8</td><td>[update_detects_by_ids](#updatedetectsbyidsv2)</td></tr></table> | Modify the state, assignee, and visibility of detections |
+| <table><tr><td colspan='2'>__[GetDetectSummaries](#getdetectsummaries)__</td></tr><tr><td>PEP8</td><td>[get_detect_summaries](#getdetectsummaries)</td></tr></table> | View information about detections |
+| <table><tr><td colspan='2'>__[QueryDetects](#querydetects)__</td></tr><tr><td>PEP8</td><td>[query_detects](#querydetects)</td></tr></table> | Search for detection IDs that match a given query |
 
 
 ### GetAggregateDetects
 Get detect aggregates as specified via json in request body.
+
+#### PEP8 method name
+*get_aggregate_detects*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -27,18 +30,35 @@ Get detect aggregates as specified via json in request body.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import detects as FalconDetects
+from falconpy.detects import Detects
 
-falcon = FalconDetects.Detects(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Detects(client_id="API_CLIENT_ID_HERE",
+                 client_secret="API_CLIENT_SECRET_HERE"
+                 )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.get_aggregate_detects(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.detects import Detects
+
+falcon = Detects(client_id="API_CLIENT_ID_HERE",
+                 client_secret="API_CLIENT_SECRET_HERE"
+                 )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.GetAggregateDetects(body=BODY)
@@ -49,25 +69,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('GetAggregateDetects', body=BODY)
+response = falcon.command("GetAggregateDetects", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### UpdateDetectsByIdsV2
 Modify the state, assignee, and visibility of detections
+
+#### PEP8 method name
+*update_detects_by_ids*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -80,18 +101,35 @@ Modify the state, assignee, and visibility of detections
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import detects as FalconDetects
+from falconpy.detects import Detects
 
-falcon = FalconDetects.Detects(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Detects(client_id="API_CLIENT_ID_HERE",
+                 client_secret="API_CLIENT_SECRET_HERE"
+                 )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.update_detects_by_ids(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.detects import Detects
+
+falcon = Detects(client_id="API_CLIENT_ID_HERE",
+                 client_secret="API_CLIENT_SECRET_HERE"
+                 )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.UpdateDetectsByIdsV2(body=BODY)
@@ -102,25 +140,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('UpdateDetectsByIdsV2', body=BODY)
+response = falcon.command("UpdateDetectsByIdsV2", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetDetectSummaries
 View information about detections
+
+#### PEP8 method name
+*get_detect_summaries*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -133,18 +172,35 @@ View information about detections
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import detects as FalconDetects
+from falconpy.detects import Detects
 
-falcon = FalconDetects.Detects(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Detects(client_id="API_CLIENT_ID_HERE",
+                 client_secret="API_CLIENT_SECRET_HERE"
+                 )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.get_detect_summaries(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.detects import Detects
+
+falcon = Detects(client_id="API_CLIENT_ID_HERE",
+                 client_secret="API_CLIENT_SECRET_HERE"
+                 )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.GetDetectSummaries(body=BODY)
@@ -155,25 +211,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('GetDetectSummaries', body=BODY)
+response = falcon.command("GetDetectSummaries", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryDetects
 Search for detection IDs that match a given query
+
+#### PEP8 method name
+*query_detects*
 
 #### Content-Type
 - Produces: _application/json_
@@ -183,31 +240,46 @@ Search for detection IDs that match a given query
 | :---: | :---- | :---- | :-------- | :---------- |
 | | __offset__ | query | _integer_ | The first detection to return, where `0` is the latest detection. Use with the `limit` parameter to manage pagination of results. |
 | | __limit__ | query | _integer_ | The maximum number of detections to return in this response (default: 9999; max: 9999). Use with the `offset` parameter to manage pagination of results. |
-| | __sort__ | query | _string_ | Sort detections using these options:  - `first_behavior`: Timestamp of the first behavior associated with this detection - `last_behavior`: Timestamp of the last behavior associated with this detection - `max_severity`: Highest severity of the behaviors associated with this detection - `max_confidence`: Highest confidence of the behaviors associated with this detection - `adversary_id`: ID of the adversary associated with this detection, if any - `devices.hostname`: Hostname of the host where this detection was detected  Sort either `asc` (ascending) or `desc` (descending). For example: `last_behavior\|asc` |
+| | __sort__ | query | _string_ | Sort detections using these options:  - `first_behavior`: Timestamp of the first behavior associated with this detection - `last_behavior`: Timestamp of the last behavior associated with this detection - `max_severity`: Highest severity of the behaviors associated with this detection - `max_confidence`: Highest confidence of the behaviors associated with this detection - `adversary_id`: ID of the adversary associated with this detection, if any - `devices.hostname`: Hostname of the host where this detection was detected  Sort either `asc` (ascending) or `desc` (descending). For example: `last_behavior|asc` |
 | | __filter__ | query | _string_ | Filter detections using a query in Falcon Query Language (FQL) An asterisk wildcard `*` includes all results.   Common filter options include:  - `status` - `device.device_id` - `max_severity`  The full list of valid filter options is extensive. Review it in our [documentation inside the Falcon console](https://falcon.crowdstrike.com/support/documentation/2/query-api-reference#detections_fql). |
 | | __q__ | query | _string_ | Search all detection metadata for the provided string |
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import detects as FalconDetects
+from falconpy.detects import Detects
 
-falcon = FalconDetects.Detects(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Detects(client_id="API_CLIENT_ID_HERE",
+                 client_secret="API_CLIENT_SECRET_HERE"
+                 )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string'
-}
+response = falcon.query_detects(offset=integer,
+                                limit=integer,
+                                sort="string",
+                                filter="string",
+                                q="string"
+                                )
+print(response)
 
-response = falcon.QueryDetects(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.detects import Detects
+
+falcon = Detects(client_id="API_CLIENT_ID_HERE",
+                 client_secret="API_CLIENT_SECRET_HERE"
+                 )
+
+response = falcon.QueryDetects(offset=integer,
+                               limit=integer,
+                               sort="string",
+                               filter="string",
+                               q="string"
+                               )
 print(response)
 
 ```
@@ -215,24 +287,22 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string",
+    "q": "string"
 }
 
-response = falcon.command('QueryDetects', parameters=PARAMS)
+response = falcon.command("QueryDetects", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

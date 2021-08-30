@@ -2,21 +2,24 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Incidents service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [CrowdScore](#crowdscore) | Query environment wide CrowdScore and return the entity data |
-| [GetBehaviors](#getbehaviors) | Get details on behaviors by providing behavior IDs |
-| [PerformIncidentAction](#performincidentaction) | Perform a set of actions on one or more incidents, such as adding tags or comments or updating the incident name or description |
-| [GetIncidents](#getincidents) | Get details on incidents by providing incident IDs |
-| [QueryBehaviors](#querybehaviors) | Search for behaviors by providing an FQL filter, sorting, and paging details |
-| [QueryIncidents](#queryincidents) | Search for incidents by providing an FQL filter, sorting, and paging details |
+| <table><tr><td colspan='2'>__[CrowdScore](#crowdscore)__</td></tr><tr><td>PEP8</td><td>[crowdscore](#crowdscore)</td></tr></table> | Query environment wide CrowdScore and return the entity data |
+| <table><tr><td colspan='2'>__[GetBehaviors](#getbehaviors)__</td></tr><tr><td>PEP8</td><td>[get_behaviors](#getbehaviors)</td></tr></table> | Get details on behaviors by providing behavior IDs |
+| <table><tr><td colspan='2'>__[PerformIncidentAction](#performincidentaction)__</td></tr><tr><td>PEP8</td><td>[perform_incident_action](#performincidentaction)</td></tr></table> | Perform a set of actions on one or more incidents, such as adding tags or comments or updating the incident name or description |
+| <table><tr><td colspan='2'>__[GetIncidents](#getincidents)__</td></tr><tr><td>PEP8</td><td>[get_incidents](#getincidents)</td></tr></table> | Get details on incidents by providing incident IDs |
+| <table><tr><td colspan='2'>__[QueryBehaviors](#querybehaviors)__</td></tr><tr><td>PEP8</td><td>[query_behaviors](#querybehaviors)</td></tr></table> | Search for behaviors by providing an FQL filter, sorting, and paging details |
+| <table><tr><td colspan='2'>__[QueryIncidents](#queryincidents)__</td></tr><tr><td>PEP8</td><td>[query_incidents](#queryincidents)</td></tr></table> | Search for incidents by providing an FQL filter, sorting, and paging details |
 
 
 ### CrowdScore
 Query environment wide CrowdScore and return the entity data
+
+#### PEP8 method name
+*crowdscore*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -32,24 +35,38 @@ Query environment wide CrowdScore and return the entity data
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import incidents as FalconIncidents
+from falconpy.incidents import Incidents
 
-falcon = FalconIncidents.Incidents(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'filter': 'string',
-    'offset': 'string',
-    'limit': integer,
-    'sort': 'string'
-}
+response = falcon.crowdscore(filter="string",
+                             offset="string",
+                             limit=integer,
+                             sort="string"
+                             )
+print(response)
 
-response = falcon.CrowdScore(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.incidents import Incidents
+
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+response = falcon.CrowdScore(filter="string",
+                             offset="string",
+                             limit=integer,
+                             sort="string"
+                             )
 print(response)
 
 ```
@@ -57,28 +74,29 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'filter': 'string',
-    'offset': 'string',
-    'limit': integer,
-    'sort': 'string'
+    "filter": "string",
+    "offset": "string",
+    "limit": integer,
+    "sort": "string"
 }
 
-response = falcon.command('CrowdScore', parameters=PARAMS)
+response = falcon.command("CrowdScore", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetBehaviors
 Get details on behaviors by providing behavior IDs
+
+#### PEP8 method name
+*get_behaviors*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -91,18 +109,35 @@ Get details on behaviors by providing behavior IDs
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import incidents as FalconIncidents
+from falconpy.incidents import Incidents
 
-falcon = FalconIncidents.Incidents(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.get_behaviors(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.incidents import Incidents
+
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.GetBehaviors(body=BODY)
@@ -113,25 +148,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('GetBehaviors', body=BODY)
+response = falcon.command("GetBehaviors", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### PerformIncidentAction
 Perform a set of actions on one or more incidents, such as adding tags or comments or updating the incident name or description
+
+#### PEP8 method name
+*perform_incident_action*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -144,18 +180,35 @@ Perform a set of actions on one or more incidents, such as adding tags or commen
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import incidents as FalconIncidents
+from falconpy.incidents import Incidents
 
-falcon = FalconIncidents.Incidents(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.perform_incident_action(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.incidents import Incidents
+
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.PerformIncidentAction(body=BODY)
@@ -166,25 +219,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('PerformIncidentAction', body=BODY)
+response = falcon.command("PerformIncidentAction", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetIncidents
 Get details on incidents by providing incident IDs
+
+#### PEP8 method name
+*get_incidents*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -197,18 +251,35 @@ Get details on incidents by providing incident IDs
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import incidents as FalconIncidents
+from falconpy.incidents import Incidents
 
-falcon = FalconIncidents.Incidents(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.get_incidents(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.incidents import Incidents
+
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.GetIncidents(body=BODY)
@@ -219,26 +290,27 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('GetIncidents', body=BODY)
+response = falcon.command("GetIncidents", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryBehaviors
 Search for behaviors by providing an FQL filter, sorting, and paging details
 
+#### PEP8 method name
+*query_behaviors*
+
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
@@ -253,24 +325,38 @@ Search for behaviors by providing an FQL filter, sorting, and paging details
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import incidents as FalconIncidents
+from falconpy.incidents import Incidents
 
-falcon = FalconIncidents.Incidents(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'filter': 'string',
-    'offset': 'string',
-    'limit': integer,
-    'sort': 'string'
-}
+response = falcon.query_behaviors(filter="string",
+                                  offset="string",
+                                  limit=integer,
+                                  sort="string"
+                                  )
+print(response)
 
-response = falcon.QueryBehaviors(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.incidents import Incidents
+
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+response = falcon.QueryBehaviors(filter="string",
+                                 offset="string",
+                                 limit=integer,
+                                 sort="string"
+                                 )
 print(response)
 
 ```
@@ -278,29 +364,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'filter': 'string',
-    'offset': 'string',
-    'limit': integer,
-    'sort': 'string'
+    "filter": "string",
+    "offset": "string",
+    "limit": integer,
+    "sort": "string"
 }
 
-response = falcon.command('QueryBehaviors', parameters=PARAMS)
+response = falcon.command("QueryBehaviors", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryIncidents
 Search for incidents by providing an FQL filter, sorting, and paging details
 
+#### PEP8 method name
+*query_incidents*
+
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
@@ -315,24 +402,38 @@ Search for incidents by providing an FQL filter, sorting, and paging details
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import incidents as FalconIncidents
+from falconpy.incidents import Incidents
 
-falcon = FalconIncidents.Incidents(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'sort': 'string',
-    'filter': 'string',
-    'offset': 'string',
-    'limit': integer
-}
+response = falcon.query_incidents(sort="string",
+                                  filter="string",
+                                  offset="string",
+                                  limit=integer
+                                  )
+print(response)
 
-response = falcon.QueryIncidents(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.incidents import Incidents
+
+falcon = Incidents(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+response = falcon.QueryIncidents(sort="string",
+                                 filter="string",
+                                 offset="string",
+                                 limit=integer
+                                 )
 print(response)
 
 ```
@@ -340,23 +441,21 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'sort': 'string',
-    'filter': 'string',
-    'offset': 'string',
-    'limit': integer
+    "sort": "string",
+    "filter": "string",
+    "offset": "string",
+    "limit": integer
 }
 
-response = falcon.command('QueryIncidents', parameters=PARAMS)
+response = falcon.command("QueryIncidents", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

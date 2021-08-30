@@ -2,24 +2,27 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Cloud Connect AWS service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [QueryAWSAccounts](#queryawsaccounts) | Search for provisioned AWS Accounts by providing an FQL filter and paging details. Returns a set of AWS accounts which match the filter criteria |
-| [GetAWSSettings](#getawssettings) | Retrieve a set of Global Settings which are applicable to all provisioned AWS accounts |
-| [GetAWSAccounts](#getawsaccounts) | Retrieve a set of AWS Accounts by specifying their IDs |
-| [ProvisionAWSAccounts](#provisionawsaccounts) | Provision AWS Accounts by specifying details about the accounts to provision |
-| [DeleteAWSAccounts](#deleteawsaccounts) | Delete a set of AWS Accounts by specifying their IDs |
-| [UpdateAWSAccounts](#updateawsaccounts) | Update AWS Accounts by specifying the ID of the account and details to update |
-| [CreateOrUpdateAWSSettings](#createorupdateawssettings) | Create or update Global Settings which are applicable to all provisioned AWS accounts |
-| [VerifyAWSAccountAccess](#verifyawsaccountaccess) | Performs an Access Verification check on the specified AWS Account IDs |
-| [QueryAWSAccountsForIDs](#queryawsaccountsforids) | Search for provisioned AWS Accounts by providing an FQL filter and paging details. Returns a set of AWS account IDs which match the filter criteria |
+| <table><tr><td colspan='2'>__[QueryAWSAccounts](#queryawsaccounts)__</td></tr><tr><td>PEP8</td><td>[query_aws_accounts](#queryawsaccounts)</td></tr></table> | Search for provisioned AWS Accounts by providing an FQL filter and paging details. Returns a set of AWS accounts which match the filter criteria |
+| <table><tr><td colspan='2'>__[GetAWSSettings](#getawssettings)__</td></tr><tr><td>PEP8</td><td>[get_aws_settings](#getawssettings)</td></tr></table> | Retrieve a set of Global Settings which are applicable to all provisioned AWS accounts |
+| <table><tr><td colspan='2'>__[GetAWSAccounts](#getawsaccounts)__</td></tr><tr><td>PEP8</td><td>[get_aws_accounts](#getawsaccounts)</td></tr></table> | Retrieve a set of AWS Accounts by specifying their IDs |
+| <table><tr><td colspan='2'>__[ProvisionAWSAccounts](#provisionawsaccounts)__</td></tr><tr><td>PEP8</td><td>[provision_aws_accounts](#provisionawsaccounts)</td></tr></table> | Provision AWS Accounts by specifying details about the accounts to provision |
+| <table><tr><td colspan='2'>__[DeleteAWSAccounts](#deleteawsaccounts)__</td></tr><tr><td>PEP8</td><td>[delete_aws_accounts](#deleteawsaccounts)</td></tr></table> | Delete a set of AWS Accounts by specifying their IDs |
+| <table><tr><td colspan='2'>__[UpdateAWSAccounts](#updateawsaccounts)__</td></tr><tr><td>PEP8</td><td>[update_aws_accounts](#updateawsaccounts)</td></tr></table> | Update AWS Accounts by specifying the ID of the account and details to update |
+| <table><tr><td colspan='2'>__[CreateOrUpdateAWSSettings](#createorupdateawssettings)__</td></tr><tr><td>PEP8</td><td>[create_or_update_aws_settings](#createorupdateawssettings)</td></tr></table> | Create or update Global Settings which are applicable to all provisioned AWS accounts |
+| <table><tr><td colspan='2'>__[VerifyAWSAccountAccess](#verifyawsaccountaccess)__</td></tr><tr><td>PEP8</td><td>[verify_aws_account_access](#verifyawsaccountaccess)</td></tr></table> | Performs an Access Verification check on the specified AWS Account IDs |
+| <table><tr><td colspan='2'>__[QueryAWSAccountsForIDs](#queryawsaccountsforids)__</td></tr><tr><td>PEP8</td><td>[query_aws_accounts_for_ids](#queryawsaccountsforids)</td></tr></table> | Search for provisioned AWS Accounts by providing an FQL filter and paging details. Returns a set of AWS account IDs which match the filter criteria |
 
 
 ### QueryAWSAccounts
 Search for provisioned AWS Accounts by providing an FQL filter and paging details. Returns a set of AWS accounts which match the filter criteria
+
+#### PEP8 method name
+*query_aws_accounts*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -35,24 +38,38 @@ Search for provisioned AWS Accounts by providing an FQL filter and paging detail
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import cloud_connect_aws as FalconAWS
+from falconpy.cloud_connect_aws import CloudConnectAWS
 
-falcon = FalconAWS.Cloud_Connect_AWS(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
 
-PARAMS = {
-    'limit': integer,
-    'offset': integer,
-    'sort': 'string',
-    'filter': 'string'
-}
+response = falcon.query_aws_accounts(limit=integer,
+                                     offset=integer,
+                                     sort="string",
+                                     filter="string"
+                                     )
+print(response)
 
-response = falcon.QueryAWSAccounts(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.cloud_connect_aws import CloudConnectAWS
+
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.QueryAWSAccounts(limit=integer,
+                                   offset=integer,
+                                   sort="string",
+                                   filter="string"
+                                   )
 print(response)
 
 ```
@@ -60,28 +77,29 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'limit': integer,
-    'offset': integer,
-    'sort': 'string',
-    'filter': 'string'
+    "limit": integer,
+    "offset": integer,
+    "sort": "string",
+    "filter": "string"
 }
 
-response = falcon.command('QueryAWSAccounts', parameters=PARAMS)
+response = falcon.command("QueryAWSAccounts", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetAWSSettings
 Retrieve a set of Global Settings which are applicable to all provisioned AWS accounts
+
+#### PEP8 method name
+*get_aws_settings*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -91,15 +109,28 @@ Retrieve a set of Global Settings which are applicable to all provisioned AWS ac
 No parameters
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import cloud_connect_aws as FalconAWS
+from falconpy.cloud_connect_aws import CloudConnectAWS
 
-falcon = FalconAWS.Cloud_Connect_AWS(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.get_aws_settings()
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.cloud_connect_aws import CloudConnectAWS
+
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
 
 response = falcon.GetAWSSettings()
 print(response)
@@ -109,21 +140,22 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-response = falcon.command('GetAWSSettings')
+response = falcon.command("GetAWSSettings")
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetAWSAccounts
 Retrieve a set of AWS Accounts by specifying their IDs
+
+#### PEP8 method name
+*get_aws_accounts*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -136,19 +168,34 @@ Retrieve a set of AWS Accounts by specifying their IDs
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import cloud_connect_aws as FalconAWS
+from falconpy.cloud_connect_aws import CloudConnectAWS
 
-falcon = FalconAWS.Cloud_Connect_AWS(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.GetAWSAccounts(ids=IDS)
+response = falcon.get_aws_accounts(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.cloud_connect_aws import CloudConnectAWS
+
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.GetAWSAccounts(ids=id_list)
 print(response)
 
 ```
@@ -156,23 +203,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('GetAWSAccounts', ids=IDS)
+response = falcon.command("GetAWSAccounts", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### ProvisionAWSAccounts
 Provision AWS Accounts by specifying details about the accounts to provision
+
+#### PEP8 method name
+*provision_aws_accounts*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -186,25 +234,38 @@ Provision AWS Accounts by specifying details about the accounts to provision
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import cloud_connect_aws as FalconAWS
+from falconpy.cloud_connect_aws import CloudConnectAWS
 
-falcon = FalconAWS.Cloud_Connect_AWS(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'mode': 'string'
-}
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.ProvisionAWSAccounts(parameters=PARAMS, body=BODY)
+response = falcon.provision_aws_accounts(mode="string", body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.cloud_connect_aws import CloudConnectAWS
+
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.ProvisionAWSAccounts(mode="string", body=BODY)
 print(response)
 
 ```
@@ -212,29 +273,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'mode': 'string'
+    "mode": "string"
 }
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('ProvisionAWSAccounts', parameters=PARAMS, body=BODY)
+response = falcon.command("ProvisionAWSAccounts", parameters=PARAMS, body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### DeleteAWSAccounts
 Delete a set of AWS Accounts by specifying their IDs
+
+#### PEP8 method name
+*delete_aws_accounts*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -247,19 +309,34 @@ Delete a set of AWS Accounts by specifying their IDs
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import cloud_connect_aws as FalconAWS
+from falconpy.cloud_connect_aws import CloudConnectAWS
 
-falcon = FalconAWS.Cloud_Connect_AWS(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.DeleteAWSAccounts(ids=IDS)
+response = falcon.delete_aws_accounts(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.cloud_connect_aws import CloudConnectAWS
+
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.DeleteAWSAccounts(ids=id_list)
 print(response)
 
 ```
@@ -267,23 +344,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('DeleteAWSAccounts', ids=IDS)
+response = falcon.command("DeleteAWSAccounts", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### UpdateAWSAccounts
 Update AWS Accounts by specifying the ID of the account and details to update
+
+#### PEP8 method name
+*update_aws_accounts*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -296,18 +374,35 @@ Update AWS Accounts by specifying the ID of the account and details to update
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import cloud_connect_aws as FalconAWS
+from falconpy.cloud_connect_aws import CloudConnectAWS
 
-falcon = FalconAWS.Cloud_Connect_AWS(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.update_aws_accounts(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.cloud_connect_aws import CloudConnectAWS
+
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.UpdateAWSAccounts(body=BODY)
@@ -318,25 +413,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('UpdateAWSAccounts', body=BODY)
+response = falcon.command("UpdateAWSAccounts", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### CreateOrUpdateAWSSettings
 Create or update Global Settings which are applicable to all provisioned AWS accounts
+
+#### PEP8 method name
+*create_or_update_aws_settings*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -349,18 +445,35 @@ Create or update Global Settings which are applicable to all provisioned AWS acc
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import cloud_connect_aws as FalconAWS
+from falconpy.cloud_connect_aws import CloudConnectAWS
 
-falcon = FalconAWS.Cloud_Connect_AWS(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.create_or_update_aws_settings(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.cloud_connect_aws import CloudConnectAWS
+
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.CreateOrUpdateAWSSettings(body=BODY)
@@ -371,25 +484,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('CreateOrUpdateAWSSettings', body=BODY)
+response = falcon.command("CreateOrUpdateAWSSettings", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### VerifyAWSAccountAccess
 Performs an Access Verification check on the specified AWS Account IDs
+
+#### PEP8 method name
+*verify_aws_account_access*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -402,19 +516,34 @@ Performs an Access Verification check on the specified AWS Account IDs
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import cloud_connect_aws as FalconAWS
+from falconpy.cloud_connect_aws import CloudConnectAWS
 
-falcon = FalconAWS.Cloud_Connect_AWS(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.VerifyAWSAccountAccess(ids=IDS)
+response = falcon.verify_aws_account_access(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.cloud_connect_aws import CloudConnectAWS
+
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.VerifyAWSAccountAccess(ids=id_list)
 print(response)
 
 ```
@@ -422,23 +551,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('VerifyAWSAccountAccess', ids=IDS)
+response = falcon.command("VerifyAWSAccountAccess", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryAWSAccountsForIDs
 Search for provisioned AWS Accounts by providing an FQL filter and paging details. Returns a set of AWS account IDs which match the filter criteria
+
+#### PEP8 method name
+*query_aws_accounts_for_ids*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -454,24 +584,38 @@ Search for provisioned AWS Accounts by providing an FQL filter and paging detail
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import cloud_connect_aws as FalconAWS
+from falconpy.cloud_connect_aws import CloudConnectAWS
 
-falcon = FalconAWS.Cloud_Connect_AWS(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
 
-PARAMS = {
-    'limit': integer,
-    'offset': integer,
-    'sort': 'string',
-    'filter': 'string'
-}
+response = falcon.query_aws_accounts_for_ids(limit=integer,
+                                             offset=integer,
+                                             sort="string",
+                                             filter="string"
+                                             )
+print(response)
 
-response = falcon.QueryAWSAccountsForIDs(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.cloud_connect_aws import CloudConnectAWS
+
+falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.QueryAWSAccountsForIDs(limit=integer,
+                                         offset=integer,
+                                         sort="string",
+                                         filter="string"
+                                         )
 print(response)
 
 ```
@@ -479,23 +623,21 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'limit': integer,
-    'offset': integer,
-    'sort': 'string',
-    'filter': 'string'
+    "limit": integer,
+    "offset": integer,
+    "sort": "string",
+    "filter": "string"
 }
 
-response = falcon.command('QueryAWSAccountsForIDs', parameters=PARAMS)
+response = falcon.command("QueryAWSAccountsForIDs", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

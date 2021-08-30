@@ -2,80 +2,29 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the IOCs service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) ![Deprecated](https://img.shields.io/badge/-DEPRECATED-red)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) [![Deprecated](https://img.shields.io/badge/-deprecated-red)](ioc)
+
+> This class has been superseded by the new [IOC](IOC) service class.
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [DevicesCount](#devicescount) | Number of hosts in your customer account that have observed a given custom IOC |
-| [GetIOC](#getioc) | Get an IOC by providing a type and value |
-| [CreateIOC](#createioc) | Create a new IOC |
-| [DeleteIOC](#deleteioc) | Delete an IOC by providing a type and value |
-| [UpdateIOC](#updateioc) | Update an IOC by providing a type and value |
-| [DevicesRanOn](#devicesranon) | Find hosts that have observed a given custom IOC. For details about those hosts, use GET /devices/entities/devices/v1 |
-| [QueryIOCs](#queryiocs) | Search the custom IOCs in your customer account |
-| [ProcessesRanOn](#processesranon) | Search for processes associated with a custom IOC |
-| [entities_processes](#entities_processes) | For the provided ProcessID retrieve the process details |
+| <table><tr><td colspan='2'>__[DevicesCount](#devicescount)__</td></tr><tr><td>PEP8</td><td>[devices_count](#devicescount)</td></tr></table> | Number of hosts in your customer account that have observed a given custom IOC |
+| <table><tr><td colspan='2'>__[GetIOC](#getioc)__</td></tr><tr><td>PEP8</td><td>[get_ioc](#getioc)</td></tr></table>![Deprecated](https://img.shields.io/badge/-deprecated-red) | This operation has been superseded by the [IOC.indicator_get_v1](IOC#indicator_get_v1) operation and is no longer used. |
+| <table><tr><td colspan='2'>__[CreateIOC](#createioc)__</td></tr><tr><td>PEP8</td><td>[create_ioc](#createioc)</td></tr></table>![Deprecated](https://img.shields.io/badge/-deprecated-red) | This operation has been superseded by the [IOC.indicator_create_v1](IOC#indicator_create_v1) operation and is no longer used. |
+| <table><tr><td colspan='2'>__[DeleteIOC](#deleteioc)__</td></tr><tr><td>PEP8</td><td>[delete_ioc](#deleteioc)</td></tr></table>![Deprecated](https://img.shields.io/badge/-deprecated-red) | This operation has been superseded by the [IOC.indicator_delete_v1](IOC#indicator_delete_v1) operation and is no longer used. |
+| <table><tr><td colspan='2'>__[UpdateIOC](#updateioc)__</td></tr><tr><td>PEP8</td><td>[update_ioc](#updateioc)</td></tr></table>![Deprecated](https://img.shields.io/badge/-deprecated-red) | This operation has been superseded by the [IOC.indicator_update_v1](IOC#indicator_update_v1) operation and is no longer used. |
+| <table><tr><td colspan='2'>__[DevicesRanOn](#devicesranon)__</td></tr><tr><td>PEP8</td><td>[devices_ran_on](#devicesranon)</td></tr></table> | Find hosts that have observed a given custom IOC. For details about those hosts, use GET /devices/entities/devices/v1 |
+| <table><tr><td colspan='2'>__[QueryIOCs](#queryiocs)__</td></tr><tr><td>PEP8</td><td>[query_iocs](#queryiocs)</td></tr></table>![Deprecated](https://img.shields.io/badge/-deprecated-red) | This operation has been superseded by the [IOC.indicator_search_v1](IOC#indicator_search_v1) operation and is no longer used. |
+| <table><tr><td colspan='2'>__[ProcessesRanOn](#processesranon)__</td></tr><tr><td>PEP8</td><td>[processes_ran_on](#processesranon)</td></tr></table> | Search for processes associated with a custom IOC |
+| <table><tr><td colspan='2'>__[entities_processes](#entities_processes)__</td></tr><tr><td>PEP8</td><td>[entities_processes](#entities_processes)</td></tr></table> | For the provided ProcessID retrieve the process details |
 
 
 ### DevicesCount
 Number of hosts in your customer account that have observed a given custom IOC
 
-#### Content-Type
-- Consumes: _application/json_
-- Produces: _application/json_
-
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| :white_check_mark: | __type__ | query | _string_ |  The type of the indicator. Valid types include:  sha256: A hex-encoded sha256 hash string. Length - min: 64, max: 64.  md5: A hex-encoded md5 hash string. Length - min 32, max: 32.  domain: A domain name. Length - min: 1, max: 200.  ipv4: An IPv4 address. Must be a valid IP address.  ipv6: An IPv6 address. Must be a valid IP address.  |
-| :white_check_mark: | __value__ | query | _string_ | The string representation of the indicator |
-
-#### Usage
-
-##### Service class example
-
-```python
-from falconpy import iocs as FalconIOCs
-
-falcon = FalconIOCs.Iocs(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'type': 'string',
-    'value': 'string'
-}
-
-response = falcon.DevicesCount(parameters=PARAMS)
-print(response)
-
-```
-
-##### Uber class example
-
-```python
-from falconpy import api_complete as FalconSDK
-
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
-
-PARAMS = {
-    'type': 'string',
-    'value': 'string'
-}
-
-response = falcon.command('DevicesCount', parameters=PARAMS)
-print(response)
-falcon.deauthenticate()
-```
-
-### GetIOC
-Get an IOC by providing a type and value
+#### PEP8 method name
+*devices_count*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -89,22 +38,30 @@ Get an IOC by providing a type and value
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import iocs as FalconIOCs
+from falconpy.iocs import Iocs
 
-falcon = FalconIOCs.Iocs(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
 
-PARAMS = {
-    'type': 'string',
-    'value': 'string'
-}
+response = falcon.devices_count(type="string", value="string")
+print(response)
 
-response = falcon.GetIOC(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+response = falcon.DevicesCount(type="string", value="string")
 print(response)
 
 ```
@@ -112,26 +69,94 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'type': 'string',
-    'value': 'string'
+    "type": "string",
+    "value": "string"
 }
 
-response = falcon.command('GetIOC', parameters=PARAMS)
+response = falcon.command("DevicesCount", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
-### CreateIOC
-Create a new IOC
+### GetIOC  ![Deprecated](https://img.shields.io/badge/-deprecated-red)
+This method is deprecated.
+This operation has been superseded by the [IOC.indicator_get_v1](IOC#indicator_get_v1) operation and is no longer used.
+
+#### PEP8 method name
+*get_ioc*
+
+#### Content-Type
+- Consumes: _application/json_
+- Produces: _application/json_
+
+#### Parameters
+| Required | Name  | Type  | Datatype | Description |
+| :---: | :---- | :---- | :-------- | :---------- |
+| :white_check_mark: | __type__ | query | _string_ |  The type of the indicator. Valid types include:  sha256: A hex-encoded sha256 hash string. Length - min: 64, max: 64.  md5: A hex-encoded md5 hash string. Length - min 32, max: 32.  domain: A domain name. Length - min: 1, max: 200.  ipv4: An IPv4 address. Must be a valid IP address.  ipv6: An IPv6 address. Must be a valid IP address.  |
+| :white_check_mark: | __value__ | query | _string_ | The string representation of the indicator |
+
+#### Usage
+
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+response = falcon.get_ioc(type="string", value="string")
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+response = falcon.GetIOC(type="string", value="string")
+print(response)
+
+```
+
+##### Uber class example
+
+```python
+from falconpy.api_complete import APIHarness
+
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
+
+PARAMS = {
+    "type": "string",
+    "value": "string"
+}
+
+response = falcon.command("GetIOC", parameters=PARAMS)
+print(response)
+
+```
+
+### CreateIOC  ![Deprecated](https://img.shields.io/badge/-deprecated-red)
+This method is deprecated.
+This operation has been superseded by the [IOC.indicator_create_v1](IOC#indicator_create_v1) operation and is no longer used.
+
+#### PEP8 method name
+*create_ioc*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -144,18 +169,35 @@ Create a new IOC
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import iocs as FalconIOCs
+from falconpy.iocs import Iocs
 
-falcon = FalconIOCs.Iocs(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.create_ioc(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.CreateIOC(body=BODY)
@@ -166,25 +208,27 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('CreateIOC', body=BODY)
+response = falcon.command("CreateIOC", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
-### DeleteIOC
-Delete an IOC by providing a type and value
+### DeleteIOC  ![Deprecated](https://img.shields.io/badge/-deprecated-red)
+This method is deprecated.
+This operation has been superseded by the [IOC.indicator_delete_v1](IOC#indicator_delete_v1) operation and is no longer used.
+
+#### PEP8 method name
+*delete_ioc*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -198,22 +242,30 @@ Delete an IOC by providing a type and value
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import iocs as FalconIOCs
+from falconpy.iocs import Iocs
 
-falcon = FalconIOCs.Iocs(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
 
-PARAMS = {
-    'type': 'string',
-    'value': 'string'
-}
+response = falcon.delete_ioc(type="string", value="string")
+print(response)
 
-response = falcon.DeleteIOC(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+response = falcon.DeleteIOC(type="string", value="string")
 print(response)
 
 ```
@@ -221,26 +273,28 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'type': 'string',
-    'value': 'string'
+    "type": "string",
+    "value": "string"
 }
 
-response = falcon.command('DeleteIOC', parameters=PARAMS)
+response = falcon.command("DeleteIOC", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
-### UpdateIOC
-Update an IOC by providing a type and value
+### UpdateIOC  ![Deprecated](https://img.shields.io/badge/-deprecated-red)
+This method is deprecated.
+This operation has been superseded by the [IOC.indicator_update_v1](IOC#indicator_update_v1) operation and is no longer used.
+
+#### PEP8 method name
+*update_ioc*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -255,26 +309,38 @@ Update an IOC by providing a type and value
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import iocs as FalconIOCs
+from falconpy.iocs import Iocs
 
-falcon = FalconIOCs.Iocs(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'type': 'string',
-    'value': 'string'
-}
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.UpdateIOC(parameters=PARAMS, body=BODY)
+response = falcon.update_ioc(type="string", value="string", body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.UpdateIOC(type="string", value="string", body=BODY)
 print(response)
 
 ```
@@ -282,30 +348,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'type': 'string',
-    'value': 'string'
+    "type": "string",
+    "value": "string"
 }
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('UpdateIOC', parameters=PARAMS, body=BODY)
+response = falcon.command("UpdateIOC", parameters=PARAMS, body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### DevicesRanOn
 Find hosts that have observed a given custom IOC. For details about those hosts, use GET /devices/entities/devices/v1
+
+#### PEP8 method name
+*devices_ran_on*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -321,24 +388,38 @@ Find hosts that have observed a given custom IOC. For details about those hosts,
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import iocs as FalconIOCs
+from falconpy.iocs import Iocs
 
-falcon = FalconIOCs.Iocs(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
 
-PARAMS = {
-    'type': 'string',
-    'value': 'string',
-    'limit': 'string',
-    'offset': 'string'
-}
+response = falcon.devices_ran_on(type="string",
+                                 value="string",
+                                 limit="string",
+                                 offset="string"
+                                 )
+print(response)
 
-response = falcon.DevicesRanOn(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+response = falcon.DevicesRanOn(type="string",
+                               value="string",
+                               limit="string",
+                               offset="string"
+                               )
 print(response)
 
 ```
@@ -346,28 +427,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'type': 'string',
-    'value': 'string',
-    'limit': 'string',
-    'offset': 'string'
+    "type": "string",
+    "value": "string",
+    "limit": "string",
+    "offset": "string"
 }
 
-response = falcon.command('DevicesRanOn', parameters=PARAMS)
+response = falcon.command("DevicesRanOn", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
-### QueryIOCs
-Search the custom IOCs in your customer account
+### QueryIOCs  ![Deprecated](https://img.shields.io/badge/-deprecated-red)
+This method is deprecated.
+This operation has been superseded by the [IOC.indicator_search_v1](IOC#indicator_search_v1) operation and is no longer used.
+
+#### PEP8 method name
+*query_iocs*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -378,8 +461,8 @@ Search the custom IOCs in your customer account
 | :---: | :---- | :---- | :-------- | :---------- |
 | | __types__ | query | _string_ |  The type of the indicator. Valid types include:  sha256: A hex-encoded sha256 hash string. Length - min: 64, max: 64.  md5: A hex-encoded md5 hash string. Length - min 32, max: 32.  domain: A domain name. Length - min: 1, max: 200.  ipv4: An IPv4 address. Must be a valid IP address.  ipv6: An IPv6 address. Must be a valid IP address.  |
 | | __values__ | query | _string_ | The string representation of the indicator |
-| | __from.expiration_timestamp__ | query | _string_ | Find custom IOCs created after this time (RFC-3339 timestamp) |
-| | __to.expiration_timestamp__ | query | _string_ | Find custom IOCs created before this time (RFC-3339 timestamp) |
+| | __from_expiration_timestamp__ | query | _string_ | Find custom IOCs created after this time (RFC-3339 timestamp) |
+| | __to_expiration_timestamp__ | query | _string_ | Find custom IOCs created before this time (RFC-3339 timestamp) |
 | | __policies__ | query | _string_ | ndetect: Find custom IOCs that produce notificationsnnnone: Find custom IOCs the particular indicator has been detected on a host. This is equivalent to turning the indicator off.  |
 | | __sources__ | query | _string_ | The source where this indicator originated. This can be used for tracking where this indicator was defined. Limit 200 characters. |
 | | __share_levels__ | query | _string_ | The level at which the indicator will be shared. Currently only red share level (not shared) is supported, indicating that the IOC isn't shared with other FH customers. |
@@ -389,30 +472,50 @@ Search the custom IOCs in your customer account
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import iocs as FalconIOCs
+from falconpy.iocs import Iocs
 
-falcon = FalconIOCs.Iocs(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
 
-PARAMS = {
-    'types': 'string',
-    'values': 'string',
-    'from.expiration_timestamp': 'string',
-    'to.expiration_timestamp': 'string',
-    'policies': 'string',
-    'sources': 'string',
-    'share_levels': 'string',
-    'created_by': 'string',
-    'deleted_by': 'string',
-    'include_deleted': 'string'
-}
+response = falcon.query_iocs(types="string",
+                             values="string",
+                             from_expiration_timestamp="string",
+                             to_expiration_timestamp="string",
+                             policies="string",
+                             sources="string",
+                             share_levels="string",
+                             created_by="string",
+                             deleted_by="string",
+                             include_deleted="string"
+                             )
+print(response)
 
-response = falcon.QueryIOCs(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+response = falcon.QueryIOCs(types="string",
+                            values="string",
+                            from_expiration_timestamp="string",
+                            to_expiration_timestamp="string",
+                            policies="string",
+                            sources="string",
+                            share_levels="string",
+                            created_by="string",
+                            deleted_by="string",
+                            include_deleted="string"
+                            )
 print(response)
 
 ```
@@ -420,34 +523,35 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'types': 'string',
-    'values': 'string',
-    'from.expiration_timestamp': 'string',
-    'to.expiration_timestamp': 'string',
-    'policies': 'string',
-    'sources': 'string',
-    'share_levels': 'string',
-    'created_by': 'string',
-    'deleted_by': 'string',
-    'include_deleted': 'string'
+    "types": "string",
+    "values": "string",
+    "from.expiration_timestamp": "string",
+    "to.expiration_timestamp": "string",
+    "policies": "string",
+    "sources": "string",
+    "share_levels": "string",
+    "created_by": "string",
+    "deleted_by": "string",
+    "include_deleted": "string"
 }
 
-response = falcon.command('QueryIOCs', parameters=PARAMS)
+response = falcon.command("QueryIOCs", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### ProcessesRanOn
 Search for processes associated with a custom IOC
+
+#### PEP8 method name
+*processes_ran_on*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -464,25 +568,40 @@ Search for processes associated with a custom IOC
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import iocs as FalconIOCs
+from falconpy.iocs import Iocs
 
-falcon = FalconIOCs.Iocs(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
 
-PARAMS = {
-    'type': 'string',
-    'value': 'string',
-    'device_id': 'string',
-    'limit': 'string',
-    'offset': 'string'
-}
+response = falcon.processes_ran_on(type="string",
+                                   value="string",
+                                   device_id="string",
+                                   limit="string",
+                                   offset="string"
+                                   )
+print(response)
 
-response = falcon.ProcessesRanOn(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+response = falcon.ProcessesRanOn(type="string",
+                                 value="string",
+                                 device_id="string",
+                                 limit="string",
+                                 offset="string"
+                                 )
 print(response)
 
 ```
@@ -490,29 +609,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'type': 'string',
-    'value': 'string',
-    'device_id': 'string',
-    'limit': 'string',
-    'offset': 'string'
+    "type": "string",
+    "value": "string",
+    "device_id": "string",
+    "limit": "string",
+    "offset": "string"
 }
 
-response = falcon.command('ProcessesRanOn', parameters=PARAMS)
+response = falcon.command("ProcessesRanOn", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### entities_processes
 For the provided ProcessID retrieve the process details
+
+#### PEP8 method name
+*entities_processes*
 
 #### Content-Type
 - Produces: _application/json_
@@ -524,19 +644,34 @@ For the provided ProcessID retrieve the process details
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import iocs as FalconIOCs
+from falconpy.iocs import Iocs
 
-falcon = FalconIOCs.Iocs(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.entities_processes(ids=IDS)
+response = falcon.entities_processes(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.iocs import Iocs
+
+falcon = Iocs(client_id="API_CLIENT_ID_HERE",
+              client_secret="API_CLIENT_SECRET_HERE"
+              )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.entities_processes(ids=id_list)
 print(response)
 
 ```
@@ -544,18 +679,16 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('entities.processes', ids=IDS)
+response = falcon.command("entities_processes", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 

@@ -2,25 +2,28 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Device Control Policies service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [queryCombinedDeviceControlPolicyMembers](#querycombineddevicecontrolpolicymembers) | Search for members of a Device Control Policy in your environment by providing an FQL filter and paging details. Returns a set of host details which match the filter criteria |
-| [queryCombinedDeviceControlPolicies](#querycombineddevicecontrolpolicies) | Search for Device Control Policies in your environment by providing an FQL filter and paging details. Returns a set of Device Control Policies which match the filter criteria |
-| [performDeviceControlPoliciesAction](#performdevicecontrolpoliciesaction) | Perform the specified action on the Device Control Policies specified in the request |
-| [setDeviceControlPoliciesPrecedence](#setdevicecontrolpoliciesprecedence) | Sets the precedence of Device Control Policies based on the order of IDs specified in the request. The first ID specified will have the highest precedence and the last ID specified will have the lowest. You must specify all non-Default Policies for a platform when updating precedence |
-| [getDeviceControlPolicies](#getdevicecontrolpolicies) | Retrieve a set of Device Control Policies by specifying their IDs |
-| [createDeviceControlPolicies](#createdevicecontrolpolicies) | Create Device Control Policies by specifying details about the policy to create |
-| [deleteDeviceControlPolicies](#deletedevicecontrolpolicies) | Delete a set of Device Control Policies by specifying their IDs |
-| [updateDeviceControlPolicies](#updatedevicecontrolpolicies) | Update Device Control Policies by specifying the ID of the policy and details to update |
-| [queryDeviceControlPolicyMembers](#querydevicecontrolpolicymembers) | Search for members of a Device Control Policy in your environment by providing an FQL filter and paging details. Returns a set of Agent IDs which match the filter criteria |
-| [queryDeviceControlPolicies](#querydevicecontrolpolicies) | Search for Device Control Policies in your environment by providing an FQL filter and paging details. Returns a set of Device Control Policy IDs which match the filter criteria |
+| <table><tr><td colspan='2'>__[queryCombinedDeviceControlPolicyMembers](#querycombineddevicecontrolpolicymembers)__</td></tr><tr><td>PEP8</td><td>[query_combined_policy_members](#querycombineddevicecontrolpolicymembers)</td></tr></table> | Search for members of a Device Control Policy in your environment by providing an FQL filter and paging details. Returns a set of host details which match the filter criteria |
+| <table><tr><td colspan='2'>__[queryCombinedDeviceControlPolicies](#querycombineddevicecontrolpolicies)__</td></tr><tr><td>PEP8</td><td>[query_combined_policies](#querycombineddevicecontrolpolicies)</td></tr></table> | Search for Device Control Policies in your environment by providing an FQL filter and paging details. Returns a set of Device Control Policies which match the filter criteria |
+| <table><tr><td colspan='2'>__[performDeviceControlPoliciesAction](#performdevicecontrolpoliciesaction)__</td></tr><tr><td>PEP8</td><td>[perform_action](#performdevicecontrolpoliciesaction)</td></tr></table> | Perform the specified action on the Device Control Policies specified in the request |
+| <table><tr><td colspan='2'>__[setDeviceControlPoliciesPrecedence](#setdevicecontrolpoliciesprecedence)__</td></tr><tr><td>PEP8</td><td>[set_precedence](#setdevicecontrolpoliciesprecedence)</td></tr></table> | Sets the precedence of Device Control Policies based on the order of IDs specified in the request. The first ID specified will have the highest precedence and the last ID specified will have the lowest. You must specify all non-Default Policies for a platform when updating precedence |
+| <table><tr><td colspan='2'>__[getDeviceControlPolicies](#getdevicecontrolpolicies)__</td></tr><tr><td>PEP8</td><td>[get_policies](#getdevicecontrolpolicies)</td></tr></table> | Retrieve a set of Device Control Policies by specifying their IDs |
+| <table><tr><td colspan='2'>__[createDeviceControlPolicies](#createdevicecontrolpolicies)__</td></tr><tr><td>PEP8</td><td>[create_policies](#createdevicecontrolpolicies)</td></tr></table> | Create Device Control Policies by specifying details about the policy to create |
+| <table><tr><td colspan='2'>__[deleteDeviceControlPolicies](#deletedevicecontrolpolicies)__</td></tr><tr><td>PEP8</td><td>[delete_policies](#deletedevicecontrolpolicies)</td></tr></table> | Delete a set of Device Control Policies by specifying their IDs |
+| <table><tr><td colspan='2'>__[updateDeviceControlPolicies](#updatedevicecontrolpolicies)__</td></tr><tr><td>PEP8</td><td>[update_policies](#updatedevicecontrolpolicies)</td></tr></table> | Update Device Control Policies by specifying the ID of the policy and details to update |
+| <table><tr><td colspan='2'>__[queryDeviceControlPolicyMembers](#querydevicecontrolpolicymembers)__</td></tr><tr><td>PEP8</td><td>[query_policy_members](#querydevicecontrolpolicymembers)</td></tr></table> | Search for members of a Device Control Policy in your environment by providing an FQL filter and paging details. Returns a set of Agent IDs which match the filter criteria |
+| <table><tr><td colspan='2'>__[queryDeviceControlPolicies](#querydevicecontrolpolicies)__</td></tr><tr><td>PEP8</td><td>[query_policies](#querydevicecontrolpolicies)</td></tr></table> | Search for Device Control Policies in your environment by providing an FQL filter and paging details. Returns a set of Device Control Policy IDs which match the filter criteria |
 
 
 ### queryCombinedDeviceControlPolicyMembers
 Search for members of a Device Control Policy in your environment by providing an FQL filter and paging details. Returns a set of host details which match the filter criteria
+
+#### PEP8 method name
+*query_combined_policy_members*
 
 #### Content-Type
 - Produces: _application/json_
@@ -36,25 +39,40 @@ Search for members of a Device Control Policy in your environment by providing a
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
-PARAMS = {
-    'id': 'string',
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
-}
+response = falcon.query_combined_policy_members(id="string",
+                                                filter="string",
+                                                offset=integer,
+                                                limit=integer,
+                                                sort="string"
+                                                )
+print(response)
 
-response = falcon.queryCombinedDeviceControlPolicyMembers(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+response = falcon.queryCombinedDeviceControlPolicyMembers(id="string",
+                                                          filter="string",
+                                                          offset=integer,
+                                                          limit=integer,
+                                                          sort="string"
+                                                          )
 print(response)
 
 ```
@@ -62,29 +80,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'id': 'string',
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
+    "id": "string",
+    "filter": "string",
+    "offset": integer,
+    "limit": integer,
+    "sort": "string"
 }
 
-response = falcon.command('queryCombinedDeviceControlPolicyMembers', parameters=PARAMS)
+response = falcon.command("queryCombinedDeviceControlPolicyMembers", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### queryCombinedDeviceControlPolicies
 Search for Device Control Policies in your environment by providing an FQL filter and paging details. Returns a set of Device Control Policies which match the filter criteria
+
+#### PEP8 method name
+*query_combined_policies*
 
 #### Content-Type
 - Produces: _application/json_
@@ -99,24 +118,38 @@ Search for Device Control Policies in your environment by providing an FQL filte
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
-PARAMS = {
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
-}
+response = falcon.query_combined_policies(filter="string",
+                                          offset=integer,
+                                          limit=integer,
+                                          sort="string"
+                                          )
+print(response)
 
-response = falcon.queryCombinedDeviceControlPolicies(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+response = falcon.queryCombinedDeviceControlPolicies(filter="string",
+                                                     offset=integer,
+                                                     limit=integer,
+                                                     sort="string"
+                                                     )
 print(response)
 
 ```
@@ -124,28 +157,29 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
+    "filter": "string",
+    "offset": integer,
+    "limit": integer,
+    "sort": "string"
 }
 
-response = falcon.command('queryCombinedDeviceControlPolicies', parameters=PARAMS)
+response = falcon.command("queryCombinedDeviceControlPolicies", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### performDeviceControlPoliciesAction
 Perform the specified action on the Device Control Policies specified in the request
+
+#### PEP8 method name
+*perform_action*
 
 #### Content-Type
 - Produces: _application/json_
@@ -158,25 +192,38 @@ Perform the specified action on the Device Control Policies specified in the req
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'action_name': 'string'
-}
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.performDeviceControlPoliciesAction(parameters=PARAMS, body=BODY)
+response = falcon.perform_action(action_name="string", body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.performDeviceControlPoliciesAction(action_name="string", body=BODY)
 print(response)
 
 ```
@@ -184,29 +231,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'action_name': 'string'
+    "action_name": "string"
 }
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('performDeviceControlPoliciesAction', parameters=PARAMS, body=BODY)
+response = falcon.command("performDeviceControlPoliciesAction", parameters=PARAMS, body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### setDeviceControlPoliciesPrecedence
 Sets the precedence of Device Control Policies based on the order of IDs specified in the request. The first ID specified will have the highest precedence and the last ID specified will have the lowest. You must specify all non-Default Policies for a platform when updating precedence
+
+#### PEP8 method name
+*set_precedence*
 
 #### Content-Type
 - Produces: _application/json_
@@ -218,18 +266,35 @@ Sets the precedence of Device Control Policies based on the order of IDs specifi
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.set_precedence(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.setDeviceControlPoliciesPrecedence(body=BODY)
@@ -240,25 +305,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('setDeviceControlPoliciesPrecedence', body=BODY)
+response = falcon.command("setDeviceControlPoliciesPrecedence", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### getDeviceControlPolicies
 Retrieve a set of Device Control Policies by specifying their IDs
+
+#### PEP8 method name
+*get_policies*
 
 #### Content-Type
 - Produces: _application/json_
@@ -270,19 +336,34 @@ Retrieve a set of Device Control Policies by specifying their IDs
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.getDeviceControlPolicies(ids=IDS)
+response = falcon.get_policies(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.getDeviceControlPolicies(ids=id_list)
 print(response)
 
 ```
@@ -290,23 +371,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('getDeviceControlPolicies', ids=IDS)
+response = falcon.command("getDeviceControlPolicies", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### createDeviceControlPolicies
 Create Device Control Policies by specifying details about the policy to create
+
+#### PEP8 method name
+*create_policies*
 
 #### Content-Type
 - Produces: _application/json_
@@ -318,18 +400,35 @@ Create Device Control Policies by specifying details about the policy to create
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.create_policies(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.createDeviceControlPolicies(body=BODY)
@@ -340,25 +439,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('createDeviceControlPolicies', body=BODY)
+response = falcon.command("createDeviceControlPolicies", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### deleteDeviceControlPolicies
 Delete a set of Device Control Policies by specifying their IDs
+
+#### PEP8 method name
+*delete_policies*
 
 #### Content-Type
 - Produces: _application/json_
@@ -370,19 +470,34 @@ Delete a set of Device Control Policies by specifying their IDs
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.deleteDeviceControlPolicies(ids=IDS)
+response = falcon.delete_policies(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.deleteDeviceControlPolicies(ids=id_list)
 print(response)
 
 ```
@@ -390,23 +505,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('deleteDeviceControlPolicies', ids=IDS)
+response = falcon.command("deleteDeviceControlPolicies", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### updateDeviceControlPolicies
 Update Device Control Policies by specifying the ID of the policy and details to update
+
+#### PEP8 method name
+*update_policies*
 
 #### Content-Type
 - Produces: _application/json_
@@ -418,18 +534,35 @@ Update Device Control Policies by specifying the ID of the policy and details to
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.update_policies(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.updateDeviceControlPolicies(body=BODY)
@@ -440,25 +573,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('updateDeviceControlPolicies', body=BODY)
+response = falcon.command("updateDeviceControlPolicies", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### queryDeviceControlPolicyMembers
 Search for members of a Device Control Policy in your environment by providing an FQL filter and paging details. Returns a set of Agent IDs which match the filter criteria
+
+#### PEP8 method name
+*query_policy_members*
 
 #### Content-Type
 - Produces: _application/json_
@@ -474,25 +608,40 @@ Search for members of a Device Control Policy in your environment by providing a
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
-PARAMS = {
-    'id': 'string',
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
-}
+response = falcon.query_policy_members(id="string",
+                                       filter="string",
+                                       offset=integer,
+                                       limit=integer,
+                                       sort="string"
+                                       )
+print(response)
 
-response = falcon.queryDeviceControlPolicyMembers(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+response = falcon.queryDeviceControlPolicyMembers(id="string",
+                                                  filter="string",
+                                                  offset=integer,
+                                                  limit=integer,
+                                                  sort="string"
+                                                  )
 print(response)
 
 ```
@@ -500,29 +649,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'id': 'string',
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
+    "id": "string",
+    "filter": "string",
+    "offset": integer,
+    "limit": integer,
+    "sort": "string"
 }
 
-response = falcon.command('queryDeviceControlPolicyMembers', parameters=PARAMS)
+response = falcon.command("queryDeviceControlPolicyMembers", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### queryDeviceControlPolicies
 Search for Device Control Policies in your environment by providing an FQL filter and paging details. Returns a set of Device Control Policy IDs which match the filter criteria
+
+#### PEP8 method name
+*query_policies*
 
 #### Content-Type
 - Produces: _application/json_
@@ -537,24 +687,38 @@ Search for Device Control Policies in your environment by providing an FQL filte
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import device_control_policies as FalconDCP
+from falconpy.device_control_policies import DeviceControlPolicies
 
-falcon = FalconDCP.Device_Control_Policies(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
 
-PARAMS = {
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
-}
+response = falcon.query_policies(filter="string",
+                                 offset=integer,
+                                 limit=integer,
+                                 sort="string"
+                                 )
+print(response)
 
-response = falcon.queryDeviceControlPolicies(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.device_control_policies import DeviceControlPolicies
+
+falcon = DeviceControlPolicies(client_id="API_CLIENT_ID_HERE",
+                               client_secret="API_CLIENT_SECRET_HERE"
+                               )
+
+response = falcon.queryDeviceControlPolicies(filter="string",
+                                             offset=integer,
+                                             limit=integer,
+                                             sort="string"
+                                             )
 print(response)
 
 ```
@@ -562,23 +726,21 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
+    "filter": "string",
+    "offset": integer,
+    "limit": integer,
+    "sort": "string"
 }
 
-response = falcon.command('queryDeviceControlPolicies', parameters=PARAMS)
+response = falcon.command("queryDeviceControlPolicies", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

@@ -2,16 +2,20 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Zero Trust Assessment service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [getAssessmentV1](#getassessmentv1) | Get Zero Trust Assessment data for one or more hosts by providing agent IDs (AID) and a customer ID (CID). |
+| <table><tr><td colspan='2'>__[getAssessmentV1](#getassessmentv1)__</td></tr><tr><td>PEP8</td><td>[get_assessment](#getassessmentv1)</td></tr></table> | Get Zero Trust Assessment data for one or more hosts by providing agent IDs (AID) and a customer ID (CID). |
+| <table><tr><td colspan='2'>__[getComplianceV1](#getcompliancev1)__</td></tr><tr><td>PEP8</td><td>[get_compliance](#getcompliancev1)</td></tr></table> | Get the Zero Trust Assessment compliance report for one customer ID (CID). |
 
 
 ### getAssessmentV1
 Get Zero Trust Assessment data for one or more hosts by providing agent IDs (AID) and a customer ID (CID).
+
+#### PEP8 method name
+*get_assessment*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -24,19 +28,34 @@ Get Zero Trust Assessment data for one or more hosts by providing agent IDs (AID
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import zero_trust_assessment as FalconZTA
+from falconpy.zero_trust_assessment import ZeroTrustAssessment
 
-falcon = FalconZTA.Zero_Trust_Assessment(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = ZeroTrustAssessment(client_id="API_CLIENT_ID_HERE",
+                             client_secret="API_CLIENT_SECRET_HERE"
+                             )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.getAssessmentV1(ids=IDS)
+response = falcon.get_assessment(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.zero_trust_assessment import ZeroTrustAssessment
+
+falcon = ZeroTrustAssessment(client_id="API_CLIENT_ID_HERE",
+                             client_secret="API_CLIENT_SECRET_HERE"
+                             )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.getAssessmentV1(ids=id_list)
 print(response)
 
 ```
@@ -44,18 +63,72 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('getAssessmentV1', ids=IDS)
+response = falcon.command("getAssessmentV1", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
+```
+
+### getComplianceV1
+Get the Zero Trust Assessment compliance report for one customer ID (CID).
+
+#### PEP8 method name
+*get_compliance*
+
+#### Content-Type
+- Consumes: _application/json_
+- Produces: _application/json_
+
+#### Parameters
+No parameters
+#### Usage
+
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.zero_trust_assessment import ZeroTrustAssessment
+
+falcon = ZeroTrustAssessment(client_id="API_CLIENT_ID_HERE",
+                             client_secret="API_CLIENT_SECRET_HERE"
+                             )
+
+response = falcon.get_compliance()
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.zero_trust_assessment import ZeroTrustAssessment
+
+falcon = ZeroTrustAssessment(client_id="API_CLIENT_ID_HERE",
+                             client_secret="API_CLIENT_SECRET_HERE"
+                             )
+
+response = falcon.getComplianceV1()
+print(response)
+
+```
+
+##### Uber class example
+
+```python
+from falconpy.api_complete import APIHarness
+
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
+
+response = falcon.command("getComplianceV1")
+print(response)
+
 ```
 

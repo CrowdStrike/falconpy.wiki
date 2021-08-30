@@ -2,24 +2,27 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the D4C Registration service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-X%20No-red.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [GetCSPMAzureAccount](#getcspmazureaccount) | Return information about Azure account registration |
-| [CreateCSPMAzureAccount](#createcspmazureaccount) | Creates a new account in our system for a customer and generates a script for them to run in their cloud environment to grant us access. |
-| [UpdateCSPMAzureAccountClientID](#updatecspmazureaccountclientid) | Update an Azure service account in our system by with the user-created client_id created with the public key we've provided |
-| [GetCSPMAzureUserScriptsAttachment](#getcspmazureuserscriptsattachment) | Return a script for customer to run in their cloud environment to grant us access to their Azure environment as a downloadable attachment |
-| [GetCSPMAzureUserScripts](#getcspmazureuserscripts) | Return a script for customer to run in their cloud environment to grant us access to their Azure environment |
-| [GetCSPMCGPAccount](#getcspmcgpaccount) | Returns information about the current status of an GCP account. |
-| [CreateCSPMGCPAccount](#createcspmgcpaccount) | Creates a new account in our system for a customer and generates a new service account for them to add access to in their GCP environment to grant us access. |
-| [GetCSPMGCPUserScriptsAttachment](#getcspmgcpuserscriptsattachment) | Return a script for customer to run in their cloud environment to grant us access to their GCP environment as a downloadable attachment |
-| [GetCSPMGCPUserScripts](#getcspmgcpuserscripts) | Return a script for customer to run in their cloud environment to grant us access to their GCP environment |
+| <table><tr><td colspan='2'>__[GetCSPMAzureAccount](#getcspmazureaccount)__</td></tr><tr><td>PEP8</td><td>[get_azure_account](#getcspmazureaccount)</td></tr></table> | Return information about Azure account registration |
+| <table><tr><td colspan='2'>__[CreateCSPMAzureAccount](#createcspmazureaccount)__</td></tr><tr><td>PEP8</td><td>[create_azure_account](#createcspmazureaccount)</td></tr></table> | Creates a new account in our system for a customer and generates a script for them to run in their cloud environment to grant us access. |
+| <table><tr><td colspan='2'>__[UpdateCSPMAzureAccountClientID](#updatecspmazureaccountclientid)__</td></tr><tr><td>PEP8</td><td>[update_azure_account_client_id](#updatecspmazureaccountclientid)</td></tr></table> | Update an Azure service account in our system by with the user-created client_id created with the public key we've provided |
+| <table><tr><td colspan='2'>__[GetCSPMAzureUserScriptsAttachment](#getcspmazureuserscriptsattachment)__</td></tr><tr><td>PEP8</td><td>[get_azure_user_scripts_attachment](#getcspmazureuserscriptsattachment)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their Azure environment as a downloadable attachment |
+| <table><tr><td colspan='2'>__[GetCSPMAzureUserScripts](#getcspmazureuserscripts)__</td></tr><tr><td>PEP8</td><td>[get_azure_user_scripts](#getcspmazureuserscripts)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their Azure environment |
+| <table><tr><td colspan='2'>__[GetCSPMCGPAccount](#getcspmcgpaccount)__</td></tr><tr><td>PEP8</td><td>[get_gcp_account](#getcspmcgpaccount)</td></tr></table> | Returns information about the current status of an GCP account. |
+| <table><tr><td colspan='2'>__[CreateCSPMGCPAccount](#createcspmgcpaccount)__</td></tr><tr><td>PEP8</td><td>[create_gcp_account](#createcspmgcpaccount)</td></tr></table> | Creates a new account in our system for a customer and generates a new service account for them to add access to in their GCP environment to grant us access. |
+| <table><tr><td colspan='2'>__[GetCSPMGCPUserScriptsAttachment](#getcspmgcpuserscriptsattachment)__</td></tr><tr><td>PEP8</td><td>[get_gcp_user_scripts_attachment](#getcspmgcpuserscriptsattachment)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their GCP environment as a downloadable attachment |
+| <table><tr><td colspan='2'>__[GetCSPMGCPUserScripts](#getcspmgcpuserscripts)__</td></tr><tr><td>PEP8</td><td>[get_gcp_user_scripts](#getcspmgcpuserscripts)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their GCP environment |
 
 
 ### GetCSPMAzureAccount
 Return information about Azure account registration
+
+#### PEP8 method name
+*get_azure_account*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -29,34 +32,67 @@ Return information about Azure account registration
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
 | | __ids__ | query | array (_string_) | SubscriptionIDs of accounts to select for this status operation. If this is empty then all accounts are returned. |
-| | __scan-type__ | query | _string_ | Type of scan, dry or full, to perform on selected accounts |
+| | __scan_type__ | query | _string_ | Type of scan, dry or full, to perform on selected accounts |
 
 #### Usage
+
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.get_azure_account(scan_type="string", ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.GetCSPMAzureAccount(scan_type="string", ids=id_list)
+print(response)
+
+```
 
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'scan-type': 'string'
+    "scan-type": "string"
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('GetCSPMAzureAccount', parameters=PARAMS, ids=IDS)
+response = falcon.command("GetCSPMAzureAccount", parameters=PARAMS, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### CreateCSPMAzureAccount
 Creates a new account in our system for a customer and generates a script for them to run in their cloud environment to grant us access.
+
+#### PEP8 method name
+*create_azure_account*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -69,28 +105,65 @@ Creates a new account in our system for a customer and generates a script for th
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.create_azure_account(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.CreateCSPMAzureAccount(body=BODY)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('CreateCSPMAzureAccount', body=BODY)
+response = falcon.command("CreateCSPMAzureAccount", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### UpdateCSPMAzureAccountClientID
 Update an Azure service account in our system by with the user-created client_id created with the public key we've provided
+
+#### PEP8 method name
+*update_azure_account_client_id*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -103,28 +176,57 @@ Update an Azure service account in our system by with the user-created client_id
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.update_azure_account_client_id(id="string")
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.UpdateCSPMAzureAccountClientID(id="string")
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'id': 'string'
+    "id": "string"
 }
 
-response = falcon.command('UpdateCSPMAzureAccountClientID', parameters=PARAMS)
+response = falcon.command("UpdateCSPMAzureAccountClientID", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetCSPMAzureUserScriptsAttachment
 Return a script for customer to run in their cloud environment to grant us access to their Azure environment as a downloadable attachment
+
+#### PEP8 method name
+*get_azure_user_scripts_attachment*
 
 #### Content-Type
 - Produces: _application/json_
@@ -133,24 +235,53 @@ Return a script for customer to run in their cloud environment to grant us acces
 No parameters
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.get_azure_user_scripts_attachment()
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.GetCSPMAzureUserScriptsAttachment()
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-response = falcon.command('GetCSPMAzureUserScriptsAttachment')
+response = falcon.command("GetCSPMAzureUserScriptsAttachment")
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetCSPMAzureUserScripts
 Return a script for customer to run in their cloud environment to grant us access to their Azure environment
+
+#### PEP8 method name
+*get_azure_user_scripts*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -160,24 +291,53 @@ Return a script for customer to run in their cloud environment to grant us acces
 No parameters
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.get_azure_user_scripts()
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.GetCSPMAzureUserScripts()
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-response = falcon.command('GetCSPMAzureUserScripts')
+response = falcon.command("GetCSPMAzureUserScripts")
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetCSPMCGPAccount
 Returns information about the current status of an GCP account.
+
+#### PEP8 method name
+*get_gcp_account*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -186,35 +346,68 @@ Returns information about the current status of an GCP account.
 #### Parameters
 | Required | Name  | Type  | Datatype | Description |
 | :---: | :---- | :---- | :-------- | :---------- |
-| | __scan-type__ | query | _string_ | Type of scan, dry or full, to perform on selected accounts |
+| | __scan_type__ | query | _string_ | Type of scan, dry or full, to perform on selected accounts |
 | | __ids__ | query | array (_string_) | Parent IDs of accounts |
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.get_gcp_account(scan_type="string", ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.GetCSPMCGPAccount(scan_type="string", ids=id_list)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'scan-type': 'string'
+    "scan-type": "string"
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('GetCSPMCGPAccount', parameters=PARAMS, ids=IDS)
+response = falcon.command("GetCSPMCGPAccount", parameters=PARAMS, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### CreateCSPMGCPAccount
 Creates a new account in our system for a customer and generates a new service account for them to add access to in their GCP environment to grant us access.
+
+#### PEP8 method name
+*create_gcp_account*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -227,28 +420,65 @@ Creates a new account in our system for a customer and generates a new service a
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.create_gcp_account(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.CreateCSPMGCPAccount(body=BODY)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('CreateCSPMGCPAccount', body=BODY)
+response = falcon.command("CreateCSPMGCPAccount", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetCSPMGCPUserScriptsAttachment
 Return a script for customer to run in their cloud environment to grant us access to their GCP environment as a downloadable attachment
+
+#### PEP8 method name
+*get_gcp_user_scripts_attachment*
 
 #### Content-Type
 - Produces: _application/json_
@@ -257,24 +487,53 @@ Return a script for customer to run in their cloud environment to grant us acces
 No parameters
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.get_gcp_user_scripts_attachment()
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.GetCSPMGCPUserScriptsAttachment()
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-response = falcon.command('GetCSPMGCPUserScriptsAttachment')
+response = falcon.command("GetCSPMGCPUserScriptsAttachment")
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetCSPMGCPUserScripts
 Return a script for customer to run in their cloud environment to grant us access to their GCP environment
+
+#### PEP8 method name
+*get_gcp_user_scripts*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -284,19 +543,45 @@ Return a script for customer to run in their cloud environment to grant us acces
 No parameters
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.get_gcp_user_scripts()
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.d4c_registration import D4CRegistration
+
+falcon = D4CRegistration(client_id="API_CLIENT_ID_HERE",
+                         client_secret="API_CLIENT_SECRET_HERE"
+                         )
+
+response = falcon.GetCSPMGCPUserScripts()
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-response = falcon.command('GetCSPMGCPUserScripts')
+response = falcon.command("GetCSPMGCPUserScripts")
 print(response)
-falcon.deauthenticate()
+
 ```
 

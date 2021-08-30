@@ -2,29 +2,32 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Intel service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [QueryIntelActorEntities](#queryintelactorentities) | Get info about actors that match provided FQL filters. |
-| [QueryIntelIndicatorEntities](#queryintelindicatorentities) | Get info about indicators that match provided FQL filters. |
-| [QueryIntelReportEntities](#queryintelreportentities) | Get info about reports that match provided FQL filters. |
-| [GetIntelActorEntities](#getintelactorentities) | Retrieve specific actors using their actor IDs. |
-| [GetIntelIndicatorEntities](#getintelindicatorentities) | Retrieve specific indicators using their indicator IDs. |
-| [GetIntelReportPDF](#getintelreportpdf) | Return a Report PDF attachment |
-| [GetIntelReportEntities](#getintelreportentities) | Retrieve specific reports using their report IDs. |
-| [GetIntelRuleFile](#getintelrulefile) | Download earlier rule sets. |
-| [GetLatestIntelRuleFile](#getlatestintelrulefile) | Download the latest rule set. |
-| [GetIntelRuleEntities](#getintelruleentities) | Retrieve details for rule sets for the specified ids. |
-| [QueryIntelActorIds](#queryintelactorids) | Get actor IDs that match provided FQL filters. |
-| [QueryIntelIndicatorIds](#queryintelindicatorids) | Get indicators IDs that match provided FQL filters. |
-| [QueryIntelReportIds](#queryintelreportids) | Get report IDs that match provided FQL filters. |
-| [QueryIntelRuleIds](#queryintelruleids) | Search for rule IDs that match provided filter criteria. |
+| <table><tr><td colspan='2'>__[QueryIntelActorEntities](#queryintelactorentities)__</td></tr><tr><td>PEP8</td><td>[query_actor_entities](#queryintelactorentities)</td></tr></table> | Get info about actors that match provided FQL filters. |
+| <table><tr><td colspan='2'>__[QueryIntelIndicatorEntities](#queryintelindicatorentities)__</td></tr><tr><td>PEP8</td><td>[query_indicator_entities](#queryintelindicatorentities)</td></tr></table> | Get info about indicators that match provided FQL filters. |
+| <table><tr><td colspan='2'>__[QueryIntelReportEntities](#queryintelreportentities)__</td></tr><tr><td>PEP8</td><td>[query_report_entities](#queryintelreportentities)</td></tr></table> | Get info about reports that match provided FQL filters. |
+| <table><tr><td colspan='2'>__[GetIntelActorEntities](#getintelactorentities)__</td></tr><tr><td>PEP8</td><td>[get_actor_entities](#getintelactorentities)</td></tr></table> | Retrieve specific actors using their actor IDs. |
+| <table><tr><td colspan='2'>__[GetIntelIndicatorEntities](#getintelindicatorentities)__</td></tr><tr><td>PEP8</td><td>[get_indicator_entities](#getintelindicatorentities)</td></tr></table> | Retrieve specific indicators using their indicator IDs. |
+| <table><tr><td colspan='2'>__[GetIntelReportPDF](#getintelreportpdf)__</td></tr><tr><td>PEP8</td><td>[get_report_pdf](#getintelreportpdf)</td></tr></table> | Return a Report PDF attachment |
+| <table><tr><td colspan='2'>__[GetIntelReportEntities](#getintelreportentities)__</td></tr><tr><td>PEP8</td><td>[get_report_entities](#getintelreportentities)</td></tr></table> | Retrieve specific reports using their report IDs. |
+| <table><tr><td colspan='2'>__[GetIntelRuleFile](#getintelrulefile)__</td></tr><tr><td>PEP8</td><td>[get_rule_file](#getintelrulefile)</td></tr></table> | Download earlier rule sets. |
+| <table><tr><td colspan='2'>__[GetLatestIntelRuleFile](#getlatestintelrulefile)__</td></tr><tr><td>PEP8</td><td>[get_latest_rule_file](#getlatestintelrulefile)</td></tr></table> | Download the latest rule set. |
+| <table><tr><td colspan='2'>__[GetIntelRuleEntities](#getintelruleentities)__</td></tr><tr><td>PEP8</td><td>[get_rule_entities](#getintelruleentities)</td></tr></table> | Retrieve details for rule sets for the specified ids. |
+| <table><tr><td colspan='2'>__[QueryIntelActorIds](#queryintelactorids)__</td></tr><tr><td>PEP8</td><td>[query_actor_ids](#queryintelactorids)</td></tr></table> | Get actor IDs that match provided FQL filters. |
+| <table><tr><td colspan='2'>__[QueryIntelIndicatorIds](#queryintelindicatorids)__</td></tr><tr><td>PEP8</td><td>[query_indicator_ids](#queryintelindicatorids)</td></tr></table> | Get indicators IDs that match provided FQL filters. |
+| <table><tr><td colspan='2'>__[QueryIntelReportIds](#queryintelreportids)__</td></tr><tr><td>PEP8</td><td>[query_report_ids](#queryintelreportids)</td></tr></table> | Get report IDs that match provided FQL filters. |
+| <table><tr><td colspan='2'>__[QueryIntelRuleIds](#queryintelruleids)__</td></tr><tr><td>PEP8</td><td>[query_rule_ids](#queryintelruleids)</td></tr></table> | Search for rule IDs that match provided filter criteria. |
 
 
 ### QueryIntelActorEntities
 Get info about actors that match provided FQL filters.
+
+#### PEP8 method name
+*query_actor_entities*
 
 #### Content-Type
 - Produces: _application/json_
@@ -41,29 +44,42 @@ Get info about actors that match provided FQL filters.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'fields': [
-       'string',
-       'string'
-    ]
-}
+response = falcon.query_actor_entities(offset=integer,
+                                       limit=integer,
+                                       sort="string",
+                                       filter="string",
+                                       q="string",
+                                       fields=["string", "string"]
+                                       )
+print(response)
 
-response = falcon.QueryIntelActorEntities(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+response = falcon.QueryIntelActorEntities(offset=integer,
+                                          limit=integer,
+                                          sort="string",
+                                          filter="string",
+                                          q="string",
+                                          fields=["string", "string"]
+                                          )
 print(response)
 
 ```
@@ -71,33 +87,34 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'fields': [
-       'string',
-       'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string",
+    "q": "string",
+    "fields": [
+       "string",
+       "string"
     ]
 }
 
-response = falcon.command('QueryIntelActorEntities', parameters=PARAMS)
+response = falcon.command("QueryIntelActorEntities", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryIntelIndicatorEntities
 Get info about indicators that match provided FQL filters.
+
+#### PEP8 method name
+*query_indicator_entities*
 
 #### Content-Type
 - Produces: _application/json_
@@ -114,26 +131,42 @@ Get info about indicators that match provided FQL filters.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'include_deleted': boolean
-}
+response = falcon.query_indicator_entities(offset=integer,
+                                           limit=integer,
+                                           sort="string",
+                                           filter="string",
+                                           q="string",
+                                           include_deleted=boolean
+                                           )
+print(response)
 
-response = falcon.QueryIntelIndicatorEntities(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+response = falcon.QueryIntelIndicatorEntities(offset=integer,
+                                              limit=integer,
+                                              sort="string",
+                                              filter="string",
+                                              q="string",
+                                              include_deleted=boolean
+                                              )
 print(response)
 
 ```
@@ -141,30 +174,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'include_deleted': boolean
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string",
+    "q": "string",
+    "include_deleted": boolean
 }
 
-response = falcon.command('QueryIntelIndicatorEntities', parameters=PARAMS)
+response = falcon.command("QueryIntelIndicatorEntities", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryIntelReportEntities
 Get info about reports that match provided FQL filters.
+
+#### PEP8 method name
+*query_report_entities*
 
 #### Content-Type
 - Produces: _application/json_
@@ -181,29 +215,42 @@ Get info about reports that match provided FQL filters.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'fields': [
-       'string',
-       'string'
-    ]
-}
+response = falcon.query_report_entities(offset=integer,
+                                        limit=integer,
+                                        sort="string",
+                                        filter="string",
+                                        q="string",
+                                        fields=["string", "string"]
+                                        )
+print(response)
 
-response = falcon.QueryIntelReportEntities(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+response = falcon.QueryIntelReportEntities(offset=integer,
+                                           limit=integer,
+                                           sort="string",
+                                           filter="string",
+                                           q="string",
+                                           fields=["string", "string"]
+                                           )
 print(response)
 
 ```
@@ -211,33 +258,34 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'fields': [
-       'string',
-       'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string",
+    "q": "string",
+    "fields": [
+       "string",
+       "string"
     ]
 }
 
-response = falcon.command('QueryIntelReportEntities', parameters=PARAMS)
+response = falcon.command("QueryIntelReportEntities", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetIntelActorEntities
 Retrieve specific actors using their actor IDs.
+
+#### PEP8 method name
+*get_actor_entities*
 
 #### Content-Type
 - Produces: _application/json_
@@ -250,26 +298,34 @@ Retrieve specific actors using their actor IDs.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'fields': [
-       'string',
-       'string'
-    ]
-}
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-IDS = 'ID1,ID2,ID3'
+response = falcon.get_actor_entities(fields=["string", "string"], ids=id_list)
+print(response)
 
-response = falcon.GetIntelActorEntities(parameters=PARAMS, ids=IDS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.GetIntelActorEntities(fields=["string", "string"], ids=id_list)
 print(response)
 
 ```
@@ -277,30 +333,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'fields': [
-       'string',
-       'string'
+    "fields": [
+       "string",
+       "string"
     ]
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('GetIntelActorEntities', parameters=PARAMS, ids=IDS)
+response = falcon.command("GetIntelActorEntities", parameters=PARAMS, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetIntelIndicatorEntities
 Retrieve specific indicators using their indicator IDs.
+
+#### PEP8 method name
+*get_indicator_entities*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -313,18 +370,35 @@ Retrieve specific indicators using their indicator IDs.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.get_indicator_entities(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.GetIntelIndicatorEntities(body=BODY)
@@ -335,25 +409,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('GetIntelIndicatorEntities', body=BODY)
+response = falcon.command("GetIntelIndicatorEntities", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetIntelReportPDF
 Return a Report PDF attachment
+
+#### PEP8 method name
+*get_report_pdf*
 
 #### Content-Type
 - Produces: _application/octet-stream_
@@ -365,47 +440,60 @@ Return a Report PDF attachment
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'id': 'string'
-}
+save_file = "some_file.ext"
 
-response = falcon.GetIntelReportPDF(parameters=PARAMS)
-print(response)
+response = falcon.get_report_pdf(id="string")
+open(save_file, 'wb').write(response)
+```
 
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+save_file = "some_file.ext"
+
+response = falcon.GetIntelReportPDF(id="string")
+open(save_file, 'wb').write(response)
 ```
 
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'id': 'string'
+    "id": "string"
 }
 
-response = falcon.command('GetIntelReportPDF', parameters=PARAMS)
-print(response)
-falcon.deauthenticate()
+save_file = "some_file.ext"
+
+response = falcon.command("GetIntelReportPDF", parameters=PARAMS)
+open(save_file, 'wb').write(response)
 ```
 
 ### GetIntelReportEntities
 Retrieve specific reports using their report IDs.
+
+#### PEP8 method name
+*get_report_entities*
 
 #### Content-Type
 - Produces: _application/json_
@@ -418,26 +506,34 @@ Retrieve specific reports using their report IDs.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'fields': [
-       'string',
-       'string'
-    ]
-}
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-IDS = 'ID1,ID2,ID3'
+response = falcon.get_report_entities(fields=["string", "string"], ids=id_list)
+print(response)
 
-response = falcon.GetIntelReportEntities(parameters=PARAMS, ids=IDS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.GetIntelReportEntities(fields=["string", "string"], ids=id_list)
 print(response)
 
 ```
@@ -445,30 +541,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'fields': [
-       'string',
-       'string'
+    "fields": [
+       "string",
+       "string"
     ]
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('GetIntelReportEntities', parameters=PARAMS, ids=IDS)
+response = falcon.command("GetIntelReportEntities", parameters=PARAMS, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetIntelRuleFile
 Download earlier rule sets.
+
+#### PEP8 method name
+*get_rule_file*
 
 #### Content-Type
 - Produces: _application/zip_
@@ -482,57 +579,73 @@ Download earlier rule sets.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'id': integer,
-    'format': 'string'
-}
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
 HEADERS = {
-    'Accept': 'string'
+    "Accept": "string"
 }
 
-response = falcon.GetIntelRuleFile(parameters=PARAMS, headers=HEADERS)
-print(response)
+save_file = "some_file.zip"
 
+response = falcon.get_rule_file(id=integer, format="string", headers=HEADERS)
+open(save_file, 'wb').write(response)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+HEADERS = {
+    "Accept": "string"
+}
+
+save_file = "some_file.zip"
+
+response = falcon.GetIntelRuleFile(id=integer, format="string", headers=HEADERS)
+open(save_file, 'wb').write(response)
 ```
 
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'id': integer,
-    'format': 'string'
+    "id": integer,
+    "format": "string"
 }
 
 HEADERS = {
-    'Accept': 'string'
+    "Accept": "string"
 }
 
-response = falcon.command('GetIntelRuleFile', parameters=PARAMS, headers=HEADERS)
-print(response)
-falcon.deauthenticate()
+save_file = "some_file.zip"
+
+response = falcon.command("GetIntelRuleFile", parameters=PARAMS, headers=HEADERS)
+open(save_file, 'wb').write(response)
 ```
 
 ### GetLatestIntelRuleFile
 Download the latest rule set.
+
+#### PEP8 method name
+*get_latest_rule_file*
 
 #### Content-Type
 - Produces: _application/zip_
@@ -546,57 +659,73 @@ Download the latest rule set.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'type': 'string',
-    'format': 'string'
-}
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
 HEADERS = {
-    'Accept': 'string'
+    "Accept": "string"
 }
 
-response = falcon.GetLatestIntelRuleFile(parameters=PARAMS, headers=HEADERS)
-print(response)
+save_file = "some_file.zip"
 
+response = falcon.get_latest_rule_file(type="string", format="string", headers=HEADERS)
+open(save_file, 'wb').write(response)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+HEADERS = {
+    "Accept": "string"
+}
+
+save_file = "some_file.zip"
+
+response = falcon.GetLatestIntelRuleFile(type="string", format="string", headers=HEADERS)
+open(save_file, 'wb').write(response)
 ```
 
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'type': 'string',
-    'format': 'string'
+    "type": "string",
+    "format": "string"
 }
 
 HEADERS = {
-    'Accept': 'string'
+    "Accept": "string"
 }
 
-response = falcon.command('GetLatestIntelRuleFile', parameters=PARAMS, headers=HEADERS)
-print(response)
-falcon.deauthenticate()
+save_file = "some_file.zip"
+
+response = falcon.command("GetLatestIntelRuleFile", parameters=PARAMS, headers=HEADERS)
+open(save_file, 'wb').write(response)
 ```
 
 ### GetIntelRuleEntities
 Retrieve details for rule sets for the specified ids.
+
+#### PEP8 method name
+*get_rule_entities*
 
 #### Content-Type
 - Produces: _application/json_
@@ -608,19 +737,34 @@ Retrieve details for rule sets for the specified ids.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.GetIntelRuleEntities(ids=IDS)
+response = falcon.get_rule_entities(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.GetIntelRuleEntities(ids=id_list)
 print(response)
 
 ```
@@ -628,23 +772,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('GetIntelRuleEntities', ids=IDS)
+response = falcon.command("GetIntelRuleEntities", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryIntelActorIds
 Get actor IDs that match provided FQL filters.
+
+#### PEP8 method name
+*query_actor_ids*
 
 #### Content-Type
 - Produces: _application/json_
@@ -660,25 +805,40 @@ Get actor IDs that match provided FQL filters.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string'
-}
+response = falcon.query_actor_ids(offset=integer,
+                                  limit=integer,
+                                  sort="string",
+                                  filter="string",
+                                  q="string"
+                                  )
+print(response)
 
-response = falcon.QueryIntelActorIds(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+response = falcon.QueryIntelActorIds(offset=integer,
+                                     limit=integer,
+                                     sort="string",
+                                     filter="string",
+                                     q="string"
+                                     )
 print(response)
 
 ```
@@ -686,29 +846,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string",
+    "q": "string"
 }
 
-response = falcon.command('QueryIntelActorIds', parameters=PARAMS)
+response = falcon.command("QueryIntelActorIds", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryIntelIndicatorIds
 Get indicators IDs that match provided FQL filters.
+
+#### PEP8 method name
+*query_indicator_ids*
 
 #### Content-Type
 - Produces: _application/json_
@@ -725,26 +886,42 @@ Get indicators IDs that match provided FQL filters.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'include_deleted': boolean
-}
+response = falcon.query_indicator_ids(offset=integer,
+                                      limit=integer,
+                                      sort="string",
+                                      filter="string",
+                                      q="string",
+                                      include_deleted=boolean
+                                      )
+print(response)
 
-response = falcon.QueryIntelIndicatorIds(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+response = falcon.QueryIntelIndicatorIds(offset=integer,
+                                         limit=integer,
+                                         sort="string",
+                                         filter="string",
+                                         q="string",
+                                         include_deleted=boolean
+                                         )
 print(response)
 
 ```
@@ -752,30 +929,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'include_deleted': boolean
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string",
+    "q": "string",
+    "include_deleted": boolean
 }
 
-response = falcon.command('QueryIntelIndicatorIds', parameters=PARAMS)
+response = falcon.command("QueryIntelIndicatorIds", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryIntelReportIds
 Get report IDs that match provided FQL filters.
+
+#### PEP8 method name
+*query_report_ids*
 
 #### Content-Type
 - Produces: _application/json_
@@ -791,25 +969,40 @@ Get report IDs that match provided FQL filters.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string'
-}
+response = falcon.query_report_ids(offset=integer,
+                                   limit=integer,
+                                   sort="string",
+                                   filter="string",
+                                   q="string"
+                                   )
+print(response)
 
-response = falcon.QueryIntelReportIds(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+response = falcon.QueryIntelReportIds(offset=integer,
+                                      limit=integer,
+                                      sort="string",
+                                      filter="string",
+                                      q="string"
+                                      )
 print(response)
 
 ```
@@ -817,29 +1010,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string",
+    "q": "string"
 }
 
-response = falcon.command('QueryIntelReportIds', parameters=PARAMS)
+response = falcon.command("QueryIntelReportIds", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### QueryIntelRuleIds
 Search for rule IDs that match provided filter criteria.
+
+#### PEP8 method name
+*query_rule_ids*
 
 #### Content-Type
 - Produces: _application/json_
@@ -860,39 +1054,50 @@ Search for rule IDs that match provided filter criteria.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import intel as FalconIntel
+from falconpy.intel import Intel
 
-falcon = FalconIntel.Intel(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'name': [
-       'string',
-       'string'
-    ],
-    'type': 'string',
-    'description': [
-       'string',
-       'string'
-    ],
-    'tags': [
-       'string',
-       'string'
-    ],
-    'min_created_date': integer,
-    'max_created_date': 'string',
-    'q': 'string'
-}
+response = falcon.query_rule_ids(offset=integer,
+                                 limit=integer,
+                                 sort="string",
+                                 name=["string", "string"],
+                                 type="string",
+                                 description=["string", "string"],
+                                 tags=["string", "string"],
+                                 min_created_date=integer,
+                                 max_created_date="string",
+                                 q="string"
+                                 )
+print(response)
 
-response = falcon.QueryIntelRuleIds(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.intel import Intel
+
+falcon = Intel(client_id="API_CLIENT_ID_HERE",
+               client_secret="API_CLIENT_SECRET_HERE"
+               )
+
+response = falcon.QueryIntelRuleIds(offset=integer,
+                                    limit=integer,
+                                    sort="string",
+                                    name=["string", "string"],
+                                    type="string",
+                                    description=["string", "string"],
+                                    tags=["string", "string"],
+                                    min_created_date=integer,
+                                    max_created_date="string",
+                                    q="string"
+                                    )
 print(response)
 
 ```
@@ -900,38 +1105,36 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'name': [
-       'string',
-       'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "name": [
+       "string",
+       "string"
     ],
-    'type': 'string',
-    'description': [
-       'string',
-       'string'
+    "type": "string",
+    "description": [
+       "string",
+       "string"
     ],
-    'tags': [
-       'string',
-       'string'
+    "tags": [
+       "string",
+       "string"
     ],
-    'min_created_date': integer,
-    'max_created_date': 'string',
-    'q': 'string'
+    "min_created_date": integer,
+    "max_created_date": "string",
+    "q": "string"
 }
 
-response = falcon.command('QueryIntelRuleIds', parameters=PARAMS)
+response = falcon.command("QueryIntelRuleIds", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

@@ -2,20 +2,23 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Sensor Download service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [GetCombinedSensorInstallersByQuery](#getcombinedsensorinstallersbyquery) | Get sensor installer details by provided query |
-| [DownloadSensorInstallerById](#downloadsensorinstallerbyid) | Download sensor installer by SHA256 ID |
-| [GetSensorInstallersEntities](#getsensorinstallersentities) | Get sensor installer details by provided SHA256 IDs |
-| [GetSensorInstallersCCIDByQuery](#getsensorinstallersccidbyquery) | Get CCID to use with sensor installers |
-| [GetSensorInstallersByQuery](#getsensorinstallersbyquery) | Get sensor installer IDs by provided query |
+| <table><tr><td colspan='2'>__[GetCombinedSensorInstallersByQuery](#getcombinedsensorinstallersbyquery)__</td></tr><tr><td>PEP8</td><td>[get_combined_sensor_installers_by_query](#getcombinedsensorinstallersbyquery)</td></tr></table> | Get sensor installer details by provided query |
+| <table><tr><td colspan='2'>__[DownloadSensorInstallerById](#downloadsensorinstallerbyid)__</td></tr><tr><td>PEP8</td><td>[download_sensor_installer](#downloadsensorinstallerbyid)</td></tr></table> | Download sensor installer by SHA256 ID |
+| <table><tr><td colspan='2'>__[GetSensorInstallersEntities](#getsensorinstallersentities)__</td></tr><tr><td>PEP8</td><td>[get_sensor_installer_entities](#getsensorinstallersentities)</td></tr></table> | Get sensor installer details by provided SHA256 IDs |
+| <table><tr><td colspan='2'>__[GetSensorInstallersCCIDByQuery](#getsensorinstallersccidbyquery)__</td></tr><tr><td>PEP8</td><td>[get_sensor_installer_ccid](#getsensorinstallersccidbyquery)</td></tr></table> | Get CCID to use with sensor installers |
+| <table><tr><td colspan='2'>__[GetSensorInstallersByQuery](#getsensorinstallersbyquery)__</td></tr><tr><td>PEP8</td><td>[get_sensor_installers_by_query](#getsensorinstallersbyquery)</td></tr></table> | Get sensor installer IDs by provided query |
 
 
 ### GetCombinedSensorInstallersByQuery
 Get sensor installer details by provided query
+
+#### PEP8 method name
+*get_combined_sensor_installers_by_query*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -31,24 +34,38 @@ Get sensor installer details by provided query
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import sensor_download as FalconSensor
+from falconpy.sensor_download import SensorDownload
 
-falcon = FalconSensor.Sensor_Download(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string'
-}
+response = falcon.get_combined_sensor_installers_by_query(offset=integer,
+                                                          limit=integer,
+                                                          sort="string",
+                                                          filter="string"
+                                                          )
+print(response)
 
-response = falcon.GetCombinedSensorInstallersByQuery(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_download import SensorDownload
+
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
+
+response = falcon.GetCombinedSensorInstallersByQuery(offset=integer,
+                                                     limit=integer,
+                                                     sort="string",
+                                                     filter="string"
+                                                     )
 print(response)
 
 ```
@@ -56,28 +73,29 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string"
 }
 
-response = falcon.command('GetCombinedSensorInstallersByQuery', parameters=PARAMS)
+response = falcon.command("GetCombinedSensorInstallersByQuery", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### DownloadSensorInstallerById
 Download sensor installer by SHA256 ID
+
+#### PEP8 method name
+*download_sensor_installer*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -90,21 +108,30 @@ Download sensor installer by SHA256 ID
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import sensor_download as FalconSensor
+from falconpy.sensor_download import SensorDownload
 
-falcon = FalconSensor.Sensor_Download(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
 
-PARAMS = {
-    'id': 'string'
-}
+response = falcon.download_sensor_installer(id="string")
+print(response)
 
-response = falcon.DownloadSensorInstallerById(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_download import SensorDownload
+
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
+
+response = falcon.DownloadSensorInstallerById(id="string")
 print(response)
 
 ```
@@ -112,25 +139,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'id': 'string'
+    "id": "string"
 }
 
-response = falcon.command('DownloadSensorInstallerById', parameters=PARAMS)
+response = falcon.command("DownloadSensorInstallerById", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetSensorInstallersEntities
 Get sensor installer details by provided SHA256 IDs
+
+#### PEP8 method name
+*get_sensor_installer_entities*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -143,19 +171,34 @@ Get sensor installer details by provided SHA256 IDs
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import sensor_download as FalconSensor
+from falconpy.sensor_download import SensorDownload
 
-falcon = FalconSensor.Sensor_Download(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.GetSensorInstallersEntities(ids=IDS)
+response = falcon.get_sensor_installer_entities(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_download import SensorDownload
+
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.GetSensorInstallersEntities(ids=id_list)
 print(response)
 
 ```
@@ -163,23 +206,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('GetSensorInstallersEntities', ids=IDS)
+response = falcon.command("GetSensorInstallersEntities", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetSensorInstallersCCIDByQuery
 Get CCID to use with sensor installers
+
+#### PEP8 method name
+*get_sensor_installer_ccid*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -189,15 +233,28 @@ Get CCID to use with sensor installers
 No parameters
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import sensor_download as FalconSensor
+from falconpy.sensor_download import SensorDownload
 
-falcon = FalconSensor.Sensor_Download(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
+
+response = falcon.get_sensor_installer_ccid()
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_download import SensorDownload
+
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
 
 response = falcon.GetSensorInstallersCCIDByQuery()
 print(response)
@@ -207,21 +264,22 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-response = falcon.command('GetSensorInstallersCCIDByQuery')
+response = falcon.command("GetSensorInstallersCCIDByQuery")
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### GetSensorInstallersByQuery
 Get sensor installer IDs by provided query
+
+#### PEP8 method name
+*get_sensor_installers_by_query*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -237,24 +295,38 @@ Get sensor installer IDs by provided query
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import sensor_download as FalconSensor
+from falconpy.sensor_download import SensorDownload
 
-falcon = FalconSensor.Sensor_Download(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
 
-PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string'
-}
+response = falcon.get_sensor_installers_by_query(offset=integer,
+                                                 limit=integer,
+                                                 sort="string",
+                                                 filter="string"
+                                                 )
+print(response)
 
-response = falcon.GetSensorInstallersByQuery(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_download import SensorDownload
+
+falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
+                        client_secret="API_CLIENT_SECRET_HERE"
+                        )
+
+response = falcon.GetSensorInstallersByQuery(offset=integer,
+                                             limit=integer,
+                                             sort="string",
+                                             filter="string"
+                                             )
 print(response)
 
 ```
@@ -262,23 +334,21 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string"
 }
 
-response = falcon.command('GetSensorInstallersByQuery', parameters=PARAMS)
+response = falcon.command("GetSensorInstallersByQuery", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

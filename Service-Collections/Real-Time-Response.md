@@ -2,36 +2,39 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Real Time Response service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [RTR_AggregateSessions](#rtr_aggregatesessions) | Get aggregates on session data. |
-| [BatchActiveResponderCmd](#batchactiverespondercmd) | Batch executes a RTR active-responder command across the hosts mapped to the given batch ID. |
-| [BatchCmd](#batchcmd) | Batch executes a RTR read-only command across the hosts mapped to the given batch ID. |
-| [BatchGetCmdStatus](#batchgetcmdstatus) | Retrieves the status of the specified batch get command.  Will return successful files when they are finished processing. |
-| [BatchGetCmd](#batchgetcmd) | Batch executes `get` command across hosts to retrieve files. After this call is made `GET /real-time-response/combined/batch-get-command/v1` is used to query for the results. |
-| [BatchInitSessions](#batchinitsessions) | Batch initialize a RTR session on multiple hosts.  Before any RTR commands can be used, an active session is needed on the host. |
-| [BatchRefreshSessions](#batchrefreshsessions) | Batch refresh a RTR session on multiple hosts. RTR sessions will expire after 10 minutes unless refreshed. |
-| [RTR_CheckActiveResponderCommandStatus](#rtr_checkactiverespondercommandstatus) | Get status of an executed active-responder command on a single host. |
-| [RTR_ExecuteActiveResponderCommand](#rtr_executeactiverespondercommand) | Execute an active responder command on a single host. |
-| [RTR_CheckCommandStatus](#rtr_checkcommandstatus) | Get status of an executed command on a single host. |
-| [RTR_ExecuteCommand](#rtr_executecommand) | Execute a command on a single host. |
-| [RTR_GetExtractedFileContents](#rtr_getextractedfilecontents) | Get RTR extracted file contents for specified session and sha256. |
-| [RTR_ListFiles](#rtr_listfiles) | Get a list of files for the specified RTR session. |
-| [RTR_DeleteFile](#rtr_deletefile) | Delete a RTR session file. |
-| [RTR_ListQueuedSessions](#rtr_listqueuedsessions) | Get queued session metadata by session ID. |
-| [RTR_DeleteQueuedSession](#rtr_deletequeuedsession) | Delete a queued session command |
-| [RTR_PulseSession](#rtr_pulsesession) | Refresh a session timeout on a single host. |
-| [RTR_ListSessions](#rtr_listsessions) | Get session metadata by session id. |
-| [RTR_InitSession](#rtr_initsession) | Initialize a new session with the RTR cloud. |
-| [RTR_DeleteSession](#rtr_deletesession) | Delete a session. |
-| [RTR_ListAllSessions](#rtr_listallsessions) | Get a list of session_ids. |
+| <table><tr><td colspan='2'>__[RTR_AggregateSessions](#rtr_aggregatesessions)__</td></tr><tr><td>PEP8</td><td>[aggregate_sessions](#rtr_aggregatesessions)</td></tr></table> | Get aggregates on session data. |
+| <table><tr><td colspan='2'>__[BatchActiveResponderCmd](#batchactiverespondercmd)__</td></tr><tr><td>PEP8</td><td>[batch_active_responder_command](#batchactiverespondercmd)</td></tr></table> | Batch executes a RTR active-responder command across the hosts mapped to the given batch ID. |
+| <table><tr><td colspan='2'>__[BatchCmd](#batchcmd)__</td></tr><tr><td>PEP8</td><td>[batch_command](#batchcmd)</td></tr></table> | Batch executes a RTR read-only command across the hosts mapped to the given batch ID. |
+| <table><tr><td colspan='2'>__[BatchGetCmdStatus](#batchgetcmdstatus)__</td></tr><tr><td>PEP8</td><td>[batch_get_command_status](#batchgetcmdstatus)</td></tr></table> | Retrieves the status of the specified batch get command.  Will return successful files when they are finished processing. |
+| <table><tr><td colspan='2'>__[BatchGetCmd](#batchgetcmd)__</td></tr><tr><td>PEP8</td><td>[batch_get_command](#batchgetcmd)</td></tr></table> | Batch executes `get` command across hosts to retrieve files. After this call is made `GET /real-time-response/combined/batch-get-command/v1` is used to query for the results. |
+| <table><tr><td colspan='2'>__[BatchInitSessions](#batchinitsessions)__</td></tr><tr><td>PEP8</td><td>[batch_init_sessions](#batchinitsessions)</td></tr></table> | Batch initialize a RTR session on multiple hosts.  Before any RTR commands can be used, an active session is needed on the host. |
+| <table><tr><td colspan='2'>__[BatchRefreshSessions](#batchrefreshsessions)__</td></tr><tr><td>PEP8</td><td>[batch_refresh_sessions](#batchrefreshsessions)</td></tr></table> | Batch refresh a RTR session on multiple hosts. RTR sessions will expire after 10 minutes unless refreshed. |
+| <table><tr><td colspan='2'>__[RTR_CheckActiveResponderCommandStatus](#rtr_checkactiverespondercommandstatus)__</td></tr><tr><td>PEP8</td><td>[check_active_responder_command_status](#rtr_checkactiverespondercommandstatus)</td></tr></table> | Get status of an executed active-responder command on a single host. |
+| <table><tr><td colspan='2'>__[RTR_ExecuteActiveResponderCommand](#rtr_executeactiverespondercommand)__</td></tr><tr><td>PEP8</td><td>[execute_active_responder_command](#rtr_executeactiverespondercommand)</td></tr></table> | Execute an active responder command on a single host. |
+| <table><tr><td colspan='2'>__[RTR_CheckCommandStatus](#rtr_checkcommandstatus)__</td></tr><tr><td>PEP8</td><td>[check_command_status](#rtr_checkcommandstatus)</td></tr></table> | Get status of an executed command on a single host. |
+| <table><tr><td colspan='2'>__[RTR_ExecuteCommand](#rtr_executecommand)__</td></tr><tr><td>PEP8</td><td>[execute_command](#rtr_executecommand)</td></tr></table> | Execute a command on a single host. |
+| <table><tr><td colspan='2'>__[RTR_GetExtractedFileContents](#rtr_getextractedfilecontents)__</td></tr><tr><td>PEP8</td><td>[get_extracted_file_contents](#rtr_getextractedfilecontents)</td></tr></table> | Get RTR extracted file contents for specified session and sha256. |
+| <table><tr><td colspan='2'>__[RTR_ListFiles](#rtr_listfiles)__</td></tr><tr><td>PEP8</td><td>[list_files](#rtr_listfiles)</td></tr></table> | Get a list of files for the specified RTR session. |
+| <table><tr><td colspan='2'>__[RTR_DeleteFile](#rtr_deletefile)__</td></tr><tr><td>PEP8</td><td>[delete_file](#rtr_deletefile)</td></tr></table> | Delete a RTR session file. |
+| <table><tr><td colspan='2'>__[RTR_ListQueuedSessions](#rtr_listqueuedsessions)__</td></tr><tr><td>PEP8</td><td>[list_queued_sessions](#rtr_listqueuedsessions)</td></tr></table> | Get queued session metadata by session ID. |
+| <table><tr><td colspan='2'>__[RTR_DeleteQueuedSession](#rtr_deletequeuedsession)__</td></tr><tr><td>PEP8</td><td>[delete_queued_session](#rtr_deletequeuedsession)</td></tr></table> | Delete a queued session command |
+| <table><tr><td colspan='2'>__[RTR_PulseSession](#rtr_pulsesession)__</td></tr><tr><td>PEP8</td><td>[pulse_session](#rtr_pulsesession)</td></tr></table> | Refresh a session timeout on a single host. |
+| <table><tr><td colspan='2'>__[RTR_ListSessions](#rtr_listsessions)__</td></tr><tr><td>PEP8</td><td>[list_sessions](#rtr_listsessions)</td></tr></table> | Get session metadata by session id. |
+| <table><tr><td colspan='2'>__[RTR_InitSession](#rtr_initsession)__</td></tr><tr><td>PEP8</td><td>[init_session](#rtr_initsession)</td></tr></table> | Initialize a new session with the RTR cloud. |
+| <table><tr><td colspan='2'>__[RTR_DeleteSession](#rtr_deletesession)__</td></tr><tr><td>PEP8</td><td>[delete_session](#rtr_deletesession)</td></tr></table> | Delete a session. |
+| <table><tr><td colspan='2'>__[RTR_ListAllSessions](#rtr_listallsessions)__</td></tr><tr><td>PEP8</td><td>[list_all_sessions](#rtr_listallsessions)</td></tr></table> | Get a list of session_ids. |
 
 
 ### RTR_AggregateSessions
 Get aggregates on session data.
+
+#### PEP8 method name
+*aggregate_sessions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -43,18 +46,35 @@ Get aggregates on session data.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.aggregate_sessions(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.RTR_AggregateSessions(body=BODY)
@@ -65,25 +85,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('RTR-AggregateSessions', body=BODY)
+response = falcon.command("RTR_AggregateSessions", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### BatchActiveResponderCmd
 Batch executes a RTR active-responder command across the hosts mapped to the given batch ID.
+
+#### PEP8 method name
+*batch_active_responder_command*
 
 #### Content-Type
 - Produces: _application/json_
@@ -97,26 +118,38 @@ Batch executes a RTR active-responder command across the hosts mapped to the giv
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
-}
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.BatchActiveResponderCmd(parameters=PARAMS, body=BODY)
+response = falcon.batch_active_responder_command(timeout=integer, timeout_duration="string", body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.BatchActiveResponderCmd(timeout=integer, timeout_duration="string", body=BODY)
 print(response)
 
 ```
@@ -124,30 +157,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
+    "timeout": integer,
+    "timeout_duration": "string"
 }
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('BatchActiveResponderCmd', parameters=PARAMS, body=BODY)
+response = falcon.command("BatchActiveResponderCmd", parameters=PARAMS, body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### BatchCmd
 Batch executes a RTR read-only command across the hosts mapped to the given batch ID.
+
+#### PEP8 method name
+*batch_command*
 
 #### Content-Type
 - Produces: _application/json_
@@ -161,26 +195,38 @@ Batch executes a RTR read-only command across the hosts mapped to the given batc
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
-}
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.BatchCmd(parameters=PARAMS, body=BODY)
+response = falcon.batch_command(timeout=integer, timeout_duration="string", body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.BatchCmd(timeout=integer, timeout_duration="string", body=BODY)
 print(response)
 
 ```
@@ -188,30 +234,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
+    "timeout": integer,
+    "timeout_duration": "string"
 }
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('BatchCmd', parameters=PARAMS, body=BODY)
+response = falcon.command("BatchCmd", parameters=PARAMS, body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### BatchGetCmdStatus
 Retrieves the status of the specified batch get command.  Will return successful files when they are finished processing.
+
+#### PEP8 method name
+*batch_get_command_status*
 
 #### Content-Type
 - Produces: _application/json_
@@ -225,23 +272,36 @@ Retrieves the status of the specified batch get command.  Will return successful
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
-PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string',
-    'batch_get_cmd_req_id': 'string'
-}
+response = falcon.batch_get_command_status(timeout=integer,
+                                           timeout_duration="string",
+                                           batch_get_cmd_req_id="string"
+                                           )
+print(response)
 
-response = falcon.BatchGetCmdStatus(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+response = falcon.BatchGetCmdStatus(timeout=integer,
+                                    timeout_duration="string",
+                                    batch_get_cmd_req_id="string"
+                                    )
 print(response)
 
 ```
@@ -249,27 +309,28 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string',
-    'batch_get_cmd_req_id': 'string'
+    "timeout": integer,
+    "timeout_duration": "string",
+    "batch_get_cmd_req_id": "string"
 }
 
-response = falcon.command('BatchGetCmdStatus', parameters=PARAMS)
+response = falcon.command("BatchGetCmdStatus", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### BatchGetCmd
 Batch executes `get` command across hosts to retrieve files. After this call is made `GET /real-time-response/combined/batch-get-command/v1` is used to query for the results.
+
+#### PEP8 method name
+*batch_get_command*
 
 #### Content-Type
 - Produces: _application/json_
@@ -283,26 +344,38 @@ Batch executes `get` command across hosts to retrieve files. After this call is 
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
-}
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.BatchGetCmd(parameters=PARAMS, body=BODY)
+response = falcon.batch_get_command(timeout=integer, timeout_duration="string", body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.BatchGetCmd(timeout=integer, timeout_duration="string", body=BODY)
 print(response)
 
 ```
@@ -310,30 +383,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
+    "timeout": integer,
+    "timeout_duration": "string"
 }
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('BatchGetCmd', parameters=PARAMS, body=BODY)
+response = falcon.command("BatchGetCmd", parameters=PARAMS, body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### BatchInitSessions
 Batch initialize a RTR session on multiple hosts.  Before any RTR commands can be used, an active session is needed on the host.
+
+#### PEP8 method name
+*batch_init_sessions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -347,26 +421,38 @@ Batch initialize a RTR session on multiple hosts.  Before any RTR commands can b
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
-}
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.BatchInitSessions(parameters=PARAMS, body=BODY)
+response = falcon.batch_init_sessions(timeout=integer, timeout_duration="string", body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.BatchInitSessions(timeout=integer, timeout_duration="string", body=BODY)
 print(response)
 
 ```
@@ -374,30 +460,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
+    "timeout": integer,
+    "timeout_duration": "string"
 }
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('BatchInitSessions', parameters=PARAMS, body=BODY)
+response = falcon.command("BatchInitSessions", parameters=PARAMS, body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### BatchRefreshSessions
 Batch refresh a RTR session on multiple hosts. RTR sessions will expire after 10 minutes unless refreshed.
+
+#### PEP8 method name
+*batch_refresh_sessions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -411,26 +498,38 @@ Batch refresh a RTR session on multiple hosts. RTR sessions will expire after 10
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
-
-PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
-}
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.BatchRefreshSessions(parameters=PARAMS, body=BODY)
+response = falcon.batch_refresh_sessions(timeout=integer, timeout_duration="string", body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.BatchRefreshSessions(timeout=integer, timeout_duration="string", body=BODY)
 print(response)
 
 ```
@@ -438,30 +537,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'timeout': integer,
-    'timeout_duration': 'string'
+    "timeout": integer,
+    "timeout_duration": "string"
 }
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('BatchRefreshSessions', parameters=PARAMS, body=BODY)
+response = falcon.command("BatchRefreshSessions", parameters=PARAMS, body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_CheckActiveResponderCommandStatus
 Get status of an executed active-responder command on a single host.
+
+#### PEP8 method name
+*check_active_responder_command_status*
 
 #### Content-Type
 - Produces: _application/json_
@@ -474,22 +574,30 @@ Get status of an executed active-responder command on a single host.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
-PARAMS = {
-    'cloud_request_id': 'string',
-    'sequence_id': integer
-}
+response = falcon.check_active_responder_command_status(cloud_request_id="string", sequence_id=integer)
+print(response)
 
-response = falcon.RTR_CheckActiveResponderCommandStatus(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+response = falcon.RTR_CheckActiveResponderCommandStatus(cloud_request_id="string", sequence_id=integer)
 print(response)
 
 ```
@@ -497,26 +605,27 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'cloud_request_id': 'string',
-    'sequence_id': integer
+    "cloud_request_id": "string",
+    "sequence_id": integer
 }
 
-response = falcon.command('RTR-CheckActiveResponderCommandStatus', parameters=PARAMS)
+response = falcon.command("RTR_CheckActiveResponderCommandStatus", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_ExecuteActiveResponderCommand
 Execute an active responder command on a single host.
+
+#### PEP8 method name
+*execute_active_responder_command*
 
 #### Content-Type
 - Produces: _application/json_
@@ -528,18 +637,35 @@ Execute an active responder command on a single host.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.execute_active_responder_command(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.RTR_ExecuteActiveResponderCommand(body=BODY)
@@ -550,25 +676,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('RTR-ExecuteActiveResponderCommand', body=BODY)
+response = falcon.command("RTR_ExecuteActiveResponderCommand", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_CheckCommandStatus
 Get status of an executed command on a single host.
+
+#### PEP8 method name
+*check_command_status*
 
 #### Content-Type
 - Produces: _application/json_
@@ -581,22 +708,30 @@ Get status of an executed command on a single host.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
-PARAMS = {
-    'cloud_request_id': 'string',
-    'sequence_id': integer
-}
+response = falcon.check_command_status(cloud_request_id="string", sequence_id=integer)
+print(response)
 
-response = falcon.RTR_CheckCommandStatus(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+response = falcon.RTR_CheckCommandStatus(cloud_request_id="string", sequence_id=integer)
 print(response)
 
 ```
@@ -604,26 +739,27 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'cloud_request_id': 'string',
-    'sequence_id': integer
+    "cloud_request_id": "string",
+    "sequence_id": integer
 }
 
-response = falcon.command('RTR-CheckCommandStatus', parameters=PARAMS)
+response = falcon.command("RTR_CheckCommandStatus", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_ExecuteCommand
 Execute a command on a single host.
+
+#### PEP8 method name
+*execute_command*
 
 #### Content-Type
 - Produces: _application/json_
@@ -635,18 +771,35 @@ Execute a command on a single host.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.execute_command(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.RTR_ExecuteCommand(body=BODY)
@@ -657,25 +810,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('RTR-ExecuteCommand', body=BODY)
+response = falcon.command("RTR_ExecuteCommand", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_GetExtractedFileContents
 Get RTR extracted file contents for specified session and sha256.
+
+#### PEP8 method name
+*get_extracted_file_contents*
 
 #### Content-Type
 - Produces: _application/x-7z-compressed_
@@ -689,51 +843,68 @@ Get RTR extracted file contents for specified session and sha256.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
-PARAMS = {
-    'session_id': 'string',
-    'sha256': 'string',
-    'filename': 'string'
-}
+save_file = "some_file.7z"
 
-response = falcon.RTR_GetExtractedFileContents(parameters=PARAMS)
-print(response)
+response = falcon.get_extracted_file_contents(session_id="string",
+                                              sha256="string",
+                                              filename="string"
+                                              )
+open(save_file, 'wb').write(response)
+```
 
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+save_file = "some_file.7z"
+
+response = falcon.RTR_GetExtractedFileContents(session_id="string",
+                                               sha256="string",
+                                               filename="string"
+                                               )
+open(save_file, 'wb').write(response)
 ```
 
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'session_id': 'string',
-    'sha256': 'string',
-    'filename': 'string'
+    "session_id": "string",
+    "sha256": "string",
+    "filename": "string"
 }
 
-response = falcon.command('RTR-GetExtractedFileContents', parameters=PARAMS)
-print(response)
-falcon.deauthenticate()
+save_file = "some_file.7z"
+
+response = falcon.command("RTR_GetExtractedFileContents", parameters=PARAMS)
+open(save_file, 'wb').write(response)
 ```
 
 ### RTR_ListFiles
 Get a list of files for the specified RTR session.
+
+#### PEP8 method name
+*list_files*
 
 #### Content-Type
 - Produces: _application/json_
@@ -745,21 +916,30 @@ Get a list of files for the specified RTR session.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
-PARAMS = {
-    'session_id': 'string'
-}
+response = falcon.list_files(session_id="string")
+print(response)
 
-response = falcon.RTR_ListFiles(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+response = falcon.RTR_ListFiles(session_id="string")
 print(response)
 
 ```
@@ -767,25 +947,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'session_id': 'string'
+    "session_id": "string"
 }
 
-response = falcon.command('RTR-ListFiles', parameters=PARAMS)
+response = falcon.command("RTR_ListFiles", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_DeleteFile
 Delete a RTR session file.
+
+#### PEP8 method name
+*delete_file*
 
 #### Content-Type
 - Produces: _application/json_
@@ -798,23 +979,34 @@ Delete a RTR session file.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
-PARAMS = {
-    'session_id': 'string'
-}
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-IDS = 'ID1,ID2,ID3'
+response = falcon.delete_file(session_id="string", ids=id_list)
+print(response)
 
-response = falcon.RTR_DeleteFile(parameters=PARAMS, ids=IDS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.RTR_DeleteFile(session_id="string", ids=id_list)
 print(response)
 
 ```
@@ -822,27 +1014,28 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'session_id': 'string'
+    "session_id": "string"
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('RTR-DeleteFile', parameters=PARAMS, ids=IDS)
+response = falcon.command("RTR_DeleteFile", parameters=PARAMS, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_ListQueuedSessions
 Get queued session metadata by session ID.
+
+#### PEP8 method name
+*list_queued_sessions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -854,18 +1047,35 @@ Get queued session metadata by session ID.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.list_queued_sessions(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.RTR_ListQueuedSessions(body=BODY)
@@ -876,25 +1086,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('RTR-ListQueuedSessions', body=BODY)
+response = falcon.command("RTR_ListQueuedSessions", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_DeleteQueuedSession
 Delete a queued session command
+
+#### PEP8 method name
+*delete_queued_session*
 
 #### Content-Type
 - Produces: _application/json_
@@ -907,22 +1118,30 @@ Delete a queued session command
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
-PARAMS = {
-    'session_id': 'string',
-    'cloud_request_id': 'string'
-}
+response = falcon.delete_queued_session(session_id="string", cloud_request_id="string")
+print(response)
 
-response = falcon.RTR_DeleteQueuedSession(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+response = falcon.RTR_DeleteQueuedSession(session_id="string", cloud_request_id="string")
 print(response)
 
 ```
@@ -930,26 +1149,27 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'session_id': 'string',
-    'cloud_request_id': 'string'
+    "session_id": "string",
+    "cloud_request_id": "string"
 }
 
-response = falcon.command('RTR-DeleteQueuedSession', parameters=PARAMS)
+response = falcon.command("RTR_DeleteQueuedSession", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_PulseSession
 Refresh a session timeout on a single host.
+
+#### PEP8 method name
+*pulse_session*
 
 #### Content-Type
 - Produces: _application/json_
@@ -961,18 +1181,35 @@ Refresh a session timeout on a single host.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.pulse_session(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.RTR_PulseSession(body=BODY)
@@ -983,25 +1220,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('RTR-PulseSession', body=BODY)
+response = falcon.command("RTR_PulseSession", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_ListSessions
 Get session metadata by session id.
+
+#### PEP8 method name
+*list_sessions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -1013,18 +1251,35 @@ Get session metadata by session id.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.list_sessions(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.RTR_ListSessions(body=BODY)
@@ -1035,25 +1290,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('RTR-ListSessions', body=BODY)
+response = falcon.command("RTR_ListSessions", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_InitSession
 Initialize a new session with the RTR cloud.
+
+#### PEP8 method name
+*init_session*
 
 #### Content-Type
 - Produces: _application/json_
@@ -1065,18 +1321,35 @@ Initialize a new session with the RTR cloud.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.init_session(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.RTR_InitSession(body=BODY)
@@ -1087,25 +1360,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('RTR-InitSession', body=BODY)
+response = falcon.command("RTR_InitSession", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_DeleteSession
 Delete a session.
+
+#### PEP8 method name
+*delete_session*
 
 #### Content-Type
 - Produces: _application/json_
@@ -1117,21 +1391,30 @@ Delete a session.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
-PARAMS = {
-    'session_id': 'string'
-}
+response = falcon.delete_session(session_id="string")
+print(response)
 
-response = falcon.RTR_DeleteSession(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+response = falcon.RTR_DeleteSession(session_id="string")
 print(response)
 
 ```
@@ -1139,25 +1422,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'session_id': 'string'
+    "session_id": "string"
 }
 
-response = falcon.command('RTR-DeleteSession', parameters=PARAMS)
+response = falcon.command("RTR_DeleteSession", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### RTR_ListAllSessions
 Get a list of session_ids.
+
+#### PEP8 method name
+*list_all_sessions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -1172,24 +1456,38 @@ Get a list of session_ids.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import real_time_response as FalconRTR
+from falconpy.real_time_response import RealTimeResponse
 
-falcon = FalconRTR.Real_Time_Response(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
 
-PARAMS = {
-    'offset': 'string',
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string'
-}
+response = falcon.list_all_sessions(offset="string",
+                                    limit=integer,
+                                    sort="string",
+                                    filter="string"
+                                    )
+print(response)
 
-response = falcon.RTR_ListAllSessions(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.real_time_response import RealTimeResponse
+
+falcon = RealTimeResponse(client_id="API_CLIENT_ID_HERE",
+                          client_secret="API_CLIENT_SECRET_HERE"
+                          )
+
+response = falcon.RTR_ListAllSessions(offset="string",
+                                      limit=integer,
+                                      sort="string",
+                                      filter="string"
+                                      )
 print(response)
 
 ```
@@ -1197,23 +1495,21 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': 'string',
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string'
+    "offset": "string",
+    "limit": integer,
+    "sort": "string",
+    "filter": "string"
 }
 
-response = falcon.command('RTR-ListAllSessions', parameters=PARAMS)
+response = falcon.command("RTR_ListAllSessions", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

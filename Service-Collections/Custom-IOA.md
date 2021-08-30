@@ -2,35 +2,38 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Custom IOA service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [get_patterns](#get_patterns) | Get pattern severities by ID. |
-| [get_platformsMixin0](#get_platformsmixin0) | Get platforms by ID. |
-| [get_rule_groupsMixin0](#get_rule_groupsmixin0) | Get rule groups by ID. |
-| [create_rule_groupMixin0](#create_rule_groupmixin0) | Create a rule group for a platform with a name and an optional description. Returns the rule group. |
-| [delete_rule_groupsMixin0](#delete_rule_groupsmixin0) | Delete rule groups by ID. |
-| [update_rule_groupMixin0](#update_rule_groupmixin0) | Update a rule group. The following properties can be modified: name, description, enabled. |
-| [get_rule_types](#get_rule_types) | Get rule types by ID. |
-| [get_rules_get](#get_rules_get) | Get rules by ID and optionally version in the following format: `ID[:version]`. |
-| [get_rulesMixin0](#get_rulesmixin0) | Get rules by ID and optionally version in the following format: `ID[:version]`. The max number of IDs is constrained by URL size. |
-| [create_rule](#create_rule) | Create a rule within a rule group. Returns the rule. |
-| [delete_rules](#delete_rules) | Delete rules from a rule group by ID. |
-| [update_rules](#update_rules) | Update rules within a rule group. Return the updated rules. |
-| [validate](#validate) | Validates field values and checks for matches if a test string is provided. |
-| [query_patterns](#query_patterns) | Get all pattern severity IDs. |
-| [query_platformsMixin0](#query_platformsmixin0) | Get all platform IDs. |
-| [query_rule_groups_full](#query_rule_groups_full) | Find all rule groups matching the query with optional filter. |
-| [query_rule_groupsMixin0](#query_rule_groupsmixin0) | Finds all rule group IDs matching the query with optional filter. |
-| [query_rule_types](#query_rule_types) | Get all rule type IDs. |
-| [query_rulesMixin0](#query_rulesmixin0) | Finds all rule IDs matching the query with optional filter. |
+| <table><tr><td colspan='2'>__[get_patterns](#get_patterns)__</td></tr><tr><td>PEP8</td><td>[get_patterns](#get_patterns)</td></tr></table> | Get pattern severities by ID. |
+| <table><tr><td colspan='2'>__[get_platformsMixin0](#get_platformsmixin0)__</td></tr><tr><td>PEP8</td><td>[get_platforms](#get_platformsmixin0)</td></tr></table> | Get platforms by ID. |
+| <table><tr><td colspan='2'>__[get_rule_groupsMixin0](#get_rule_groupsmixin0)__</td></tr><tr><td>PEP8</td><td>[get_rule_groups](#get_rule_groupsmixin0)</td></tr></table> | Get rule groups by ID. |
+| <table><tr><td colspan='2'>__[create_rule_groupMixin0](#create_rule_groupmixin0)__</td></tr><tr><td>PEP8</td><td>[create_rule_group](#create_rule_groupmixin0)</td></tr></table> | Create a rule group for a platform with a name and an optional description. Returns the rule group. |
+| <table><tr><td colspan='2'>__[delete_rule_groupsMixin0](#delete_rule_groupsmixin0)__</td></tr><tr><td>PEP8</td><td>[delete_rule_groups](#delete_rule_groupsmixin0)</td></tr></table> | Delete rule groups by ID. |
+| <table><tr><td colspan='2'>__[update_rule_groupMixin0](#update_rule_groupmixin0)__</td></tr><tr><td>PEP8</td><td>[update_rule_group](#update_rule_groupmixin0)</td></tr></table> | Update a rule group. The following properties can be modified: name, description, enabled. |
+| <table><tr><td colspan='2'>__[get_rule_types](#get_rule_types)__</td></tr><tr><td>PEP8</td><td>[get_rule_types](#get_rule_types)</td></tr></table> | Get rule types by ID. |
+| <table><tr><td colspan='2'>__[get_rules_get](#get_rules_get)__</td></tr><tr><td>PEP8</td><td>[get_rules_get](#get_rules_get)</td></tr></table> | Get rules by ID and optionally version in the following format: `ID[:version]`. |
+| <table><tr><td colspan='2'>__[get_rulesMixin0](#get_rulesmixin0)__</td></tr><tr><td>PEP8</td><td>[get_rules](#get_rulesmixin0)</td></tr></table> | Get rules by ID and optionally version in the following format: `ID[:version]`. The max number of IDs is constrained by URL size. |
+| <table><tr><td colspan='2'>__[create_rule](#create_rule)__</td></tr><tr><td>PEP8</td><td>[create_rule](#create_rule)</td></tr></table> | Create a rule within a rule group. Returns the rule. |
+| <table><tr><td colspan='2'>__[delete_rules](#delete_rules)__</td></tr><tr><td>PEP8</td><td>[delete_rules](#delete_rules)</td></tr></table> | Delete rules from a rule group by ID. |
+| <table><tr><td colspan='2'>__[update_rules](#update_rules)__</td></tr><tr><td>PEP8</td><td>[update_rules](#update_rules)</td></tr></table> | Update rules within a rule group. Return the updated rules. |
+| <table><tr><td colspan='2'>__[validate](#validate)__</td></tr><tr><td>PEP8</td><td>[validate](#validate)</td></tr></table> | Validates field values and checks for matches if a test string is provided. |
+| <table><tr><td colspan='2'>__[query_patterns](#query_patterns)__</td></tr><tr><td>PEP8</td><td>[query_patterns](#query_patterns)</td></tr></table> | Get all pattern severity IDs. |
+| <table><tr><td colspan='2'>__[query_platformsMixin0](#query_platformsmixin0)__</td></tr><tr><td>PEP8</td><td>[query_platforms](#query_platformsmixin0)</td></tr></table> | Get all platform IDs. |
+| <table><tr><td colspan='2'>__[query_rule_groups_full](#query_rule_groups_full)__</td></tr><tr><td>PEP8</td><td>[query_rule_groups_full](#query_rule_groups_full)</td></tr></table> | Find all rule groups matching the query with optional filter. |
+| <table><tr><td colspan='2'>__[query_rule_groupsMixin0](#query_rule_groupsmixin0)__</td></tr><tr><td>PEP8</td><td>[query_rule_groups](#query_rule_groupsmixin0)</td></tr></table> | Finds all rule group IDs matching the query with optional filter. |
+| <table><tr><td colspan='2'>__[query_rule_types](#query_rule_types)__</td></tr><tr><td>PEP8</td><td>[query_rule_types](#query_rule_types)</td></tr></table> | Get all rule type IDs. |
+| <table><tr><td colspan='2'>__[query_rulesMixin0](#query_rulesmixin0)__</td></tr><tr><td>PEP8</td><td>[query_rules](#query_rulesmixin0)</td></tr></table> | Finds all rule IDs matching the query with optional filter. |
 
 
 ### get_patterns
 Get pattern severities by ID.
 
+#### PEP8 method name
+*get_patterns*
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -41,19 +44,34 @@ Get pattern severities by ID.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.get_patterns(ids=IDS)
+response = falcon.get_patterns(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.get_patterns(ids=id_list)
 print(response)
 
 ```
@@ -61,24 +79,25 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('get-patterns', ids=IDS)
+response = falcon.command("get_patterns", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### get_platformsMixin0
 Get platforms by ID.
 
+#### PEP8 method name
+*get_platforms*
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -89,19 +108,34 @@ Get platforms by ID.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.get_platformsMixin0(ids=IDS)
+response = falcon.get_platforms(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.get_platformsMixin0(ids=id_list)
 print(response)
 
 ```
@@ -109,24 +143,25 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('get-platformsMixin0', ids=IDS)
+response = falcon.command("get_platformsMixin0", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### get_rule_groupsMixin0
 Get rule groups by ID.
 
+#### PEP8 method name
+*get_rule_groups*
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -137,19 +172,34 @@ Get rule groups by ID.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.get_rule_groupsMixin0(ids=IDS)
+response = falcon.get_rule_groups(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.get_rule_groupsMixin0(ids=id_list)
 print(response)
 
 ```
@@ -157,23 +207,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('get-rule-groupsMixin0', ids=IDS)
+response = falcon.command("get_rule_groupsMixin0", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### create_rule_groupMixin0
 Create a rule group for a platform with a name and an optional description. Returns the rule group.
+
+#### PEP8 method name
+*create_rule_group*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -186,18 +237,35 @@ Create a rule group for a platform with a name and an optional description. Retu
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.create_rule_group(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.create_rule_groupMixin0(body=BODY)
@@ -208,25 +276,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('create-rule-groupMixin0', body=BODY)
+response = falcon.command("create_rule_groupMixin0", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### delete_rule_groupsMixin0
 Delete rule groups by ID.
+
+#### PEP8 method name
+*delete_rule_groups*
 
 #### Content-Type
 - Produces: _application/json_
@@ -239,23 +308,34 @@ Delete rule groups by ID.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'comment': 'string'
-}
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-IDS = 'ID1,ID2,ID3'
+response = falcon.delete_rule_groups(comment="string", ids=id_list)
+print(response)
 
-response = falcon.delete_rule_groupsMixin0(parameters=PARAMS, ids=IDS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.delete_rule_groupsMixin0(comment="string", ids=id_list)
 print(response)
 
 ```
@@ -263,27 +343,28 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'comment': 'string'
+    "comment": "string"
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('delete-rule-groupsMixin0', parameters=PARAMS, ids=IDS)
+response = falcon.command("delete_rule_groupsMixin0", parameters=PARAMS, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### update_rule_groupMixin0
 Update a rule group. The following properties can be modified: name, description, enabled.
+
+#### PEP8 method name
+*update_rule_group*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -296,18 +377,35 @@ Update a rule group. The following properties can be modified: name, description
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.update_rule_group(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.update_rule_groupMixin0(body=BODY)
@@ -318,25 +416,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('update-rule-groupMixin0', body=BODY)
+response = falcon.command("update_rule_groupMixin0", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### get_rule_types
 Get rule types by ID.
+
+#### PEP8 method name
+*get_rule_types*
 
 #### Content-Type
 - Produces: _application/json_
@@ -348,19 +447,34 @@ Get rule types by ID.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.get_rule_types(ids=IDS)
+response = falcon.get_rule_types(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.get_rule_types(ids=id_list)
 print(response)
 
 ```
@@ -368,23 +482,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('get-rule-types', ids=IDS)
+response = falcon.command("get_rule_types", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### get_rules_get
 Get rules by ID and optionally version in the following format: `ID[:version]`.
+
+#### PEP8 method name
+*get_rules_get*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -397,18 +512,35 @@ Get rules by ID and optionally version in the following format: `ID[:version]`.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.get_rules_get(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.get_rules_get(body=BODY)
@@ -419,25 +551,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('get-rules-get', body=BODY)
+response = falcon.command("get_rules_get", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### get_rulesMixin0
 Get rules by ID and optionally version in the following format: `ID[:version]`. The max number of IDs is constrained by URL size.
+
+#### PEP8 method name
+*get_rules*
 
 #### Content-Type
 - Produces: _application/json_
@@ -449,19 +582,34 @@ Get rules by ID and optionally version in the following format: `ID[:version]`. 
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.get_rulesMixin0(ids=IDS)
+response = falcon.get_rules(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.get_rulesMixin0(ids=id_list)
 print(response)
 
 ```
@@ -469,23 +617,24 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('get-rulesMixin0', ids=IDS)
+response = falcon.command("get_rulesMixin0", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### create_rule
 Create a rule within a rule group. Returns the rule.
+
+#### PEP8 method name
+*create_rule*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -498,18 +647,35 @@ Create a rule within a rule group. Returns the rule.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.create_rule(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.create_rule(body=BODY)
@@ -520,25 +686,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('create-rule', body=BODY)
+response = falcon.command("create_rule", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### delete_rules
 Delete rules from a rule group by ID.
+
+#### PEP8 method name
+*delete_rules*
 
 #### Content-Type
 - Produces: _application/json_
@@ -552,24 +719,34 @@ Delete rules from a rule group by ID.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'rule_group_id': 'string',
-    'comment': 'string'
-}
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-IDS = 'ID1,ID2,ID3'
+response = falcon.delete_rules(rule_group_id="string", comment="string", ids=id_list)
+print(response)
 
-response = falcon.delete_rules(parameters=PARAMS, ids=IDS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.delete_rules(rule_group_id="string", comment="string", ids=id_list)
 print(response)
 
 ```
@@ -577,28 +754,29 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'rule_group_id': 'string',
-    'comment': 'string'
+    "rule_group_id": "string",
+    "comment": "string"
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('delete-rules', parameters=PARAMS, ids=IDS)
+response = falcon.command("delete_rules", parameters=PARAMS, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### update_rules
 Update rules within a rule group. Return the updated rules.
+
+#### PEP8 method name
+*update_rules*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -611,18 +789,35 @@ Update rules within a rule group. Return the updated rules.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.update_rules(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.update_rules(body=BODY)
@@ -633,25 +828,26 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('update-rules', body=BODY)
+response = falcon.command("update_rules", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### validate
 Validates field values and checks for matches if a test string is provided.
+
+#### PEP8 method name
+*validate*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -664,18 +860,35 @@ Validates field values and checks for matches if a test string is provided.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
+}
+
+response = falcon.validate(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+BODY = {
+    "Body Payload": "See body description above"
 }
 
 response = falcon.validate(body=BODY)
@@ -686,26 +899,27 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('validate', body=BODY)
+response = falcon.command("validate", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### query_patterns
 Get all pattern severity IDs.
 
+#### PEP8 method name
+*query_patterns*
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -717,22 +931,30 @@ Get all pattern severity IDs.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'offset': 'string',
-    'limit': integer
-}
+response = falcon.query_patterns(offset="string", limit=integer)
+print(response)
 
-response = falcon.query_patterns(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+response = falcon.query_patterns(offset="string", limit=integer)
 print(response)
 
 ```
@@ -740,27 +962,28 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': 'string',
-    'limit': integer
+    "offset": "string",
+    "limit": integer
 }
 
-response = falcon.command('query-patterns', parameters=PARAMS)
+response = falcon.command("query_patterns", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### query_platformsMixin0
 Get all platform IDs.
 
+#### PEP8 method name
+*query_platforms*
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -772,22 +995,30 @@ Get all platform IDs.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'offset': 'string',
-    'limit': integer
-}
+response = falcon.query_platforms(offset="string", limit=integer)
+print(response)
 
-response = falcon.query_platformsMixin0(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+response = falcon.query_platformsMixin0(offset="string", limit=integer)
 print(response)
 
 ```
@@ -795,27 +1026,28 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': 'string',
-    'limit': integer
+    "offset": "string",
+    "limit": integer
 }
 
-response = falcon.command('query-platformsMixin0', parameters=PARAMS)
+response = falcon.command("query_platformsMixin0", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### query_rule_groups_full
 Find all rule groups matching the query with optional filter.
 
+#### PEP8 method name
+*query_rule_groups_full*
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -830,25 +1062,40 @@ Find all rule groups matching the query with optional filter.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'offset': 'string',
-    'limit': integer
-}
+response = falcon.query_rule_groups_full(sort="string",
+                                         filter="string",
+                                         q="string",
+                                         offset="string",
+                                         limit=integer
+                                         )
+print(response)
 
-response = falcon.query_rule_groups_full(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+response = falcon.query_rule_groups_full(sort="string",
+                                         filter="string",
+                                         q="string",
+                                         offset="string",
+                                         limit=integer
+                                         )
 print(response)
 
 ```
@@ -856,30 +1103,31 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'offset': 'string',
-    'limit': integer
+    "sort": "string",
+    "filter": "string",
+    "q": "string",
+    "offset": "string",
+    "limit": integer
 }
 
-response = falcon.command('query-rule-groups-full', parameters=PARAMS)
+response = falcon.command("query_rule_groups_full", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### query_rule_groupsMixin0
 Finds all rule group IDs matching the query with optional filter.
 
+#### PEP8 method name
+*query_rule_groups*
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -894,25 +1142,40 @@ Finds all rule group IDs matching the query with optional filter.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'offset': 'string',
-    'limit': integer
-}
+response = falcon.query_rule_groups(sort="string",
+                                    filter="string",
+                                    q="string",
+                                    offset="string",
+                                    limit=integer
+                                    )
+print(response)
 
-response = falcon.query_rule_groupsMixin0(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+response = falcon.query_rule_groupsMixin0(sort="string",
+                                          filter="string",
+                                          q="string",
+                                          offset="string",
+                                          limit=integer
+                                          )
 print(response)
 
 ```
@@ -920,29 +1183,30 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'offset': 'string',
-    'limit': integer
+    "sort": "string",
+    "filter": "string",
+    "q": "string",
+    "offset": "string",
+    "limit": integer
 }
 
-response = falcon.command('query-rule-groupsMixin0', parameters=PARAMS)
+response = falcon.command("query_rule_groupsMixin0", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### query_rule_types
 Get all rule type IDs.
+
+#### PEP8 method name
+*query_rule_types*
 
 #### Content-Type
 - Produces: _application/json_
@@ -955,22 +1219,30 @@ Get all rule type IDs.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'offset': 'string',
-    'limit': integer
-}
+response = falcon.query_rule_types(offset="string", limit=integer)
+print(response)
 
-response = falcon.query_rule_types(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+response = falcon.query_rule_types(offset="string", limit=integer)
 print(response)
 
 ```
@@ -978,26 +1250,27 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': 'string',
-    'limit': integer
+    "offset": "string",
+    "limit": integer
 }
 
-response = falcon.command('query-rule-types', parameters=PARAMS)
+response = falcon.command("query_rule_types", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### query_rulesMixin0
 Finds all rule IDs matching the query with optional filter.
+
+#### PEP8 method name
+*query_rules*
 
 #### Content-Type
 - Produces: _application/json_
@@ -1013,25 +1286,40 @@ Finds all rule IDs matching the query with optional filter.
 
 #### Usage
 
-##### Service class example
+##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy import custom_ioa as FalconIOA
+from falconpy.custom_ioa import CustomIOA
 
-falcon = FalconIOA.Custom_IOA(creds={
-     'client_id': falcon_client_id,
-     'client_secret': falcon_client_secret
-})
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
 
-PARAMS = {
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'offset': 'string',
-    'limit': integer
-}
+response = falcon.query_rules(sort="string",
+                              filter="string",
+                              q="string",
+                              offset="string",
+                              limit=integer
+                              )
+print(response)
 
-response = falcon.query_rulesMixin0(parameters=PARAMS)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.custom_ioa import CustomIOA
+
+falcon = CustomIOA(client_id="API_CLIENT_ID_HERE",
+                   client_secret="API_CLIENT_SECRET_HERE"
+                   )
+
+response = falcon.query_rulesMixin0(sort="string",
+                                    filter="string",
+                                    q="string",
+                                    offset="string",
+                                    limit=integer
+                                    )
 print(response)
 
 ```
@@ -1039,24 +1327,22 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'sort': 'string',
-    'filter': 'string',
-    'q': 'string',
-    'offset': 'string',
-    'limit': integer
+    "sort": "string",
+    "filter": "string",
+    "q": "string",
+    "offset": "string",
+    "limit": integer
 }
 
-response = falcon.command('query-rulesMixin0', parameters=PARAMS)
+response = falcon.command("query_rulesMixin0", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

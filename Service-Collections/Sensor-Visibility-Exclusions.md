@@ -2,20 +2,23 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Sensor Visibility Exclusions service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-X%20No-red.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [getSensorVisibilityExclusionsV1](#getsensorvisibilityexclusionsv1) | Get a set of Sensor Visibility Exclusions by specifying their IDs |
-| [createSVExclusionsV1](#createsvexclusionsv1) | Create the sensor visibility exclusions |
-| [deleteSensorVisibilityExclusionsV1](#deletesensorvisibilityexclusionsv1) | Delete the sensor visibility exclusions by id |
-| [updateSensorVisibilityExclusionsV1](#updatesensorvisibilityexclusionsv1) | Update the sensor visibility exclusions |
-| [querySensorVisibilityExclusionsV1](#querysensorvisibilityexclusionsv1) | Search for sensor visibility exclusions. |
+| <table><tr><td colspan='2'>__[getSensorVisibilityExclusionsV1](#getsensorvisibilityexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[get_exclusions](#getsensorvisibilityexclusionsv1)</td></tr></table> | Get a set of Sensor Visibility Exclusions by specifying their IDs |
+| <table><tr><td colspan='2'>__[createSVExclusionsV1](#createsvexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[create_exclusions](#createsvexclusionsv1)</td></tr></table> | Create the sensor visibility exclusions |
+| <table><tr><td colspan='2'>__[deleteSensorVisibilityExclusionsV1](#deletesensorvisibilityexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[delete_exclusions](#deletesensorvisibilityexclusionsv1)</td></tr></table> | Delete the sensor visibility exclusions by id |
+| <table><tr><td colspan='2'>__[updateSensorVisibilityExclusionsV1](#updatesensorvisibilityexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[update_exclusions](#updatesensorvisibilityexclusionsv1)</td></tr></table> | Update the sensor visibility exclusions |
+| <table><tr><td colspan='2'>__[querySensorVisibilityExclusionsV1](#querysensorvisibilityexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[query_exclusions](#querysensorvisibilityexclusionsv1)</td></tr></table> | Search for sensor visibility exclusions. |
 
 
 ### getSensorVisibilityExclusionsV1
 Get a set of Sensor Visibility Exclusions by specifying their IDs
+
+#### PEP8 method name
+*get_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -27,26 +30,59 @@ Get a set of Sensor Visibility Exclusions by specifying their IDs
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.get_exclusions(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.getSensorVisibilityExclusionsV1(ids=id_list)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('getSensorVisibilityExclusionsV1', ids=IDS)
+response = falcon.command("getSensorVisibilityExclusionsV1", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### createSVExclusionsV1
 Create the sensor visibility exclusions
+
+#### PEP8 method name
+*create_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -58,28 +94,65 @@ Create the sensor visibility exclusions
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.create_exclusions(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.createSVExclusionsV1(body=BODY)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('createSVExclusionsV1', body=BODY)
+response = falcon.command("createSVExclusionsV1", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### deleteSensorVisibilityExclusionsV1
 Delete the sensor visibility exclusions by id
+
+#### PEP8 method name
+*delete_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -92,30 +165,63 @@ Delete the sensor visibility exclusions by id
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.delete_exclusions(comment="string", ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.deleteSensorVisibilityExclusionsV1(comment="string", ids=id_list)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'comment': 'string'
+    "comment": "string"
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('deleteSensorVisibilityExclusionsV1', parameters=PARAMS, ids=IDS)
+response = falcon.command("deleteSensorVisibilityExclusionsV1", parameters=PARAMS, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### updateSensorVisibilityExclusionsV1
 Update the sensor visibility exclusions
+
+#### PEP8 method name
+*update_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -127,28 +233,65 @@ Update the sensor visibility exclusions
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.update_exclusions(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.updateSensorVisibilityExclusionsV1(body=BODY)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('updateSensorVisibilityExclusionsV1', body=BODY)
+response = falcon.command("updateSensorVisibilityExclusionsV1", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### querySensorVisibilityExclusionsV1
 Search for sensor visibility exclusions.
+
+#### PEP8 method name
+*query_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -163,26 +306,60 @@ Search for sensor visibility exclusions.
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+response = falcon.query_exclusions(filter="string",
+                                   offset=integer,
+                                   limit=integer,
+                                   sort="string"
+                                   )
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.sensor_visibility_exclusions import SensorVisibilityExclusions
+
+falcon = SensorVisibilityExclusions(client_id="API_CLIENT_ID_HERE",
+                                    client_secret="API_CLIENT_SECRET_HERE"
+                                    )
+
+response = falcon.querySensorVisibilityExclusionsV1(filter="string",
+                                                    offset=integer,
+                                                    limit=integer,
+                                                    sort="string"
+                                                    )
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
+    "filter": "string",
+    "offset": integer,
+    "limit": integer,
+    "sort": "string"
 }
 
-response = falcon.command('querySensorVisibilityExclusionsV1', parameters=PARAMS)
+response = falcon.command("querySensorVisibilityExclusionsV1", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

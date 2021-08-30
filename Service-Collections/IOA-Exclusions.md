@@ -2,20 +2,23 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the IOA Exclusions service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-X%20No-red.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [getIOAExclusionsV1](#getioaexclusionsv1) | Get a set of IOA Exclusions by specifying their IDs |
-| [createIOAExclusionsV1](#createioaexclusionsv1) | Create the IOA exclusions |
-| [deleteIOAExclusionsV1](#deleteioaexclusionsv1) | Delete the IOA exclusions by id |
-| [updateIOAExclusionsV1](#updateioaexclusionsv1) | Update the IOA exclusions |
-| [queryIOAExclusionsV1](#queryioaexclusionsv1) | Search for IOA exclusions. |
+| <table><tr><td colspan='2'>__[getIOAExclusionsV1](#getioaexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[get_exclusions](#getioaexclusionsv1)</td></tr></table> | Get a set of IOA Exclusions by specifying their IDs |
+| <table><tr><td colspan='2'>__[createIOAExclusionsV1](#createioaexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[create_exclusions](#createioaexclusionsv1)</td></tr></table> | Create the IOA exclusions |
+| <table><tr><td colspan='2'>__[deleteIOAExclusionsV1](#deleteioaexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[delete_exclusions](#deleteioaexclusionsv1)</td></tr></table> | Delete the IOA exclusions by id |
+| <table><tr><td colspan='2'>__[updateIOAExclusionsV1](#updateioaexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[update_exclusions](#updateioaexclusionsv1)</td></tr></table> | Update the IOA exclusions |
+| <table><tr><td colspan='2'>__[queryIOAExclusionsV1](#queryioaexclusionsv1)__</td></tr><tr><td>PEP8</td><td>[query_exclusions](#queryioaexclusionsv1)</td></tr></table> | Search for IOA exclusions. |
 
 
 ### getIOAExclusionsV1
 Get a set of IOA Exclusions by specifying their IDs
+
+#### PEP8 method name
+*get_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -27,26 +30,59 @@ Get a set of IOA Exclusions by specifying their IDs
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.get_exclusions(ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.getIOAExclusionsV1(ids=id_list)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('getIOAExclusionsV1', ids=IDS)
+response = falcon.command("getIOAExclusionsV1", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### createIOAExclusionsV1
 Create the IOA exclusions
+
+#### PEP8 method name
+*create_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -58,28 +94,65 @@ Create the IOA exclusions
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.create_exclusions(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.createIOAExclusionsV1(body=BODY)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('createIOAExclusionsV1', body=BODY)
+response = falcon.command("createIOAExclusionsV1", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### deleteIOAExclusionsV1
 Delete the IOA exclusions by id
+
+#### PEP8 method name
+*delete_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -92,30 +165,63 @@ Delete the IOA exclusions by id
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.delete_exclusions(comment="string", ids=id_list)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.deleteIOAExclusionsV1(comment="string", ids=id_list)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'comment': 'string'
+    "comment": "string"
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('deleteIOAExclusionsV1', parameters=PARAMS, ids=IDS)
+response = falcon.command("deleteIOAExclusionsV1", parameters=PARAMS, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### updateIOAExclusionsV1
 Update the IOA exclusions
+
+#### PEP8 method name
+*update_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -127,28 +233,65 @@ Update the IOA exclusions
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.update_exclusions(body=BODY)
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.updateIOAExclusionsV1(body=BODY)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('updateIOAExclusionsV1', body=BODY)
+response = falcon.command("updateIOAExclusionsV1", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### queryIOAExclusionsV1
 Search for IOA exclusions.
+
+#### PEP8 method name
+*query_exclusions*
 
 #### Content-Type
 - Produces: _application/json_
@@ -163,26 +306,60 @@ Search for IOA exclusions.
 
 #### Usage
 
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+response = falcon.query_exclusions(filter="string",
+                                   offset=integer,
+                                   limit=integer,
+                                   sort="string"
+                                   )
+print(response)
+
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy.ioa_exclusions import IOAExclusions
+
+falcon = IOAExclusions(client_id="API_CLIENT_ID_HERE",
+                       client_secret="API_CLIENT_SECRET_HERE"
+                       )
+
+response = falcon.queryIOAExclusionsV1(filter="string",
+                                       offset=integer,
+                                       limit=integer,
+                                       sort="string"
+                                       )
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'filter': 'string',
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string'
+    "filter": "string",
+    "offset": integer,
+    "limit": integer,
+    "sort": "string"
 }
 
-response = falcon.command('queryIOAExclusionsV1', parameters=PARAMS)
+response = falcon.command("queryIOAExclusionsV1", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 

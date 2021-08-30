@@ -2,23 +2,26 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Installation Tokens service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Uber class support](https://img.shields.io/badge/Service%20class%20support-X%20No-red.svg)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
 
 ## Table of Contents
-| API Function | Description |
+| Operation ID | Description |
 | :--- | :--- |
-| [audit_events_read](#audit_events_read) | Gets the details of one or more audit events by id. |
-| [customer_settings_read](#customer_settings_read) | Check current installation token settings. |
-| [tokens_read](#tokens_read) | Gets the details of one or more tokens by id. |
-| [tokens_create](#tokens_create) | Creates a token. |
-| [tokens_delete](#tokens_delete) | Deletes a token immediately. To revoke a token, use PATCH /installation-tokens/entities/tokens/v1 instead. |
-| [tokens_update](#tokens_update) | Updates one or more tokens. Use this endpoint to edit labels, change expiration, revoke, or restore. |
-| [audit_events_query](#audit_events_query) | Search for audit events by providing an FQL filter and paging details. |
-| [tokens_query](#tokens_query) | Search for tokens by providing an FQL filter and paging details. |
+| <table><tr><td colspan='2'>__[audit_events_read](#audit_events_read)__</td></tr><tr><td>PEP8</td><td>[audit_events_read](#audit_events_read)</td></tr></table> | Gets the details of one or more audit events by id. |
+| <table><tr><td colspan='2'>__[customer_settings_read](#customer_settings_read)__</td></tr><tr><td>PEP8</td><td>[customer_settings_read](#customer_settings_read)</td></tr></table> | Check current installation token settings. |
+| <table><tr><td colspan='2'>__[tokens_read](#tokens_read)__</td></tr><tr><td>PEP8</td><td>[tokens_read](#tokens_read)</td></tr></table> | Gets the details of one or more tokens by id. |
+| <table><tr><td colspan='2'>__[tokens_create](#tokens_create)__</td></tr><tr><td>PEP8</td><td>[tokens_create](#tokens_create)</td></tr></table> | Creates a token. |
+| <table><tr><td colspan='2'>__[tokens_delete](#tokens_delete)__</td></tr><tr><td>PEP8</td><td>[tokens_delete](#tokens_delete)</td></tr></table> | Deletes a token immediately. To revoke a token, use PATCH /installation-tokens/entities/tokens/v1 instead. |
+| <table><tr><td colspan='2'>__[tokens_update](#tokens_update)__</td></tr><tr><td>PEP8</td><td>[tokens_update](#tokens_update)</td></tr></table> | Updates one or more tokens. Use this endpoint to edit labels, change expiration, revoke, or restore. |
+| <table><tr><td colspan='2'>__[audit_events_query](#audit_events_query)__</td></tr><tr><td>PEP8</td><td>[audit_events_query](#audit_events_query)</td></tr></table> | Search for audit events by providing an FQL filter and paging details. |
+| <table><tr><td colspan='2'>__[tokens_query](#tokens_query)__</td></tr><tr><td>PEP8</td><td>[tokens_query](#tokens_query)</td></tr></table> | Search for tokens by providing an FQL filter and paging details. |
 
 
 ### audit_events_read
 Gets the details of one or more audit events by id.
+
+#### PEP8 method name
+*audit_events_read*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -31,26 +34,43 @@ Gets the details of one or more audit events by id.
 
 #### Usage
 
+##### Service class example (PEP8 / Operation ID syntax)
+
+```python
+from falconpy.installation_tokens import InstallationTokens
+
+falcon = InstallationTokens(client_id="API_CLIENT_ID_HERE",
+                            client_secret="API_CLIENT_SECRET_HERE"
+                            )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.audit_events_read(ids=id_list)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('audit-events-read', ids=IDS)
+response = falcon.command("audit_events_read", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### customer_settings_read
 Check current installation token settings.
+
+#### PEP8 method name
+*customer_settings_read*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -60,24 +80,39 @@ Check current installation token settings.
 No parameters
 #### Usage
 
+##### Service class example (PEP8 / Operation ID syntax)
+
+```python
+from falconpy.installation_tokens import InstallationTokens
+
+falcon = InstallationTokens(client_id="API_CLIENT_ID_HERE",
+                            client_secret="API_CLIENT_SECRET_HERE"
+                            )
+
+response = falcon.customer_settings_read()
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-response = falcon.command('customer-settings-read')
+response = falcon.command("customer_settings_read")
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### tokens_read
 Gets the details of one or more tokens by id.
+
+#### PEP8 method name
+*tokens_read*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -90,26 +125,43 @@ Gets the details of one or more tokens by id.
 
 #### Usage
 
+##### Service class example (PEP8 / Operation ID syntax)
+
+```python
+from falconpy.installation_tokens import InstallationTokens
+
+falcon = InstallationTokens(client_id="API_CLIENT_ID_HERE",
+                            client_secret="API_CLIENT_SECRET_HERE"
+                            )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.tokens_read(ids=id_list)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('tokens-read', ids=IDS)
+response = falcon.command("tokens_read", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### tokens_create
 Creates a token.
+
+#### PEP8 method name
+*tokens_create*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -122,28 +174,47 @@ Creates a token.
 
 #### Usage
 
+##### Service class example (PEP8 / Operation ID syntax)
+
+```python
+from falconpy.installation_tokens import InstallationTokens
+
+falcon = InstallationTokens(client_id="API_CLIENT_ID_HERE",
+                            client_secret="API_CLIENT_SECRET_HERE"
+                            )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+response = falcon.tokens_create(body=BODY)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-response = falcon.command('tokens-create', body=BODY)
+response = falcon.command("tokens_create", body=BODY)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### tokens_delete
 Deletes a token immediately. To revoke a token, use PATCH /installation-tokens/entities/tokens/v1 instead.
+
+#### PEP8 method name
+*tokens_delete*
 
 #### Content-Type
 - Produces: _application/json_
@@ -155,26 +226,43 @@ Deletes a token immediately. To revoke a token, use PATCH /installation-tokens/e
 
 #### Usage
 
+##### Service class example (PEP8 / Operation ID syntax)
+
+```python
+from falconpy.installation_tokens import InstallationTokens
+
+falcon = InstallationTokens(client_id="API_CLIENT_ID_HERE",
+                            client_secret="API_CLIENT_SECRET_HERE"
+                            )
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.tokens_delete(ids=id_list)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('tokens-delete', ids=IDS)
+response = falcon.command("tokens_delete", ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### tokens_update
 Updates one or more tokens. Use this endpoint to edit labels, change expiration, revoke, or restore.
+
+#### PEP8 method name
+*tokens_update*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -188,30 +276,51 @@ Updates one or more tokens. Use this endpoint to edit labels, change expiration,
 
 #### Usage
 
+##### Service class example (PEP8 / Operation ID syntax)
+
+```python
+from falconpy.installation_tokens import InstallationTokens
+
+falcon = InstallationTokens(client_id="API_CLIENT_ID_HERE",
+                            client_secret="API_CLIENT_SECRET_HERE"
+                            )
+
+BODY = {
+    "Body Payload": "See body description above"
+}
+
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+
+response = falcon.tokens_update(body=BODY, ids=id_list)
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 BODY = {
-    'Body Payload': 'See body description above'
+    "Body Payload": "See body description above"
 }
 
-IDS = 'ID1,ID2,ID3'
+id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command('tokens-update', body=BODY, ids=IDS)
+response = falcon.command("tokens_update", body=BODY, ids=id_list)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### audit_events_query
 Search for audit events by providing an FQL filter and paging details.
+
+#### PEP8 method name
+*audit_events_query*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -227,31 +336,50 @@ Search for audit events by providing an FQL filter and paging details.
 
 #### Usage
 
+##### Service class example (PEP8 / Operation ID syntax)
+
+```python
+from falconpy.installation_tokens import InstallationTokens
+
+falcon = InstallationTokens(client_id="API_CLIENT_ID_HERE",
+                            client_secret="API_CLIENT_SECRET_HERE"
+                            )
+
+response = falcon.audit_events_query(offset=integer,
+                                     limit=integer,
+                                     sort="string",
+                                     filter="string"
+                                     )
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string"
 }
 
-response = falcon.command('audit-events-query', parameters=PARAMS)
+response = falcon.command("audit_events_query", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
 ### tokens_query
 Search for tokens by providing an FQL filter and paging details.
+
+#### PEP8 method name
+*tokens_query*
 
 #### Content-Type
 - Consumes: _application/json_
@@ -267,26 +395,42 @@ Search for tokens by providing an FQL filter and paging details.
 
 #### Usage
 
+##### Service class example (PEP8 / Operation ID syntax)
+
+```python
+from falconpy.installation_tokens import InstallationTokens
+
+falcon = InstallationTokens(client_id="API_CLIENT_ID_HERE",
+                            client_secret="API_CLIENT_SECRET_HERE"
+                            )
+
+response = falcon.tokens_query(offset=integer,
+                               limit=integer,
+                               sort="string",
+                               filter="string"
+                               )
+print(response)
+
+```
+
 ##### Uber class example
 
 ```python
-from falconpy import api_complete as FalconSDK
+from falconpy.api_complete import APIHarness
 
-falcon = FalconSDK.APIHarness(creds={
-      'client_id': falcon_client_id,
-      'client_secret': falcon_client_secret
-   }
-)
+falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
+                    client_secret="API_CLIENT_SECRET_HERE"
+                    )
 
 PARAMS = {
-    'offset': integer,
-    'limit': integer,
-    'sort': 'string',
-    'filter': 'string'
+    "offset": integer,
+    "limit": integer,
+    "sort": "string",
+    "filter": "string"
 }
 
-response = falcon.command('tokens-query', parameters=PARAMS)
+response = falcon.command("tokens_query", parameters=PARAMS)
 print(response)
-falcon.deauthenticate()
+
 ```
 
