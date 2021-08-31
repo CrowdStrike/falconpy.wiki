@@ -5,7 +5,7 @@
 
 + [Authentication](#Authentication)
 + [The command method](#The-command-method)
-+ [API Responses](#API-responses)
++ [API responses](#API-responses)
 
 ## Authentication
 The Uber class abstracts token administration allowing the developer to skip the initial authentication step if desired.
