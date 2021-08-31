@@ -8,11 +8,11 @@
 + [API responses](#API-responses)
 
 ## Authentication
-The Uber class abstracts token administration allowing the developer to skip the initial authentication step if desired.
+The Uber class leverages two [authentication methods](Authenticating-to-the-API), `Direct Authentication` and `Credential Authentication`. These methods abstract token administration and allow developers to skip the initial authentication step if desired.
 > You will not authenticate until your first request to the API is made. If you check your authentication status,
 your token or your token_expiration before doing so, the results will be __False__.
 
-The Uber class supports `Direct Authentication` and `Credential Authentication`.
+
 
 ### Direct Authentication
 Direct Authentication allows you to pass your credentials directly to the class as keywords when you create it.
