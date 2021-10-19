@@ -2,13 +2,13 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Scheduled Reports service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) ![Documentation Version](https://img.shields.io/badge/Documentation_Version-0.7.0-blue)
 
 ## Table of Contents
 | Operation ID | Description |
 | :--- | :--- |
-| <table><tr><td colspan='2'>__[scheduled_reports_get](#scheduled_reports_get)__</td></tr><tr><td>PEP8</td><td>[get_reports](#scheduled_reports_get)</td></tr></table> | Retrieve scheduled reports for the provided report IDs. |
-| <table><tr><td colspan='2'>__[scheduled_reports_query](#scheduled_reports_query)__</td></tr><tr><td>PEP8</td><td>[query_reports](#scheduled_reports_query)</td></tr></table> | Find all report IDs matching the query with filter |
+| <table><tr><td colspan='2'>__[scheduled_reports_get](#scheduled_reports_get)__</td></tr><tr><td>PEP 8</td><td>[get_reports](#scheduled_reports_get)</td></tr></table> | Retrieve scheduled reports for the provided report IDs. |
+| <table><tr><td colspan='2'>__[scheduled_reports_query](#scheduled_reports_query)__</td></tr><tr><td>PEP 8</td><td>[query_reports](#scheduled_reports_query)</td></tr></table> | Find all report IDs matching the query with filter |
 
 
 ### scheduled_reports_get
@@ -21,17 +21,18 @@ Retrieve scheduled reports for the provided report IDs.
 - Consumes: _application/json_
 - Produces: _application/json_
 
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| :white_check_mark: | __ids__ | query | array (_string_) | The scheduled_report id to get details about. |
+#### Keyword Arguments
+| Name | Service  |  Uber  | Type  | Datatype | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __ids__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ or _list of strings_ | The scheduled_report id to get details about. |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Full query string parameters payload in JSON format. |
 
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.scheduled_reports import ScheduledReports
+from falconpy import ScheduledReports
 
 falcon = ScheduledReports(client_id="API_CLIENT_ID_HERE",
                           client_secret="API_CLIENT_SECRET_HERE"
@@ -47,7 +48,7 @@ print(response)
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.scheduled_reports import ScheduledReports
+from falconpy import ScheduledReports
 
 falcon = ScheduledReports(client_id="API_CLIENT_ID_HERE",
                           client_secret="API_CLIENT_SECRET_HERE"
@@ -63,7 +64,7 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
@@ -86,21 +87,22 @@ Find all report IDs matching the query with filter
 - Consumes: _application/json_
 - Produces: _application/json_
 
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| | __sort__ | query | _string_ | Possible order by fields: created_on, last_updated_on, last_execution_on, next_execution_on |
-| | __filter__ | query | _string_ | FQL query specifying the filter parameters. Filter term criteria: type, trigger_reference, recipients, user_uuid, cid, trigger_params.metadata. Filter range criteria: created_on, modified_on; use any common date format, such as '2010-05-15T14:55:21.892315096Z'. |
-| | __q__ | query | _string_ | Match query criteria, which includes all the filter string fields |
-| | __offset__ | query | _string_ | Starting index of overall result set from which to return ids. |
-| | __limit__ | query | _integer_ | Number of ids to return. |
+#### Keyword Arguments
+| Name | Service  |  Uber  | Type  | Datatype | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __filter__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | [FQL](Falcon-Query-Language) query specifying the filter parameters.<BR/><BR/>Filter term criteria:<ul><li>type</li><li>trigger_reference</li><li>recipients</li><li>user_uuid</li><li>cid</li><li>trigger_params.metadata</li></ul>Filter range criteria:<ul><li>created_on</li><li>modified_on; use any common date format, such as '2010-05-15T14:55:21.892315096Z'</li></ul> |
+| __limit__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _integer_ | Number of ids to return. |
+| __offset__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | Starting index of overall result set from which to return ids. |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Full query string parameters payload in JSON format. |
+| __q__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | Match query criteria, which includes all the filter string fields. |
+| __sort__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | Possible order by fields:<ul><li>created_on</li><li>last_updated_on</li><li>last_execution_on</li><li>next_execution_on</li></ul>|
 
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.scheduled_reports import ScheduledReports
+from falconpy import ScheduledReports
 
 falcon = ScheduledReports(client_id="API_CLIENT_ID_HERE",
                           client_secret="API_CLIENT_SECRET_HERE"
@@ -119,7 +121,7 @@ print(response)
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.scheduled_reports import ScheduledReports
+from falconpy import ScheduledReports
 
 falcon = ScheduledReports(client_id="API_CLIENT_ID_HERE",
                           client_secret="API_CLIENT_SECRET_HERE"
@@ -138,7 +140,7 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
