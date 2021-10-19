@@ -2,16 +2,16 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Sensor Download service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) ![Documentation Version](https://img.shields.io/badge/Documentation_Version-0.7.0-blue)
 
 ## Table of Contents
 | Operation ID | Description |
 | :--- | :--- |
-| <table><tr><td colspan='2'>__[GetCombinedSensorInstallersByQuery](#getcombinedsensorinstallersbyquery)__</td></tr><tr><td>PEP8</td><td>[get_combined_sensor_installers_by_query](#getcombinedsensorinstallersbyquery)</td></tr></table> | Get sensor installer details by provided query |
-| <table><tr><td colspan='2'>__[DownloadSensorInstallerById](#downloadsensorinstallerbyid)__</td></tr><tr><td>PEP8</td><td>[download_sensor_installer](#downloadsensorinstallerbyid)</td></tr></table> | Download sensor installer by SHA256 ID |
-| <table><tr><td colspan='2'>__[GetSensorInstallersEntities](#getsensorinstallersentities)__</td></tr><tr><td>PEP8</td><td>[get_sensor_installer_entities](#getsensorinstallersentities)</td></tr></table> | Get sensor installer details by provided SHA256 IDs |
-| <table><tr><td colspan='2'>__[GetSensorInstallersCCIDByQuery](#getsensorinstallersccidbyquery)__</td></tr><tr><td>PEP8</td><td>[get_sensor_installer_ccid](#getsensorinstallersccidbyquery)</td></tr></table> | Get CCID to use with sensor installers |
-| <table><tr><td colspan='2'>__[GetSensorInstallersByQuery](#getsensorinstallersbyquery)__</td></tr><tr><td>PEP8</td><td>[get_sensor_installers_by_query](#getsensorinstallersbyquery)</td></tr></table> | Get sensor installer IDs by provided query |
+| <table><tr><td colspan='2'>__[GetCombinedSensorInstallersByQuery](#getcombinedsensorinstallersbyquery)__</td></tr><tr><td>PEP 8</td><td>[get_combined_sensor_installers_by_query](#getcombinedsensorinstallersbyquery)</td></tr></table> | Get sensor installer details by provided query |
+| <table><tr><td colspan='2'>__[DownloadSensorInstallerById](#downloadsensorinstallerbyid)__</td></tr><tr><td>PEP 8</td><td>[download_sensor_installer](#downloadsensorinstallerbyid)</td></tr></table> | Download sensor installer by SHA256 ID |
+| <table><tr><td colspan='2'>__[GetSensorInstallersEntities](#getsensorinstallersentities)__</td></tr><tr><td>PEP 8</td><td>[get_sensor_installer_entities](#getsensorinstallersentities)</td></tr></table> | Get sensor installer details by provided SHA256 IDs |
+| <table><tr><td colspan='2'>__[GetSensorInstallersCCIDByQuery](#getsensorinstallersccidbyquery)__</td></tr><tr><td>PEP 8</td><td>[get_sensor_installer_ccid](#getsensorinstallersccidbyquery)</td></tr></table> | Get CCID to use with sensor installers |
+| <table><tr><td colspan='2'>__[GetSensorInstallersByQuery](#getsensorinstallersbyquery)__</td></tr><tr><td>PEP 8</td><td>[get_sensor_installers_by_query](#getsensorinstallersbyquery)</td></tr></table> | Get sensor installer IDs by provided query |
 
 
 ### GetCombinedSensorInstallersByQuery
@@ -24,20 +24,22 @@ Get sensor installer details by provided query
 - Consumes: _application/json_
 - Produces: _application/json_
 
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| | __offset__ | query | _integer_ | The first item to return, where 0 is the latest item. Use with the limit parameter to manage pagination of results. |
-| | __limit__ | query | _integer_ | The number of items to return in this response (default: 100, max: 500). Use with the offset parameter to manage pagination of results. |
-| | __sort__ | query | _string_ | Sort items using their properties. Common sort options include:  <ul><li>version|asc</li><li>release_date|desc</li></ul> |
-| | __filter__ | query | _string_ | Filter items using a query in Falcon Query Language (FQL). An asterisk wildcard * includes all results.  Common filter options include: <ul><li>platform:"windows"</li><li>version:>"5.2"</li></ul> |
+#### Keyword Arguments
+| Name | Service  |  Uber  | Type  | Datatype | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __limit__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _integer_ | The number of items to return in this response (default: 100, max: 500). Use with the offset parameter to manage pagination of results. |
+| __filter__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | Filter items using a query in Falcon Query Language (FQL). An asterisk wildcard * includes all results.  Common filter options include: <ul><li>platform:"windows"</li><li>version:>"5.2"</li></ul> |
+| __offset__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _integer_ | The first item to return, where 0 is the latest item. Use with the limit parameter to manage pagination of results. |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Full query string parameters payload in JSON format. |
+| __sort__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | Sort items using their properties. Common sort options include:  <ul><li>version|asc</li><li>release_date|desc</li></ul> |
+
 
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
@@ -55,7 +57,7 @@ print(response)
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
@@ -73,7 +75,7 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
@@ -101,23 +103,29 @@ Download sensor installer by SHA256 ID
 - Consumes: _application/json_
 - Produces: _application/json_
 
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| :white_check_mark: | __id__ | query | _string_ | SHA256 of the installer to download |
+#### Keyword Arguments
+| Name | Service  |  Uber  | Type  | Datatype | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __download_path__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | File path to use for the saved file. Must be present to trigger a file download. |
+| __id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | SHA256 of the installer to download |
+| __file_name__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | File name to use for the saved file. Must be present to trigger a file download. |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Required-red)<BR/><img width="80"> | query | _string_ | Full query string parameters payload in JSON format. |
 
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
                         )
 
-response = falcon.download_sensor_installer(id="string")
+response = falcon.download_sensor_installer(id="string",
+                                            download_path="/tmp/",
+                                            file_name="cs_installer.bin"
+                                            )
 print(response)
 
 ```
@@ -125,13 +133,16 @@ print(response)
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
                         )
 
-response = falcon.DownloadSensorInstallerById(id="string")
+response = falcon.DownloadSensorInstallerById(id="string",
+                                              download_path="/tmp/",
+                                              file_name="cs_installer.exe"
+                                              )
 print(response)
 
 ```
@@ -139,7 +150,7 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
@@ -164,17 +175,18 @@ Get sensor installer details by provided SHA256 IDs
 - Consumes: _application/json_
 - Produces: _application/json_
 
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| :white_check_mark: | __ids__ | query | array (_string_) | The IDs of the installers |
+#### Keyword Arguments
+| Name | Service  |  Uber  | Type  | Datatype | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __ids__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | array (_string_) | The IDs of the installers to retrieve details for. |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Full query string parameters payload in JSON format. |
 
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
@@ -190,7 +202,7 @@ print(response)
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
@@ -206,7 +218,7 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
@@ -229,14 +241,15 @@ Get CCID to use with sensor installers
 - Consumes: _application/json_
 - Produces: _application/json_
 
-#### Parameters
-No parameters
+#### Keyword Arguments
+No keywords or arguments accepted.
+
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
@@ -250,7 +263,7 @@ print(response)
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
@@ -264,7 +277,7 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
@@ -285,20 +298,23 @@ Get sensor installer IDs by provided query
 - Consumes: _application/json_
 - Produces: _application/json_
 
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| | __offset__ | query | _integer_ | The first item to return, where 0 is the latest item. Use with the limit parameter to manage pagination of results. |
-| | __limit__ | query | _integer_ | The number of items to return in this response (default: 100, max: 500). Use with the offset parameter to manage pagination of results. |
-| | __sort__ | query | _string_ | Sort items using their properties. Common sort options include:  <ul><li>version|asc</li><li>release_date|desc</li></ul> |
-| | __filter__ | query | _string_ | Filter items using a query in Falcon Query Language (FQL). An asterisk wildcard * includes all results.  Common filter options include: <ul><li>platform:"windows"</li><li>version:>"5.2"</li></ul> |
+#### Keyword Arguments
+| Name | Service  |  Uber  | Type  | Datatype | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __filter__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | Filter items using a query in [Falcon Query Language](Falcon-Query-Language) (FQL). An asterisk wildcard * includes all results.  Common filter options include: <ul><li>platform:"windows"</li><li>version:>"5.2"</li></ul> |
+| __limit__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _integer_ | The number of items to return in this response (default: 100, max: 500). Use with the offset parameter to manage pagination of results. |
+| __offset__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _integer_ | The first item to return, where 0 is the latest item. Use with the limit parameter to manage pagination of results. |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Full query string parameters payload in JSON format. |
+| __sort__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _string_ | Sort items using their properties. Common sort options include:  <ul><li>version\|asc</li><li>release_date\|desc</li></ul> |
+
+
 
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
@@ -316,7 +332,7 @@ print(response)
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.sensor_download import SensorDownload
+from falconpy import SensorDownload
 
 falcon = SensorDownload(client_id="API_CLIENT_ID_HERE",
                         client_secret="API_CLIENT_SECRET_HERE"
@@ -334,7 +350,7 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
