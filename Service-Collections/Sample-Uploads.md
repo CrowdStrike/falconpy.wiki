@@ -2,14 +2,14 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Sample Uploads service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) 
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) ![Documentation Version](https://img.shields.io/badge/Documentation_Version-0.7.0-blue)
 
 ## Table of Contents
 | Operation ID | Description |
 | :--- | :--- |
-| <table><tr><td colspan='2'>__[GetSampleV3](#getsamplev3)__</td></tr><tr><td>PEP8</td><td>[get_sample](#getsamplev3)</td></tr></table> | Retrieves the file associated with the given ID (SHA256) |
-| <table><tr><td colspan='2'>__[UploadSampleV3](#uploadsamplev3)__</td></tr><tr><td>PEP8</td><td>[upload_sample](#uploadsamplev3)</td></tr></table> | Upload a file for further cloud analysis. After uploading, call the specific analysis API endpoint. |
-| <table><tr><td colspan='2'>__[DeleteSampleV3](#deletesamplev3)__</td></tr><tr><td>PEP8</td><td>[delete_sample](#deletesamplev3)</td></tr></table> | Removes a sample, including file, meta and submissions from the collection |
+| <table><tr><td colspan='2'>__[GetSampleV3](#getsamplev3)__</td></tr><tr><td>PEP 8</td><td>[get_sample](#getsamplev3)</td></tr></table> | Retrieves the file associated with the given ID (SHA256) |
+| <table><tr><td colspan='2'>__[UploadSampleV3](#uploadsamplev3)__</td></tr><tr><td>PEP 8</td><td>[upload_sample](#uploadsamplev3)</td></tr></table> | Upload a file for further cloud analysis. After uploading, call the specific analysis API endpoint. |
+| <table><tr><td colspan='2'>__[DeleteSampleV3](#deletesamplev3)__</td></tr><tr><td>PEP 8</td><td>[delete_sample](#deletesamplev3)</td></tr></table> | Removes a sample, including file, meta and submissions from the collection |
 
 
 ### GetSampleV3
@@ -21,52 +21,53 @@ Retrieves the file associated with the given ID (SHA256)
 #### Content-Type
 - Produces: _application/octet-stream_
 
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| :white_check_mark: | __ids__ | query | _string_ | The file SHA256. |
-| | __password_protected__ | query | _boolean_ | Flag whether the sample should be zipped and password protected with pass='infected' |
+#### Keyword Arguments
+| Name | Service  |  Uber  | Type  | Datatype | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __ids__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | The file SHA256. |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Full query string parameters payload in JSON format. |
+| __password_protected__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | query | _boolean_ | Flag whether the sample should be zipped and password protected with pass='infected' |
 
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.sample_uploads import SampleUploads
+from falconpy import SampleUploads
 
 falcon = SampleUploads(client_id="API_CLIENT_ID_HERE",
                        client_secret="API_CLIENT_SECRET_HERE"
                        )
 
-id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+file_sha = "50d858e0985ecc7f60418aaf0cc5ab587f42c2570a884095a9e8ccacd0f6545c"
 
 save_file = "some_file.ext"
 
-response = falcon.get_sample(password_protected=boolean, ids=id_list)
+response = falcon.get_sample(password_protected=boolean, ids=file_sha)
 open(save_file, 'wb').write(response)
 ```
 
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.sample_uploads import SampleUploads
+from falconpy import SampleUploads
 
 falcon = SampleUploads(client_id="API_CLIENT_ID_HERE",
                        client_secret="API_CLIENT_SECRET_HERE"
                        )
 
-id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+file_sha = "50d858e0985ecc7f60418aaf0cc5ab587f42c2570a884095a9e8ccacd0f6545c"
 
 save_file = "some_file.ext"
 
-response = falcon.GetSampleV3(password_protected=boolean, ids=id_list)
+response = falcon.GetSampleV3(password_protected=boolean, ids=file_sha)
 open(save_file, 'wb').write(response)
 ```
 
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
@@ -76,11 +77,11 @@ PARAMS = {
     "password_protected": boolean
 }
 
-id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+file_sha = "50d858e0985ecc7f60418aaf0cc5ab587f42c2570a884095a9e8ccacd0f6545c"
 
 save_file = "some_file.ext"
 
-response = falcon.command("GetSampleV3", parameters=PARAMS, ids=id_list)
+response = falcon.command("GetSampleV3", parameters=PARAMS, ids=file_sha)
 open(save_file, 'wb').write(response)
 ```
 
@@ -94,20 +95,23 @@ Upload a file for further cloud analysis. After uploading, call the specific ana
 - Consumes: _multipart/form-data_
 - Produces: _application/json_
 
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| :white_check_mark: | __sample__ | formData | _file_ | Content of the uploaded sample in binary format. For example, use `--data-binary @$FILE_PATH` when using cURL. Max file size: 256 MB.  Accepted file formats:  - Portable executables: `.exe`, `.scr`, `.pif`, `.dll`, `.com`, `.cpl`, etc. - Office documents: `.doc`, `.docx`, `.ppt`, `.pps`, `.pptx`, `.ppsx`, `.xls`, `.xlsx`, `.rtf`, `.pub` - PDF - APK - Executable JAR - Windows script component: `.sct` - Windows shortcut: `.lnk` - Windows help: `.chm` - HTML application: `.hta` - Windows script file: `.wsf` - Javascript: `.js` - Visual Basic: `.vbs`,  `.vbe` - Shockwave Flash: `.swf` - Perl: `.pl` - Powershell: `.ps1`, `.psd1`, `.psm1` - Scalable vector graphics: `.svg` - Python: `.py` - Linux ELF executables - Email files: MIME RFC 822 `.eml`, Outlook `.msg`. |
-| :white_check_mark: | __file_name__ | formData | _string_ | Name of the file. |
-| | __comment__ | formData | _string_ | A descriptive comment to identify the file for other users. |
-| | __is_confidential__ | formData | _boolean_ | Defines visibility of this file in Falcon MalQuery, either via the API or the Falcon console.  - `true`: File is only shown to users within your customer account - `false`: File can be seen by other CrowdStrike customers   Default: `true`. |
+#### Keyword Arguments
+| Name | Service  |  Uber  | Type  | Datatype | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __comment__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | formData | _string_ | A descriptive comment to identify the file for other users. |
+| __data__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Required-red)<BR/><img width="110"> | formData | _file_ | Content of the uploaded sample in binary format. Max file size: 256 MB.  Accepted file formats: <ul><li>Portable executables: `.exe`, `.scr`, `.pif`, `.dll`, `.com`, `.cpl`, etc.</li><li> Office documents: `.doc`, `.docx`, `.ppt`, `.pps`, `.pptx`, `.ppsx`, `.xls`, `.xlsx`, `.rtf`, `.pub` </li><li> PDF </li><li> APK </li><li> Executable JAR </li><li> Windows script component: `.sct` </li><li> Windows shortcut: `.lnk` </li><li> Windows help: `.chm` </li><li> HTML application: `.hta` </li><li> Windows script file: `.wsf` </li><li> Javascript: `.js` </li><li> Visual Basic: `.vbs`,  `.vbe` </li><li> Shockwave Flash: `.swf` </li><li> Perl: `.pl` </li><li> Powershell: `.ps1`, `.psd1`, `.psm1` </li><li> Scalable vector graphics: `.svg` - Python: `.py` </li><li> Linux ELF executables </li><li> Email files: MIME RFC 822 `.eml`, Outlook `.msg`.</li></ul> |
+| __is_confidential__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | formData | _boolean_ | Defines visibility of this file in Falcon MalQuery, either via the API or the Falcon console.  <ul><li> `true`: File is only shown to users within your customer account </li><li> `false`: File can be seen by other CrowdStrike customers</li></ul>Default: `true`. |
+| __file_data__ <br/>or<br/> __sample__ <br/>or<br/> __upfile__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Required-red)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | formData | _file_ | Content of the uploaded sample in binary format. Max file size: 256 MB.  Accepted file formats: <ul><li>Portable executables: `.exe`, `.scr`, `.pif`, `.dll`, `.com`, `.cpl`, etc.</li><li> Office documents: `.doc`, `.docx`, `.ppt`, `.pps`, `.pptx`, `.ppsx`, `.xls`, `.xlsx`, `.rtf`, `.pub` </li><li> PDF </li><li> APK </li><li> Executable JAR </li><li> Windows script component: `.sct` </li><li> Windows shortcut: `.lnk` </li><li> Windows help: `.chm` </li><li> HTML application: `.hta` </li><li> Windows script file: `.wsf` </li><li> Javascript: `.js` </li><li> Visual Basic: `.vbs`,  `.vbe` </li><li> Shockwave Flash: `.swf` </li><li> Perl: `.pl` </li><li> Powershell: `.ps1`, `.psd1`, `.psm1` </li><li> Scalable vector graphics: `.svg` - Python: `.py` </li><li> Linux ELF executables </li><li> Email files: MIME RFC 822 `.eml`, Outlook `.msg`.</li></ul> |
+| __file_name__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | formData | _string_ | Name to use for the file. Uses current file name if not specified. |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Full query string parameters payload in JSON format. |
+
 
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.sample_uploads import SampleUploads
+from falconpy import SampleUploads
 
 falcon = SampleUploads(client_id="API_CLIENT_ID_HERE",
                        client_secret="API_CLIENT_SECRET_HERE"
@@ -128,7 +132,7 @@ print(response)
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.sample_uploads import SampleUploads
+from falconpy import SampleUploads
 
 falcon = SampleUploads(client_id="API_CLIENT_ID_HERE",
                        client_secret="API_CLIENT_SECRET_HERE"
@@ -149,7 +153,7 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
@@ -182,25 +186,26 @@ Removes a sample, including file, meta and submissions from the collection
 #### Content-Type
 - Produces: _application/json_
 
-#### Parameters
-| Required | Name  | Type  | Datatype | Description |
-| :---: | :---- | :---- | :-------- | :---------- |
-| :white_check_mark: | __ids__ | query | _string_ | The file SHA256. |
+#### Keyword Arguments
+| Name | Service  |  Uber  | Type  | Datatype | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __ids__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | The file SHA256 of the file to delete. |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Full query string parameters payload in JSON format. |
 
 #### Usage
 
 ##### Service class example (PEP8 syntax)
 
 ```python
-from falconpy.sample_uploads import SampleUploads
+from falconpy import SampleUploads
 
 falcon = SampleUploads(client_id="API_CLIENT_ID_HERE",
                        client_secret="API_CLIENT_SECRET_HERE"
                        )
 
-id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+file_sha = "50d858e0985ecc7f60418aaf0cc5ab587f42c2570a884095a9e8ccacd0f6545c"
 
-response = falcon.delete_sample(ids=id_list)
+response = falcon.delete_sample(ids=file_sha)
 print(response)
 
 ```
@@ -208,15 +213,15 @@ print(response)
 ##### Service class example (Operation ID syntax)
 
 ```python
-from falconpy.sample_uploads import SampleUploads
+from falconpy import SampleUploads
 
 falcon = SampleUploads(client_id="API_CLIENT_ID_HERE",
                        client_secret="API_CLIENT_SECRET_HERE"
                        )
 
-id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+file_sha = "50d858e0985ecc7f60418aaf0cc5ab587f42c2570a884095a9e8ccacd0f6545c"
 
-response = falcon.DeleteSampleV3(ids=id_list)
+response = falcon.DeleteSampleV3(ids=file_sha)
 print(response)
 
 ```
@@ -224,16 +229,15 @@ print(response)
 ##### Uber class example
 
 ```python
-from falconpy.api_complete import APIHarness
+from falconpy import APIHarness
 
 falcon = APIHarness(client_id="API_CLIENT_ID_HERE",
                     client_secret="API_CLIENT_SECRET_HERE"
                     )
 
-id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
+file_sha = "50d858e0985ecc7f60418aaf0cc5ab587f42c2570a884095a9e8ccacd0f6545c"
 
-response = falcon.command("DeleteSampleV3", ids=id_list)
+response = falcon.command("DeleteSampleV3", ids=file_sha)
 print(response)
 
 ```
-
