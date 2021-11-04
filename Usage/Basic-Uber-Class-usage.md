@@ -3,6 +3,8 @@
 
 # Using the Uber Class
 
+![Documentation Version](https://img.shields.io/badge/Documentation_Version-0.8.1-blue)
+
 + [Import and Authentication](#import-and-authentication)
 + [The command method](#the-command-method)
 + [API responses](#api-responses)
