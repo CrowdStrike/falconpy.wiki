@@ -80,6 +80,7 @@ The Uber Class leverages a single method to make calls to the CrowdStrike API. T
 
 ### Allowed arguments and keywords
 The command method accepts only one argument, which is assumed to be the `action` keyword and contain the requested [Operation ID](Operations#Operation-Ids). Either this argument must be specified, or the action keyword present, in order to make use of the command method.
+
 | Keyword | Description |
 | :--- | :--- |
 | `action` | Operation ID to perform. Can be omitted if passed as the first argument to the method. |
