@@ -3,9 +3,9 @@
 
 # Using the Uber Class
 
-+ [Import and Authentication](#Import-and-Authentication)
-+ [The command method](#The-command-method)
-+ [API responses](#API-responses)
++ [Import and Authentication](#import-and-authentication)
++ [The command method](#the-command-method)
++ [API responses](#api-responses)
 
 ## Import and Authentication
 To make use of the Uber Class, you will need to import it, provide API credentials for authentication and specify any additional [configuration options](Environment-Configuration) required by your environment.
