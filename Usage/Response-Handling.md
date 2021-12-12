@@ -3,7 +3,7 @@
 
 # Consuming responses from the CrowdStrike API
 
-![Documentation Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffalconpy.io%2F_version.json) ![Page Updated](https://img.shields.io/badge/Page_Updated-0.8.1-19F?logo=gitbook&logoColor=white)
+![Documentation Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffalconpy.io%2F_version.json) ![Page Updated](https://img.shields.io/badge/Page_Updated-0.8.10-19F?logo=gitbook&logoColor=white)
 
 ## Response types
 The responses received from the CrowdStrike Falcon API will be in either `binary` or `JSON` format, with the bulk of these responses being JSON. All requests to the API resulting in an error will produce a JSON formatted response.
@@ -36,7 +36,8 @@ save_file = "api_response.zip"
 response = falcon.get_sample(password_protected=True, ids=file_sha)
 
 # We can then write the response we've received from the API to a file.
-open(save_file, 'wb').write(response)
+with open(save_file, 'wb') as save_file:
+    save_file.write(response)
 ```
 
 ### JSON responses
