@@ -59,6 +59,7 @@
     + [Sensor Download](Sensor-Download)
     + [Sensor Update Policy](Sensor-Update-Policy)
     + [Sensor Visibility Exclusions](Sensor-Visibility-Exclusions)
+    + [Spotlight Evaluation Logic](Spotlight-Evaluation-Logic)
     + [Spotlight Vulnerabilities](Spotlight-Vulnerabilities)
     + [User Management](User-Management)
     + [Zero Trust Assessment](Zero-Trust-Assessment)
