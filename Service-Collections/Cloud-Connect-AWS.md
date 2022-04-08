@@ -2,7 +2,7 @@
 [![Twitter URL](https://img.shields.io/twitter/url?label=Follow%20%40CrowdStrike&style=social&url=https%3A%2F%2Ftwitter.com%2FCrowdStrike)](https://twitter.com/CrowdStrike)
 
 # Using the Cloud Connect AWS service collection
-![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) ![Documentation Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffalconpy.io%2F_version.json) ![Page Updated](https://img.shields.io/badge/Page%20Updated-0.8.0-19F?logo=gitbook&logoColor=white)
+![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg) ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg) ![Documentation Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffalconpy.io%2F_version.json) ![Page Updated](https://img.shields.io/badge/Page%20Updated-1.0.8-19F?logo=gitbook&logoColor=white)
 
 ## Table of Contents
 | Operation ID | Description |
@@ -252,8 +252,7 @@ falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
                          client_secret="API_CLIENT_SECRET_HERE"
                          )
 
-response = falcon.provision_aws_accounts(mode="string",
-                                         cloudtrail_bucket_owner_id="string",
+response = falcon.provision_aws_accounts(cloudtrail_bucket_owner_id="string",
                                          cloudtrail_bucket_region="string",
                                          external_id="string",
                                          iam_role_arn="string",
@@ -274,8 +273,7 @@ falcon = CloudConnectAWS(client_id="API_CLIENT_ID_HERE",
                          client_secret="API_CLIENT_SECRET_HERE"
                          )
 
-response = falcon.ProvisionAWSAccounts(mode="string",
-                                       cloudtrail_bucket_owner_id="string",
+response = falcon.ProvisionAWSAccounts(cloudtrail_bucket_owner_id="string",
                                        cloudtrail_bucket_region="string",
                                        external_id="string",
                                        iam_role_arn="string",
