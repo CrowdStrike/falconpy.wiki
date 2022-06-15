@@ -3,12 +3,13 @@
 
 # Consuming responses from the CrowdStrike API
 
-![Documentation Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffalconpy.io%2F_version.json) ![Page Updated](https://img.shields.io/badge/Page_Updated-1.0.9-19F?logo=gitbook&logoColor=white)
+![Documentation Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffalconpy.io%2F_version.json) ![Page Updated](https://img.shields.io/badge/Page_Updated-1.1.3-19F?logo=gitbook&logoColor=white)
 
 ## Response types
 The responses received from the CrowdStrike Falcon API will be in either `binary` or `JSON` format, with the bulk of these responses being JSON. All requests to the API resulting in an error will produce a JSON formatted response.
 
 - [Binary Responses](#binary-responses)
+    - [Results object expansion](#results-object-expansion)
 - [JSON Responses](#json-responses)
     - [Pagination](#paginating-json-responses)
 
@@ -39,6 +40,27 @@ response = falcon.get_sample(password_protected=True, ids=file_sha)
 # We can then write the response we've received from the API to a file.
 with open(save_file, 'wb') as save_to:
     save_to.write(response)
+```
+
+#### Result object expansion
+Beginning in [v1.1.0](https://github.com/CrowdStrike/falconpy/releases/tag/v1.1.0), FalconPy supports _result object expansion_. Result object expansion provides support for scenarios where a binary response is expected as the result of the operation, but HTTP status code or headers retrieval is also necessary. Result expansion is supported for all operations, but provides little advantage for operations that do not produce binary responses.
+
+Expanded results can be requested using the `expand_result` keyword when calling the operation. Results are returned as a tuple, (`status_code`, `headers`, `content`).
+
+#### Example
+
+```python
+# Pass a boolean True to the `expand_result` keyword to request expanded results.
+download_result = samples.get_sample(ids=file_sha, expand_result=True)
+
+# We're returned a tuple (status_code, headers, content)
+# Status will be in 0
+print(f"Status returned: {download_result[0]}")
+# Headers will be in 1
+print(f"Headers returned: {download_result[1]}")
+# File content will be in 2
+with open(example_file, "wb") as download_file:
+    download_file.write(download_result[2])
 ```
 
 ### JSON responses
