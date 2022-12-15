@@ -43,6 +43,11 @@ Get details on one or more hosts by providing agent IDs (AID). You can get a hos
 #### PEP8 method name
 *get_device_details* (or *post_device_details_v2*)
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![POST](https://img.shields.io/badge/-POST-blue) | `/devices/entities/devices/v2` |
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -117,6 +122,11 @@ Get details on one or more hosts by providing agent IDs (AID). You can get a hos
 #### PEP8 method name
 *get_device_details_v1*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/devices/entities/devices/v1` |
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -186,6 +196,11 @@ Get details on one or more hosts by providing agent IDs (AID). You can get a hos
 
 #### PEP8 method name
 *get_device_details_v2*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/devices/entities/devices/v2` |
 
 #### Content-Type
 - Produces: _application/json_
@@ -259,6 +274,11 @@ Get details on one or more hosts by providing agent IDs (AID). You can get a hos
 #### PEP8 method name
 *post_device_details_v2* (or *get_device_details*)
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![POST](https://img.shields.io/badge/-POST-blue) | `/devices/entities/devices/v2` |
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -328,6 +348,11 @@ Take various actions on the hosts in your environment. Contain or lift containme
 
 #### PEP8 method name
 *perform_action*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![POST](https://img.shields.io/badge/-POST-blue) | `/devices/entities/devices-actions/v2` |
 
 #### Content-Type
 - Consumes: _application/json_
@@ -414,6 +439,11 @@ Performs the specified action on the provided prevention policy IDs.
 
 #### PEP8 method name
 *perform_group_action*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![POST](https://img.shields.io/badge/-POST-blue) | `/devices/entities/group-actions/v1` |
 
 #### Content-Type
 - Produces: _application/json_
@@ -510,6 +540,11 @@ Search for hosts in your environment by platform, hostname, IP, and other criter
 
 #### PEP8 method name
 *query_devices_by_filter*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/devices/queries/devices/v1` |
 
 #### Content-Type
 - Produces: _application/json_
@@ -632,6 +667,11 @@ Search for hosts in your environment by platform, hostname, IP, and other criter
 #### PEP8 method name
 *query_devices_by_filter_scroll*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/devices/queries/devices-scroll/v1` |
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -751,6 +791,11 @@ Retrieve details about recent login sessions for a set of devices.
 #### PEP8 method name
 *query_device_login_history*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![POST](https://img.shields.io/badge/-POST-blue) | `/devices/combined/devices/login-history/v1` |
+
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
@@ -828,6 +873,11 @@ Retrieve history of IP and MAC addresses of devices.
 #### PEP8 method name
 *query_network_address_history*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![POST](https://img.shields.io/badge/-POST-blue) | `/devices/combined/devices/network-address-history/v1` |
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -904,6 +954,11 @@ Get the online status for one or more hosts by specifying each host’s unique I
 #### PEP8 method name
 *get_online_state*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/devices/entities/online-state/v1` |
+
 #### Content-Type
 - Produces: _application/json_
 
@@ -974,6 +1029,11 @@ Retrieve hidden hosts that match the provided filter criteria.
 
 #### PEP8 method name
 *query_hidden_devices*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/devices/queries/devices-hidden/v1` |
 
 #### Content-Type
 - Produces: _application/json_
@@ -1056,6 +1116,11 @@ Append or remove one or more Falcon Grouping Tags on one or more hosts.
 
 #### PEP8 method name
 *update_device_tags*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![PATCH](https://img.shields.io/badge/-PATCH-af0) | `/devices/entities/devices/tags/v1` |
 
 #### Content-Type
 - Consumes: _application/json_

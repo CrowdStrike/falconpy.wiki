@@ -36,6 +36,11 @@ Number of hosts in your customer account that have observed a given custom IOC
 #### PEP8 method name
 *devices_count*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/indicators/aggregates/devices-count/v1` |
+
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
@@ -104,6 +109,11 @@ This operation has been superseded by the [IOC.indicator_get_v1](IOC#indicator_g
 #### PEP8 method name
 *get_ioc*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/indicators/entities/iocs/v1` |
+
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
@@ -123,6 +133,11 @@ This operation has been superseded by the [IOC.indicator_create_v1](IOC#indicato
 
 #### PEP8 method name
 *create_ioc*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![POST](https://img.shields.io/badge/-POST-blue) | `/indicators/entities/iocs/v1` |
 
 #### Content-Type
 - Consumes: _application/json_
@@ -144,6 +159,11 @@ This operation has been superseded by the [IOC.indicator_delete_v1](IOC#indicato
 #### PEP8 method name
 *delete_ioc*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![DELETE](https://img.shields.io/badge/-DELETE-red) | `/indicators/entities/iocs/v1` |
+
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
@@ -164,6 +184,11 @@ This operation has been superseded by the [IOC.indicator_update_v1](IOC#indicato
 #### PEP8 method name
 *update_ioc*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![PATCH](https://img.shields.io/badge/-PATCH-af0) | `/indicators/entities/iocs/v1` |
+
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
@@ -179,6 +204,11 @@ Find hosts that have observed a given custom IOC. For details about those hosts,
 
 #### PEP8 method name
 *devices_ran_on*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/indicators/queries/devices/v1` |
 
 #### Content-Type
 - Consumes: _application/json_
@@ -263,6 +293,11 @@ This operation has been superseded by the [IOC.indicator_search_v1](IOC#indicato
 #### PEP8 method name
 *query_iocs*
 
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/indicators/queries/iocs/v1` |
+
 #### Content-Type
 - Consumes: _application/json_
 - Produces: _application/json_
@@ -278,6 +313,11 @@ Search for processes associated with a custom IOC
 
 #### PEP8 method name
 *processes_ran_on*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/indicators/queries/processes/v1` |
 
 #### Content-Type
 - Consumes: _application/json_
@@ -361,6 +401,11 @@ For the provided ProcessID retrieve the process details
 
 #### PEP8 method name
 *entities_processes*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/processes/entities/processes/v1` |
 
 #### Content-Type
 - Produces: _application/json_
