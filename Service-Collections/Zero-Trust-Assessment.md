@@ -5,13 +5,13 @@
 ![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg)
 ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
 ![Documentation Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffalconpy.io%2F_version.json)
-![Page Updated](https://img.shields.io/badge/Page_Updated-1.2.15-19F?logo=gitbook&logoColor=white)
+![Page Updated](https://img.shields.io/badge/Page_Updated-1.2.16-19F?logo=gitbook&logoColor=white)
 
 ## Table of Contents
 | Operation ID | Description |
 | :--- | :--- |
 | <table><tr><td colspan='2'>__[getAssessmentV1](#getassessmentv1)__</td></tr><tr><td>PEP 8</td><td>[get_assessment](#getassessmentv1)</td></tr></table> | Get Zero Trust Assessment data for one or more hosts by providing agent IDs (AID) and a customer ID (CID). |
-| <table><tr><td colspan='2'>__[getComplianceV1](#getcompliancev1)__</td></tr><tr><td>PEP 8</td><td>[get_compliance](#getcompliancev1)</td></tr></table> | Get the Zero Trust Assessment compliance report for one customer ID (CID). |
+| <table><tr><td colspan='2'>__[getAuditV1](#getauditv1)__</td></tr><tr><td>PEP 8</td><td>[get_audit](#getauditv1)</td></tr></table> | Get the Zero Trust Assessment audit report for one customer ID (CID). |
 | <table><tr><td colspan='2'>__[getAssessmentsByScoreV1](#getassessmentsbyscorev1)__</td></tr><tr><td>PEP 8</td><td>[get_assessments_by_score](#getassessmentsbyscorev1)</td></tr></table> | Get Zero Trust Assessment data for one or more hosts by providing a customer ID (CID) and a range of scores. |
 
 #### Passing credentials
@@ -96,11 +96,21 @@ print(response)
 
 ```
 
-### getComplianceV1
-Get the Zero Trust Assessment compliance report for one customer ID (CID).
+<a name="getComplianceV1"><!-- Legacy OpID Redirect -->
+
+### getAuditV1
+Get the Zero Trust Assessment audit report for one customer ID (CID).
 
 #### PEP8 method name
-*get_compliance*
+*get_audit*
+
+#### Deprecated ID
+This operation ID has recently been changed. 
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID and method name for this operation whenever possible.
+
+- Legacy Operation ID: `getComplianceV1`
+- Legacy PEP8 method name: `get_compliance`
 
 #### Endpoint
 | Method | Route |
@@ -126,7 +136,7 @@ falcon = ZeroTrustAssessment(client_id=CLIENT_ID,
                              client_secret=CLIENT_SECRET
                              )
 
-response = falcon.get_compliance()
+response = falcon.get_audit()
 print(response)
 
 ```
@@ -141,7 +151,7 @@ falcon = ZeroTrustAssessment(client_id=CLIENT_ID,
                              client_secret=CLIENT_SECRET
                              )
 
-response = falcon.getComplianceV1()
+response = falcon.getAuditV1()
 print(response)
 
 ```
@@ -156,7 +166,7 @@ falcon = APIHarness(client_id=CLIENT_ID,
                     client_secret=CLIENT_SECRET
                     )
 
-response = falcon.command("getComplianceV1")
+response = falcon.command("getAuditV1")
 print(response)
 
 ```

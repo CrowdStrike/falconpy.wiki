@@ -5,7 +5,7 @@
 ![Uber class support](https://img.shields.io/badge/Uber%20class%20support-%E2%9C%93%20Yes-green.svg)
 ![Service class support](https://img.shields.io/badge/Service%20class%20support-%E2%9C%93%20Yes-green.svg)
 ![Documentation Version](https://img.shields.io/endpoint?url=https%3A%2F%2Ffalconpy.io%2F_version.json)
-![Page Updated](https://img.shields.io/badge/Page_Updated-1.2.4-19F?logo=gitbook&logoColor=white)
+![Page Updated](https://img.shields.io/badge/Page_Updated-1.2.16-19F?logo=gitbook&logoColor=white)
 
 ## Table of Contents
 | Operation ID | Description |
@@ -15,16 +15,17 @@
 | <table><tr><td colspan='2'>__[DeleteD4CAwsAccount](#deleted4cawsaccount)__</td></tr><tr><td>PEP8</td><td>[delete_aws_account](#deleted4cawsaccount)</td></tr></table> | Deletes an existing AWS account or organization in our system. |
 | <table><tr><td colspan='2'>__[GetD4CAwsConsoleSetupURLs](#getd4cawsconsolesetupurls)__</td></tr><tr><td>PEP8</td><td>[get_aws_console_setup](#getd4cawsconsolesetupurls)</td></tr></table> | Return a URL for customer to visit in their cloud environment to grant us access to their AWS environment. |
 | <table><tr><td colspan='2'>__[GetD4CAWSAccountScriptsAttachment](#getd4cawsaccountscriptsattachment)__</td></tr><tr><td>PEP8</td><td>[get_aws_account_scripts](#getd4cawsaccountscriptsattachment)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their AWS environment as a downloadable attachment. |
-| <table><tr><td colspan='2'>__[GetCSPMAzureAccount](#getcspmazureaccount)__</td></tr><tr><td>PEP 8</td><td>[get_azure_account](#getcspmazureaccount)</td></tr></table> | Return information about Azure account registration |
-| <table><tr><td colspan='2'>__[CreateCSPMAzureAccount](#createcspmazureaccount)__</td></tr><tr><td>PEP 8</td><td>[create_azure_account](#createcspmazureaccount)</td></tr></table> | Creates a new account in our system for a customer and generates a script for them to run in their cloud environment to grant us access. |
-| <table><tr><td colspan='2'>__[UpdateCSPMAzureAccountClientID](#updatecspmazureaccountclientid)__</td></tr><tr><td>PEP 8</td><td>[update_azure_account_client_id](#updatecspmazureaccountclientid)</td></tr></table> | Update an Azure service account in our system by with the user-created client_id created with the public key we've provided |
-| <table><tr><td colspan='2'>__[GetCSPMAzureUserScriptsAttachment](#getcspmazureuserscriptsattachment)__</td></tr><tr><td>PEP 8</td><td>[get_azure_user_scripts_attachment](#getcspmazureuserscriptsattachment)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their Azure environment as a downloadable attachment |
-| <table><tr><td colspan='2'>__[GetCSPMAzureUserScripts](#getcspmazureuserscripts)__</td></tr><tr><td>PEP 8</td><td>[get_azure_user_scripts](#getcspmazureuserscripts)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their Azure environment |
-| <table><tr><td colspan='2'>__[GetCSPMCGPAccount](#getcspmcgpaccount)__</td></tr><tr><td>PEP 8</td><td>[get_gcp_account](#getcspmcgpaccount)</td></tr></table> | Returns information about the current status of an GCP account. |
-| <table><tr><td colspan='2'>__[CreateCSPMGCPAccount](#createcspmgcpaccount)__</td></tr><tr><td>PEP 8</td><td>[create_gcp_account](#createcspmgcpaccount)</td></tr></table> | Creates a new account in our system for a customer and generates a new service account for them to add access to in their GCP environment to grant us access. |
+| <table><tr><td colspan='2'>__[GetDiscoverCloudAzureAccount](#getdiscovercloudazureaccount)__</td></tr><tr><td>PEP 8</td><td>[get_azure_account](#getdiscovercloudazureaccount)</td></tr></table> | Return information about Azure account registration |
+| <table><tr><td colspan='2'>__[CreateDiscoverCloudAzureAccount](#creatediscovercloudazureaccount)__</td></tr><tr><td>PEP 8</td><td>[create_azure_account](#creatediscovercloudazureaccount)</td></tr></table> | Creates a new account in our system for a customer and generates a script for them to run in their cloud environment to grant us access. |
+| <table><tr><td colspan='2'>__[UpdateDiscoverCloudAzureAccountClientID](#updatediscovercloudazureaccountclientid)__</td></tr><tr><td>PEP 8</td><td>[update_azure_account_client_id](#updatediscovercloudazureaccountclientid)</td></tr></table> | Update an Azure service account in our system by with the user-created client_id created with the public key we've provided |
+| <table><tr><td colspan='2'>__[GetDiscoverCloudAzureUserScriptsAttachment](#getdiscovercloudazureuserscriptsattachment)__</td></tr><tr><td>PEP 8</td><td>[get_azure_user_scripts_attachment](#getdiscovercloudazureuserscriptsattachment)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their Azure environment as a downloadable attachment |
+| <table><tr><td colspan='2'>__[GetDiscoverCloudAzureUserScripts](#getdiscovercloudazureuserscripts)__</td></tr><tr><td>PEP 8</td><td>[get_azure_user_scripts](#getdiscovercloudazureuserscripts)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their Azure environment |
+| <table><tr><td colspan='2'>__[GetDiscoverCloudCGPAccount](#getdiscovercloudcgpaccount)__</td></tr><tr><td>PEP 8</td><td>[get_gcp_account](#getdiscovercloudcgpaccount)</td></tr></table> | Returns information about the current status of an GCP account. |
+| <table><tr><td colspan='2'>__[CreateDiscoverCloudGCPAccount](#creatediscovercloudgcpaccount)__</td></tr><tr><td>PEP 8</td><td>[create_gcp_account](#creatediscovercloudgcpaccount)</td></tr></table> | Creates a new account in our system for a customer and generates a new service account for them to add access to in their GCP environment to grant us access. |
 | <table><tr><td colspan='2'>__[DiscoverCloudAzureDownloadCertificate](#discovercloudazuredownloadcertificate)__</td></tr><tr><td>PEP 8</td><td>[azure_download_certificate](#discovercloudazuredownloadcertificate)</td></tr></table> | Returns JSON object(s) that contain the base64 encoded certificate for a service principal. |
-| <table><tr><td colspan='2'>__[GetCSPMGCPUserScriptsAttachment](#getcspmgcpuserscriptsattachment)__</td></tr><tr><td>PEP 8</td><td>[get_gcp_user_scripts_attachment](#getcspmgcpuserscriptsattachment)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their GCP environment as a downloadable attachment |
-| <table><tr><td colspan='2'>__[GetCSPMGCPUserScripts](#getcspmgcpuserscripts)__</td></tr><tr><td>PEP 8</td><td>[get_gcp_user_scripts](#getcspmgcpuserscripts)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their GCP environment |
+| <table><tr><td colspan='2'>__[GetDiscoverCloudAzureTenantIDs](#getdiscovercloudazuretenantids)__</td></tr><tr><td>PEP 8</td><td>[get_azure_tenant_ids](#getdiscovercloudazuretenantids)</td></tr></table> | Return all available Azure tenant IDs. |
+| <table><tr><td colspan='2'>__[GetDiscoverCloudGCPUserScriptsAttachment](#getdiscovercloudgcpuserscriptsattachment)__</td></tr><tr><td>PEP 8</td><td>[get_gcp_user_scripts_attachment](#getdiscovercloudgcpuserscriptsattachment)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their GCP environment as a downloadable attachment |
+| <table><tr><td colspan='2'>__[GetDiscoverCloudGCPUserScripts](#getdiscovercloudgcpuserscripts)__</td></tr><tr><td>PEP 8</td><td>[get_gcp_user_scripts](#getdiscovercloudgcpuserscripts)</td></tr></table> | Return a script for customer to run in their cloud environment to grant us access to their GCP environment |
 | <table><tr><td colspan='2'>__[GetHorizonD4CScripts](#gethorizond4cscripts)__</td></tr><tr><td>PEP8</td><td>[get_aws_horizon_scripts](#gethorizond4cscripts)</td></tr></table> | Returns static install scripts for Horizon. |
 
 #### Passing credentials
@@ -134,6 +135,8 @@ response = falcon.command("GetD4CAwsAccount",
 print(response)
 ```
 
+> Back to [Table of Contents](#table-of-contents)
+
 ### CreateD4CAwsAccount
 Creates a new account in our system for a customer and generates a script for them to run in their AWS cloud environment to grant us access.
 
@@ -156,6 +159,7 @@ Creates a new account in our system for a customer and generates a script for th
 | __account_type__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _string_ | AWS account type. |
 | __body__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Required-red)<BR/><img width="20"> | body | _dictionary_ | Full body payload in JSON format. |
 | __cloudtrail_region__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _string_ | AWS region for CloudTrail access. |
+| __iam_role_arn__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _string_ | AWS IAM Role ARN. |
 | __is_master__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _boolean_ | Flag indicating if this is the master account. |
 | __organization_id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _string_ | AWS organization ID. |
 
@@ -174,6 +178,7 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
 response = falcon.create_aws_account(account_id="string",
                                      account_type="string",
                                      cloudtrail_region="string",
+                                     iam_role_arn="string",
                                      is_master=boolean,
                                      organization_id="string"
                                      )
@@ -193,6 +198,7 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
 response = falcon.CreateD4CAwsAccount(account_id="string",
                                       account_type="string",
                                       cloudtrail_region="string",
+                                      iam_role_arn="string",
                                       is_master=boolean,
                                       organization_id="string"
                                       )
@@ -215,6 +221,7 @@ BODY = {
             "account_id": "string",
             "account_type": "string",
             "cloudtrail_region": "string",
+            "iam_role_arn": "string",
             "is_master": boolean,
             "organization_id": "string"
         }
@@ -225,6 +232,8 @@ response = falcon.command("CreateD4CAwsAccount", body=BODY)
 
 print(response)
 ```
+
+> Back to [Table of Contents](#table-of-contents)
 
 ### DeleteD4CAwsAccount
 Deletes an existing AWS account or organization in our system.
@@ -309,6 +318,8 @@ response = falcon.command("DeleteD4CAwsAccount",
 print(response)
 ```
 
+> Back to [Table of Contents](#table-of-contents)
+
 ### GetD4CAwsConsoleSetupURLs
 Return a URL for customer to visit in their cloud environment to grant us access to their AWS environment.
 
@@ -374,6 +385,8 @@ response = falcon.command("GetD4CAwsConsoleSetupURLs", region="string")
 
 print(response)
 ```
+
+> Back to [Table of Contents](#table-of-contents)
 
 ### GetD4CAWSAccountScriptsAttachment
 Return a script for customer to run in their cloud environment to grant us access to their AWS environment as a downloadable attachment.
@@ -445,11 +458,22 @@ response = falcon.command("GetD4CAWSAccountScriptsAttachment", ids=id_list)
 print(response)
 ```
 
-### GetCSPMAzureAccount
+> Back to [Table of Contents](#table-of-contents)
+
+<a name="GetCSPMAzureAccount"><!-- Legacy OpID Redirect -->
+
+### GetDiscoverCloudAzureAccount
 Return information about Azure account registration
 
 #### PEP8 method name
 *get_azure_account*
+
+#### Deprecated ID
+This operation ID has recently been changed. The PEP8 method name remains unaffected by this update.
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID for this operation whenever possible.
+
+- Legacy Operation ID: `GetCSPMAzureAccount`
 
 #### Endpoint
 | Method | Route |
@@ -464,8 +488,12 @@ Return information about Azure account registration
 | Name | Service | Uber | Type  | Data type | Description |
 | :---- | :---: | :---: | :---- | :-------- | :---------- |
 | __ids__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ or _list of strings_ | Subscription ID(s). When empty, all accounts are returned. |
+| __tenant_ids__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ or _list of strings_ | Tenant IDs to use to filter Azure accounts returned. |
 | __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _dictionary_ | Full query string parameters payload in JSON format. |
 | __scan_type__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Type of scan to perform, `dry` or `full`. |
+| __status__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Account status to filter results by. |
+| __limit__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _integer_ | The maximum number of records to return. Defaults to __100__. |
+| __offset__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _integer_ | The offset to start retrieving records from. |
 
 #### Usage
 
@@ -481,7 +509,15 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
 
 id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.get_azure_account(scan_type="string", ids=id_list)
+tenants = 'TENANT1,TENANT2,TENANT3'  # Can also pass a list here: ['TENANT1', 'TENANT2', 'TENANT3']
+
+response = falcon.get_azure_account(scan_type="string",
+                                    ids=id_list,
+                                    tenant_ids=tenants,
+                                    status="string",
+                                    limit=integer,
+                                    offset=integer
+                                    )
 
 print(response)
 ```
@@ -498,7 +534,15 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
 
 id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.GetCSPMAzureAccount(scan_type="string", ids=id_list)
+tenants = 'TENANT1,TENANT2,TENANT3'  # Can also pass a list here: ['TENANT1', 'TENANT2', 'TENANT3']
+
+response = falcon.GetDiscoverCloudAzureAccount(scan_type="string",
+                                               ids=id_list,
+                                               tenant_ids=tenants,
+                                               status="string",
+                                               limit=integer,
+                                               offset=integer
+                                               )
 
 print(response)
 ```
@@ -515,16 +559,36 @@ falcon = APIHarness(client_id=CLIENT_ID,
 
 id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command("GetCSPMAzureAccount", scan_type="string", ids=id_list)
+tenants = 'TENANT1,TENANT2,TENANT3'  # Can also pass a list here: ['TENANT1', 'TENANT2', 'TENANT3']
+
+response = falcon.command("GetDiscoverCloudAzureAccount",
+                          scan_type="string",
+                          ids=id_list,
+                          tenant_ids=tenants,
+                          status="string",
+                          limit=integer,
+                          offset=integer
+                          )
 
 print(response)
 ```
 
-### CreateCSPMAzureAccount
+> Back to [Table of Contents](#table-of-contents)
+
+<a name="CreateCSPMAzureAccount"><!-- Legacy OpID Redirect-->
+
+### CreateDiscoverCloudAzureAccount
 Creates a new account in our system for a customer and generates a script for them to run in their cloud environment to grant us access.
 
 #### PEP8 method name
 *create_azure_account*
+
+#### Deprecated ID
+This operation ID has recently been changed. The PEP8 method name remains unaffected by this update.
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID for this operation whenever possible.
+
+- Legacy Operation ID: `CreateCSPMAzureAccount`
 
 #### Endpoint
 | Method | Route |
@@ -538,10 +602,13 @@ Creates a new account in our system for a customer and generates a script for th
 #### Keyword Arguments
 | Name | Service | Uber | Type  | Data type | Description |
 | :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __account_type__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _string_ | Azure account type. |
 | __body__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Required-red)<BR/><img width="20"> | body | _dictionary_ | Full body payload in JSON format. |
+| __client_id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _string_ | Client ID. |
+| __default_subscription__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _boolean_ | Flag indicating if this is the default Azure subscription. |
 | __subscription_id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _string_ | Azure Subscription ID. |
 | __tenant_id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _string_ | Azure tenant ID. |
-
+| __years_valid__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _integer_ | Years valid. |
 
 #### Usage
 
@@ -555,7 +622,13 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.create_azure_account(subscription_id="string", tenant_id="string")
+response = falcon.create_azure_account(account_type="string",
+                                       client_id="string",
+                                       default_subscription=boolean,
+                                       subscription_id="string",
+                                       tenant_id="string",
+                                       years_valid=integer
+                                       )
 
 print(response)
 ```
@@ -570,7 +643,13 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.CreateCSPMAzureAccount(subscription_id="string", tenant_id="string")
+response = falcon.CreateDiscoverCloudAzureAccount(account_type="string",
+                                                  client_id="string",
+                                                  default_subscription=boolean,
+                                                  subscription_id="string",
+                                                  tenant_id="string",
+                                                  years_valid=integer
+                                                  )
 
 print(response)
 ```
@@ -588,22 +667,37 @@ falcon = APIHarness(client_id=CLIENT_ID,
 BODY = {
     "resources": [
         {
+            "account_type": "string",
+            "client_id": "string",
+            "default_subscription": boolean,
             "subscription_id": "string",
-            "tenant_id": "string"
+            "tenant_id": "string",
+            "years_valid": integer
         }
     ]
 }
 
-response = falcon.command("CreateCSPMAzureAccount", body=BODY)
+response = falcon.command("CreateDiscoverCloudAzureAccount", body=BODY)
 
 print(response)
 ```
 
-### UpdateCSPMAzureAccountClientID
+> Back to [Table of Contents](#table-of-contents)
+
+<a name="UpdateCSPMAzureAccountClientID"><!-- Legacy OpID Redirect -->
+
+### UpdateDiscoverCloudAzureAccountClientID
 Update an Azure service account in our system by with the user-created client_id created with the public key we've provided
 
 #### PEP8 method name
 *update_azure_account_client_id*
+
+#### Deprecated ID
+This operation ID has recently been changed. The PEP8 method name remains unaffected by this update.
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID for this operation whenever possible.
+
+- Legacy Operation ID: `UpdateCSPMAzureAccountClientID`
 
 #### Endpoint
 | Method | Route |
@@ -618,6 +712,8 @@ Update an Azure service account in our system by with the user-created client_id
 | Name | Service | Uber | Type  | Data type | Description |
 | :---- | :---: | :---: | :---- | :-------- | :---------- |
 | __id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Client ID to use for the Service Principal associated with the registered Azure account. |
+| __object_id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Object ID to use for the Service Principal associated with the registered Azure account. |
+| __tenant_id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Tenant ID to update Client ID for. Required if multiple tenants are registered. |
 | __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _dictionary_ | Full query string parameters payload in JSON format. |
 
 #### Usage
@@ -632,7 +728,10 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.update_azure_account_client_id(id="string")
+response = falcon.update_azure_account_client_id(id="string",
+                                                 object_id="string",
+                                                 tenant_id="string"
+                                                 )
 
 print(response)
 ```
@@ -647,7 +746,10 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.UpdateCSPMAzureAccountClientID(id="string")
+response = falcon.UpdateDiscoverCloudAzureAccountClientID(id="string",
+                                                          object_id="string",
+                                                          tenant_id="string"
+                                                          )
 
 print(response)
 ```
@@ -662,16 +764,31 @@ falcon = APIHarness(client_id=CLIENT_ID,
                     client_secret=CLIENT_SECRET
                     )
 
-response = falcon.command("UpdateCSPMAzureAccountClientID", id="string")
+response = falcon.command("UpdateDiscoverCloudAzureAccountClientID",
+                          id="string",
+                          object_id="string",
+                          tenant_id="string"
+                          )
 
 print(response)
 ```
 
-### GetCSPMAzureUserScriptsAttachment
+> Back to [Table of Contents](#table-of-contents)
+
+<a name="GetCSPMAzureUserScriptsAttachment"><!-- Legacy OpID Redirect -->
+
+### GetDiscoverCloudAzureUserScriptsAttachment
 Return a script for customer to run in their cloud environment to grant us access to their Azure environment as a downloadable attachment
 
 #### PEP8 method name
 *get_azure_user_scripts_attachment*
+
+#### Deprecated ID
+This operation ID has recently been changed. The PEP8 method name remains unaffected by this update.
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID for this operation whenever possible.
+
+- Legacy Operation ID: `GetCSPMAzureUserScriptsAttachment`
 
 #### Endpoint
 | Method | Route |
@@ -682,7 +799,13 @@ Return a script for customer to run in their cloud environment to grant us acces
 - Produces: _application/json_
 
 #### Keyword Arguments
-No keywords or arguments accepted.
+| Name | Service | Uber | Type  | Data type | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _dictionary_ | Full query string parameters payload in JSON format. |
+| __subscription_ids__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ or _list of strings_ | Azure Subscription IDs. |
+| __template__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ or _list of strings_ | Template to be rendered. |
+| __tenant_id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Azure Tenant IDs. |
+
 
 #### Usage
 
@@ -696,7 +819,14 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.get_azure_user_scripts_attachment()
+subscriptions = 'SUB1,SUB2,SUB3'  # Can also pass a list here: ['SUB1', 'SUB2', 'SUB3']
+
+tenants = 'TENANT1,TENANT2,TENANT3'  # Can also pass a list here: ['TENANT1', 'TENANT2', 'TENANT3']
+
+response = falcon.get_azure_user_scripts_attachment(subscription_ids=subscriptions,
+                                                    tenant_id=tenants,
+                                                    template="string"
+                                                    )
 
 print(response)
 ```
@@ -711,7 +841,14 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.GetCSPMAzureUserScriptsAttachment()
+subscriptions = 'SUB1,SUB2,SUB3'  # Can also pass a list here: ['SUB1', 'SUB2', 'SUB3']
+
+tenants = 'TENANT1,TENANT2,TENANT3'  # Can also pass a list here: ['TENANT1', 'TENANT2', 'TENANT3']
+
+response = falcon.GetDiscoverCloudAzureUserScriptsAttachment(subscription_ids=subscriptions,
+                                                             tenant_id=tenants,
+                                                             template="string"
+                                                             )
 
 print(response)
 ```
@@ -726,16 +863,35 @@ falcon = APIHarness(client_id=CLIENT_ID,
                     client_secret=CLIENT_SECRET
                     )
 
-response = falcon.command("GetCSPMAzureUserScriptsAttachment")
+subscriptions = 'SUB1,SUB2,SUB3'  # Can also pass a list here: ['SUB1', 'SUB2', 'SUB3']
+
+tenants = 'TENANT1,TENANT2,TENANT3'  # Can also pass a list here: ['TENANT1', 'TENANT2', 'TENANT3']
+
+response = falcon.command("GetDiscoverCloudAzureUserScriptsAttachment",
+                          subscription_ids=subscriptions,
+                          tenant_id=tenants,
+                          template="string"
+                          )
 
 print(response)
 ```
 
-### GetCSPMAzureUserScripts
+> Back to [Table of Contents](#table-of-contents)
+
+<a name="GetCSPMAzureUserScripts"><!-- Legacy OpID Redirect -->
+
+### GetDiscoverCloudAzureUserScripts
 Return a script for customer to run in their cloud environment to grant us access to their Azure environment
 
 #### PEP8 method name
 *get_azure_user_scripts*
+
+#### Deprecated ID
+This operation ID has recently been changed. The PEP8 method name remains unaffected by this update.
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID for this operation whenever possible.
+
+- Legacy Operation ID: `GetCSPMAzureUserScripts`
 
 #### Endpoint
 | Method | Route |
@@ -776,7 +932,7 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.GetCSPMAzureUserScripts()
+response = falcon.GetDiscoverCloudAzureUserScripts()
 
 print(response)
 ```
@@ -791,16 +947,27 @@ falcon = APIHarness(client_id=CLIENT_ID,
                     client_secret=CLIENT_SECRET
                     )
 
-response = falcon.command("GetCSPMAzureUserScripts")
+response = falcon.command("GetDiscoverCloudAzureUserScripts")
 
 print(response)
 ```
 
-### GetCSPMCGPAccount
+> Back to [Table of Contents](#table-of-contents)
+
+<a name="GetCSPMCGPAccount"><!-- Legacy OpID Redirect -->
+
+### GetDiscoverCloudCGPAccount
 Returns information about the current status of an GCP account.
 
 #### PEP8 method name
 *get_gcp_account*
+
+#### Deprecated ID
+This operation ID has recently been changed. The PEP8 method name remains unaffected by this update.
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID for this operation whenever possible.
+
+- Legacy Operation ID: `GetCSPMCGPAccount`
 
 #### Endpoint
 | Method | Route |
@@ -815,8 +982,13 @@ Returns information about the current status of an GCP account.
 | Name | Service | Uber | Type  | Data type | Description |
 | :---- | :---: | :---: | :---- | :-------- | :---------- |
 | __ids__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ or _list of strings_ | Parent ID(s). When empty, all accounts are returned. |
+| __limit__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _integer_ | The maximum number of records to return. Defaults to __100__. |
+| __offset__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _integer_ | The offset to start retrieving records from. |
 | __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _dictionary_ | Full query string parameters payload in JSON format. |
+| __parent_type__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | GCP Hierarchy Parent Type. (`Folder`, `Organization` or `Project`). |
 | __scan_type__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Type of scan to perform, `dry` or `full`. |
+| __sort__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | [FQL](Falcon-Query-Language) formatted string that sets the sort order. Example: `parent_type\|asc`. |
+| __status__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | Account status to filter results by. `operational` or `provisioned`. |
 
 #### Usage
 
@@ -832,7 +1004,14 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
 
 id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.get_gcp_account(scan_type="string", ids=id_list)
+response = falcon.get_gcp_account(ids=id_list,
+                                  limit=integer,
+                                  scan_type="string",
+                                  offset=integer,
+                                  parent_type="string",
+                                  sort="string",
+                                  status="string"
+                                  )
 
 print(response)
 ```
@@ -849,7 +1028,14 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
 
 id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.GetCSPMCGPAccount(scan_type="string", ids=id_list)
+response = falcon.GetDiscoverCloudCGPAccount(ids=id_list,
+                                             limit=integer,
+                                             scan_type="string",
+                                             offset=integer,
+                                             parent_type="string",
+                                             sort="string",
+                                             status="string"
+                                             )
 
 print(response)
 ```
@@ -866,16 +1052,35 @@ falcon = APIHarness(client_id=CLIENT_ID,
 
 id_list = 'ID1,ID2,ID3'  # Can also pass a list here: ['ID1', 'ID2', 'ID3']
 
-response = falcon.command("GetCSPMCGPAccount", scan_type="string", ids=id_list)
+response = falcon.command("GetDiscoverCloudCGPAccount",
+                          ids=id_list,
+                          limit=integer,
+                          scan_type="string",
+                          offset=integer,
+                          parent_type="string",
+                          sort="string",
+                          status="string"
+                          )
 
 print(response)
 ```
 
-### CreateCSPMGCPAccount
+> Back to [Table of Contents](#table-of-contents)
+
+<a name="CreateCSPMGCPAccount"><!-- Legacy OpID Redirect -->
+
+### CreateDiscoverCloudGCPAccount
 Creates a new account in our system for a customer and generates a new service account for them to add access to in their GCP environment to grant us access.
 
 #### PEP8 method name
 *create_gcp_account*
+
+#### Deprecated ID
+This operation ID has recently been changed. The PEP8 method name remains unaffected by this update.
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID for this operation whenever possible.
+
+- Legacy Operation ID: `CreateCSPMGCPAccount`
 
 #### Endpoint
 | Method | Route |
@@ -891,6 +1096,7 @@ Creates a new account in our system for a customer and generates a new service a
 | :---- | :---: | :---: | :---- | :-------- | :---------- |
 | __body__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Required-red)<BR/><img width="20"> | body | _dictionary_ | Full body payload in JSON format. |
 | __parent_id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _string_ | GCP Parent ID. |
+| __parent_type__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | GCP Hierarchy Parent Type. (`Folder`, `Organization` or `Project`). |
 
 
 #### Usage
@@ -905,7 +1111,7 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.create_gcp_account(parent_id="string")
+response = falcon.create_gcp_account(parent_id="string", parent_type="string")
 
 print(response)
 ```
@@ -920,7 +1126,7 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.CreateCSPMGCPAccount(parent_id="string")
+response = falcon.CreateDiscoverCloudGCPAccount(parent_id="string", parent_type="string")
 
 print(response)
 ```
@@ -938,15 +1144,18 @@ falcon = APIHarness(client_id=CLIENT_ID,
 BODY = {
     "resources": [
         {
-            "parent_id": "string"
+            "parent_id": "string",
+            "parent_type": "string"
         }
     ]
 }
 
-response = falcon.command("CreateCSPMGCPAccount", body=BODY)
+response = falcon.command("CreateDiscoverCloudGCPAccount", body=BODY)
 
 print(response)
 ```
+
+> Back to [Table of Contents](#table-of-contents)
 
 ### DiscoverCloudAzureDownloadCertificate
 Returns JSON object(s) that contain the base64 encoded certificate for a service principal.
@@ -969,6 +1178,7 @@ Returns JSON object(s) that contain the base64 encoded certificate for a service
 | __parameters__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _dictionary_ | Full query string parameters payload in JSON format. |
 | __refresh__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _boolean_ | Force a refresh of the certificate. Defaults to `False`. |
 | __tenant_id__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ or _list of strings_ | The Azure Client ID to generate script for. Defaults to the most recently registered tenant. |
+| __years_valid__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-No-inactive)<BR/><img width="20"> | body | _integer_ | Years the certificate should be valid. Only used when `refresh` is set to _True_. |
 
 #### Usage
 
@@ -982,7 +1192,10 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.azure_download_certificate(refresh=boolean, tenant_id="string")
+response = falcon.azure_download_certificate(refresh=boolean,
+                                             tenant_id="string",
+                                             years_valid=integer
+                                             )
 
 print(response)
 ```
@@ -997,7 +1210,10 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.DiscoverCloudAzureDownloadCertificate(refresh=boolean, tenant_id="string")
+response = falcon.DiscoverCloudAzureDownloadCertificate(refresh=boolean,
+                                                        tenant_id="string",
+                                                        years_valid=integer
+                                                        )
 
 print(response)
 ```
@@ -1012,16 +1228,97 @@ falcon = APIHarness(client_id=CLIENT_ID,
                     client_secret=CLIENT_SECRET
                     )
 
-response = falcon.command("DiscoverCloudAzureDownloadCertificate", refresh=boolean, tenant_id="string")
+response = falcon.command("DiscoverCloudAzureDownloadCertificate",
+                          refresh=boolean,
+                          tenant_id="string",
+                          years_valid=integer
+                          )
 
 print(response)
 ```
 
-### GetCSPMGCPUserScriptsAttachment
+> Back to [Table of Contents](#table-of-contents)
+
+### GetDiscoverCloudAzureTenantIDs
+Return available tenant ids for discover for cloud
+
+#### PEP8 method name
+*get_azure_tenant_ids*
+
+#### Endpoint
+| Method | Route |
+| :-: | :-- |
+| ![GET](https://img.shields.io/badge/-GET-green) | `/cloud-connect-azure/entities/tenant-id/v1` |
+
+#### Content-Type
+- Produces: _application/json_
+
+#### Keyword Arguments
+No keywords or arguments accepted.
+
+#### Usage
+
+##### Service class example (PEP8 syntax)
+
+```python
+from falconpy import D4CRegistration
+
+# Do not hardcode API credentials!
+falcon = D4CRegistration(client_id=CLIENT_ID,
+                         client_secret=CLIENT_SECRET
+                         )
+
+response = falcon.get_azure_tenant_ids()
+
+print(response)
+```
+
+##### Service class example (Operation ID syntax)
+
+```python
+from falconpy import D4CRegistration
+
+# Do not hardcode API credentials!
+falcon = D4CRegistration(client_id=CLIENT_ID,
+                         client_secret=CLIENT_SECRET
+                         )
+
+response = falcon.GetDiscoverCloudAzureTenantIDs()
+
+print(response)
+```
+
+##### Uber class example
+
+```python
+from falconpy import APIHarness
+
+# Do not hardcode API credentials!
+falcon = APIHarness(client_id=CLIENT_ID,
+                    client_secret=CLIENT_SECRET
+                    )
+
+response = falcon.command("GetDiscoverCloudAzureTenantIDs")
+
+print(response)
+```
+
+> Back to [Table of Contents](#table-of-contents)
+
+<a name="GetCSPMGCPUserScriptsAttachment"><!-- Legacy OpID Redirect -->
+
+### GetDiscoverCloudGCPUserScriptsAttachment
 Return a script for customer to run in their cloud environment to grant us access to their GCP environment as a downloadable attachment
 
 #### PEP8 method name
 *get_gcp_user_scripts_attachment*
+
+#### Deprecated ID
+This operation ID has recently been changed. The PEP8 method name remains unaffected by this update.
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID for this operation whenever possible.
+
+- Legacy Operation ID: `GetCSPMGCPUserScriptsAttachment`
 
 #### Endpoint
 | Method | Route |
@@ -1061,7 +1358,7 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.GetCSPMGCPUserScriptsAttachment()
+response = falcon.GetDiscoverCloudGCPUserScriptsAttachment()
 
 print(response)
 ```
@@ -1076,16 +1373,27 @@ falcon = APIHarness(client_id=CLIENT_ID,
                     client_secret=CLIENT_SECRET
                     )
 
-response = falcon.command("GetCSPMGCPUserScriptsAttachment")
+response = falcon.command("GetDiscoverCloudCPUserScriptsAttachment")
 
 print(response)
 ```
 
-### GetCSPMGCPUserScripts
+> Back to [Table of Contents](#table-of-contents)
+
+<a name="GetCSPMGCPUserScripts"><!-- Legacy OpID Redirect -->
+
+### GetDiscoverCloudGCPUserScripts
 Return a script for customer to run in their cloud environment to grant us access to their GCP environment.
 
 #### PEP8 method name
 *get_gcp_user_scripts*
+
+#### Deprecated ID
+This operation ID has recently been changed. The PEP8 method name remains unaffected by this update.
+
+> FalconPy supports deprecated IDs and method names via aliases. Developers should consider moving code to leverage the updated ID for this operation whenever possible.
+
+- Legacy Operation ID: `GetCSPMGCPUserScripts`
 
 #### Endpoint
 | Method | Route |
@@ -1097,7 +1405,9 @@ Return a script for customer to run in their cloud environment to grant us acces
 - Produces: _application/json_
 
 #### Keyword Arguments
-No keywords or arguments are accepted.
+| Name | Service | Uber | Type  | Data type | Description |
+| :---- | :---: | :---: | :---- | :-------- | :---------- |
+| __parent_type__ | <img width="20"><BR/>![Service Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | <img width="20"><BR/>![Uber Class Support](https://img.shields.io/badge/-Yes-green)<BR/><img width="20"> | query | _string_ | GCP Hierarchy Parent Type. (`Folder`, `Organization` or `Project`). |
 
 #### Usage
 
@@ -1111,7 +1421,7 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.get_gcp_user_scripts()
+response = falcon.get_gcp_user_scripts(parent_type="string")
 
 print(response)
 ```
@@ -1126,7 +1436,7 @@ falcon = D4CRegistration(client_id=CLIENT_ID,
                          client_secret=CLIENT_SECRET
                          )
 
-response = falcon.GetCSPMGCPUserScripts()
+response = falcon.GetDiscoverCloudGCPUserScripts(parent_type="string")
 
 print(response)
 ```
@@ -1141,10 +1451,12 @@ falcon = APIHarness(client_id=CLIENT_ID,
                     client_secret=CLIENT_SECRET
                     )
 
-response = falcon.command("GetCSPMGCPUserScripts")
+response = falcon.command("GetDiscoverCloudGCPUserScripts", parent_type="string")
 
 print(response)
 ```
+
+> Back to [Table of Contents](#table-of-contents)
 
 ### GetHorizonD4CScripts
 Returns static install scripts for Horizon.
@@ -1227,3 +1539,5 @@ response = falcon.command("GetHorizonD4CScripts",
 print(response)
 ```
 
+
+> Back to [Table of Contents](#table-of-contents)
