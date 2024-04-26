@@ -699,10 +699,7 @@
 | <a href='Kubernetes-Protection#readdeploymentsbydaterangecount' title='ReadDeploymentsByDateRangeCount'>ReadDeploymentsByDateRangeCount</a> | Retrieve deployments by date range counts |
 | <a href='Kubernetes-Protection#readdeploymentcount' title='ReadDeploymentCount'>ReadDeploymentCount</a> | Retrieve deployment counts |
 | <a href='Kubernetes-Protection#readclusterenrichment' title='ReadClusterEnrichment'>ReadClusterEnrichment</a> | Retrieve cluster enrichment data |
-<!--| <a href='Kubernetes-Protection#readcontainerenrichment' title='ReadContainerEnrichment'>ReadContainerEnrichment</a> | Retrieve container enrichment data |
-| <a href='Kubernetes-Protection#readdeploymentenrichment' title='ReadDeploymentEnrichment'>ReadDeploymentEnrichment</a> | Retrieve deployment enrichment data |-->
 | <a href='Kubernetes-Protection#readnodeenrichment' title='ReadNodeEnrichment'>ReadNodeEnrichment</a> | Retrieve node enrichment data |
-<!--| <a href='Kubernetes-Protection#readpodenrichment' title='ReadPodEnrichment'>ReadPodEnrichment</a> | Retrieve pod enrichment data |-->
 | <a href='Kubernetes-Protection#readdistinctcontainerimagecount' title='ReadDistinctContainerImageCount'>ReadDistinctContainerImageCount</a> | Retrieve count of distinct images running on containers |
 | <a href='Kubernetes-Protection#readcontainerimagesbymostused' title='ReadContainerImagesByMostUsed'>ReadContainerImagesByMostUsed</a> | Bucket container by image-digest |
 | <a href='Kubernetes-Protection#readkubernetesiombydaterange' title='ReadKubernetesIomByDateRange'>ReadKubernetesIomByDateRange</a> | Returns the count of Kubernetes IOMs by the date. by default it's for 7 days. |
