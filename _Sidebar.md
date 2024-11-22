@@ -20,8 +20,10 @@
 * __Service Collections__
     + [Alerts](Alerts)
     + [API Integrations](API-Integrations)
+    + [Certificate Based Exclusions](Certificate-Based-Exclusions)
     + [Cloud Connect AWS](Cloud-Connect-AWS) <small>_(deprecated)_</small>
     + [Cloud Snapshots](Cloud-Snapshots)
+    + [Compliance Assessments](Compliance-Assessments)
     + [Configuration Assessment](Configuration-Assessment)
     + [Configuration Assessment Evaluation Logic](Configuration-Assessment-Evaluation-Logic)
     + [Container Alerts](Container-Alerts)
@@ -48,6 +50,7 @@
     + [Firewall Policies](Firewall-Policies)
     + [Foundry LogScale](Foundry-LogScale)
     + [Host Group](Host-Group)
+    + [Host Migration](Host-Migration)
     + [Hosts](Hosts)
     + [Identity Protection](Identity-Protection)
     + [Image Assessment Policies](Image-Assessment-Policies)
@@ -69,6 +72,7 @@
     + [Prevention Policy](Prevention-Policy)
     + [Quarantine](Quarantine)
     + [Quick Scan](Quick-Scan)
+    + [Quick Scan Pro](Quick-Scan-Pro)
     + [Real Time Response](Real-Time-Response)
     + [Real Time Response Admin](Real-Time-Response-Admin)
     + [Real Time Response Audit](Real-Time-Response-Audit)
