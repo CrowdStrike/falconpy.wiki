@@ -75,7 +75,10 @@
 | <a href='Certificate-Based-Exclusions#cb_exclusions_update_v1' title='cb_exclusions_update_v1'>cb_exclusions_update_v1</a> | [Certificate Based Exclusions](Certificate-Based-Exclusions) | Updates existing Certificate Based Exclusions |
 | <a href='Certificate-Based-Exclusions#cb_exclusions_query_v1' title='cb_exclusions_query_v1'>cb_exclusions_query_v1</a> | [Certificate Based Exclusions](Certificate-Based-Exclusions) | Search for cert-based exclusions. |
 | <a href='Certificate-Based-Exclusions#certificates_get_v1' title='certificates_get_v1'>certificates_get_v1</a> | [Certificate Based Exclusions](Certificate-Based-Exclusions) | Retrieves certificate signing information for a file |
+| <a href='Discover#combined_applications' title='combined_applications'>combined_applications</a> | [Discover](Discover) | Search for applications in your environment by providing a [FQL](Falcon-Query-Language) (Falcon Query Language) filter and paging details. Returns details on applications which match the filter criteria. |
+| <a href='Container-Images#combinedbaseimages' title='CombinedBaseImages'>CombinedBaseImages</a> | [Container Images](Container-Images) | Retrieve base images identified by the provided filter criteria |
 | <a href='ThreatGraph#combined_edges_get' title='combined_edges_get'>combined_edges_get</a> | [ThreatGraph](ThreatGraph) | Retrieve edges for a given vertex id.  One edge type must be specified |
+| <a href='Discover#combined_hosts' title='combined_hosts'>combined_hosts</a> | [Discover](Discover) | Search for assets in your environment by providing a [FQL](Falcon-Query-Language) (Falcon Query Language) filter and paging details. Returns details on assets which match the filter criteria. |
 | <a href='Container-Images#combinedimagebyvulnerabilitycount' title='CombinedImageByVulnerabilityCount'>CombinedImageByVulnerabilityCount</a> | [Container Images](Container-Images) | Retrieve top x images with the most vulnerabilities |
 | <a href='Container-Images#combinedimagedetail' title='CombinedImageDetail'>CombinedImageDetail</a> | [Container Images](Container-Images) | Retrieve image entities identified by the provided filter criteria |
 | <a href='Container-Images#combinedimageissuessummary' title='CombinedImageIssuesSummary'>CombinedImageIssuesSummary</a> | [Container Images](Container-Images) | Retrieve image issues summary such as Image detections, Runtime detections, Policies, vulnerabilities |
@@ -96,6 +99,7 @@
 | <a href='Recon#createactionsv1' title='CreateActionsV1'>CreateActionsV1</a> | [Recon](Recon) | Create actions for a monitoring rule. Accepts a list of actions that will be attached to the monitoring rule. |
 | <a href='Kubernetes-Protection#createawsaccount' title='CreateAWSAccount'>CreateAWSAccount</a> | [Kubernetes Protection](Kubernetes-Protection) | Creates a new AWS account in our system for a customer and generates the installation script |
 | <a href='Kubernetes-Protection#createazuresubscription' title='CreateAzureSubscription'>CreateAzureSubscription</a> | [Kubernetes Protection](Kubernetes-Protection) | Creates a new Azure Subscription in our system |
+| <a href='Container-Images#createbaseimagesentities' title='CreateBaseImagesEntities'>CreateBaseImagesEntities</a> | [Container Images](Container-Images) | Creates base images using the provided details |
 | <a href='Message-Center#createcase' title='CreateCase'>CreateCase</a> | [Message Center](Message-Center) | create a new case |
 | <a href='Message-Center#createcasev2' title='CreateCaseV2'>CreateCaseV2</a> | [Message Center](Message-Center) | create a new case |
 | <a href='MSSP#createcidgroups' title='createCIDGroups'>createCIDGroups</a> | [MSSP (Flight Control)](MSSP) | Create new CID groups. Name is a required field but description is an optional field. Maximum 500 CID groups allowed. |
@@ -107,9 +111,12 @@
 | <a href='Cloud-Snapshots#createdeploymententity' title='CreateDeploymentEntity'>CreateDeploymentEntity</a> | [Cloud Snapshots](Cloud-Snapshots) | Launch a snapshot scan for a given cloud asset. |
 | <a href='Device-Control-Policies#createdevicecontrolpolicies' title='createDeviceControlPolicies'>createDeviceControlPolicies</a> | [Device Control Policies](Device-Control-Policies) | Create Device Control Policies by specifying details about the policy to create |
 | <a href='D4C-Registration#creatediscovercloudazureaccount' title='CreateDiscoverCloudAzureAccount'>CreateDiscoverCloudAzureAccount</a> | [D4C Registration](D4C-Registration) | Creates a new account in our system for a customer and generates a script for them to run in their cloud environment to grant us access. |
+| <a href='ASPM#createexecutornode' title='CreateExecutorNode'>CreateExecutorNode</a> | [ASPM](ASPM) | Create a new relay node |
 | <a href='Recon#createexportjobsv1' title='CreateExportJobsV1'>CreateExportJobsV1</a> | [Recon](Recon) | Launch asynchronous export job. Use the job ID to poll the status of the job using GET /entities/exports/v1. |
 | <a href='Firewall-Policies#createfirewallpolicies' title='createFirewallPolicies'>createFirewallPolicies</a> | [Firewall Policies](Firewall-Policies) | Create Firewall Policies by specifying details about the policy to create |
 | <a href='Host-Group#createhostgroups' title='createHostGroups'>createHostGroups</a> | [Host Group](Host-Group) | Create Host Groups by specifying details about the group to create |
+| <a href='ASPM#createintegration' title='CreateIntegration'>CreateIntegration</a> | [ASPM](ASPM) | Create a new integration |
+| <a href='ASPM#createintegrationtask' title='CreateIntegrationTask'>CreateIntegrationTask</a> | [ASPM](ASPM) | Create new integration task. |
 | <a href='IOA-Exclusions#createioaexclusionsv1' title='createIOAExclusionsV1'>createIOAExclusionsV1</a> | [IOA Exclusions](IOA-Exclusions) | Create the IOA exclusions |
 | <a href='Host-Migration#createmigrationv1' title='CreateMigrationV1'>CreateMigrationV1</a> | [Host Migration](Host-Migration) | Create a device migration job. |
 | <a href='ML-Exclusions#createmlexclusionsv1' title='createMLExclusionsV1'>createMLExclusionsV1</a> | [ML Exclusions](ML-Exclusions) | Create the ML exclusions |
@@ -139,7 +146,9 @@
 | <a href='Incidents#crowdscore' title='CrowdScore'>CrowdScore</a> | [Incidents](Incidents) | Query environment wide CrowdScore and return the entity data |
 | <a href='Installation-Tokens#customer_settings_read' title='customer_settings_read'>customer_settings_read</a> | [Installation Tokens](Installation-Tokens) | Check current installation token settings. |
 | <a href='Installation-Tokens-Settings#customer_settings_update' title='customer_settings_update'>customer_settings_update</a> | [Installation Tokens Settings](Installation-Tokens-Settings) | Update installation token settings. |
+| <a href='Exposure-Management#delete_external_assets' title='delete_external_assets'>delete_external_assets</a> | [Exposure Management](Exposure-Management) | Delete multiple external assets. |
 | <a href='Firewall-Management#delete_network_locations' title='delete_network_locations'>delete_network_locations</a> | [Firewall Management](Firewall-Management) | Delete network location entities by ID. |
+| <a href='Identity-Protection#delete_policy_rules' title='delete_policy_rules'>delete_policy_rules</a> | [Identity Protection](Identity-Protection) | Delete policy rules. |
 | <a href='Firewall-Management#delete_rule_groups' title='delete_rule_groups'>delete_rule_groups</a> | [Firewall Management](Firewall-Management) | Delete rule group entities by ID |
 | <a href='Custom-IOA#delete_rule_groupsmixin0' title='delete_rule_groupsMixin0'>delete_rule_groupsMixin0</a> | [Custom IOA](Custom-IOA) | Delete rule groups by ID. |
 | <a href='Custom-IOA#delete_rules' title='delete_rules'>delete_rules</a> | [Custom IOA](Custom-IOA) | Delete rules from a rule group by ID. |
@@ -148,6 +157,7 @@
 | <a href='Cloud-Connect-AWS#deleteawsaccounts' title='DeleteAWSAccounts'>DeleteAWSAccounts</a> | [Cloud Connect AWS](Cloud-Connect-AWS) | Delete a set of AWS Accounts by specifying their IDs |
 | <a href='Kubernetes-Protection#deleteawsaccountsmixin0' title='DeleteAWSAccountsMixin0'>DeleteAWSAccountsMixin0</a> | [Kubernetes Protection](Kubernetes-Protection) | Delete AWS accounts. |
 | <a href='Kubernetes-Protection#deleteazuresubscription' title='DeleteAzureSubscription'>DeleteAzureSubscription</a> | [Kubernetes Protection](Kubernetes-Protection) | Deletes a new Azure Subscription in our system |
+| <a href='Container-Images#deletebaseimages' title='DeleteBaseImages'>DeleteBaseImages</a> | [Container Images](Container-Images) | Deletes base images by base image UUID |
 | <a href='MSSP#deletecidgroupmembers' title='deleteCIDGroupMembers'>deleteCIDGroupMembers</a> | [MSSP (Flight Control)](MSSP) | Deprecated : Please use DELETE /entities/cid-group-members/v2. Delete CID group members. |
 | <a href='MSSP#deletecidgroupmembersv2' title='deleteCIDGroupMembersV2'>deleteCIDGroupMembersV2</a> | [MSSP (Flight Control)](MSSP) | Delete CID group members. Prevents removal of a cid group a cid group if it is only part of one cid group. |
 | <a href='MSSP#deletecidgroups' title='deleteCIDGroups'>deleteCIDGroups</a> | [MSSP (Flight Control)](MSSP) | Delete CID groups by ID. |
@@ -160,13 +170,17 @@
 | <a href='Device-Control-Policies#deletedevicecontrolpolicies' title='deleteDeviceControlPolicies'>deleteDeviceControlPolicies</a> | [Device Control Policies](Device-Control-Policies) | Delete a set of Device Control Policies by specifying their IDs |
 | <a href='MSSP#deletedroles' title='deletedRoles'>deletedRoles</a> | [MSSP (Flight Control)](MSSP) | Delete links or additional roles between user groups and CID groups. User group ID and CID group ID have to be specified in request. Only specified roles are removed if specified in request payload, else association between User Group and CID group is dissolved completely (if no roles specified). |
 | <a href='Recon#deleteexportjobsv1' title='DeleteExportJobsV1'>DeleteExportJobsV1</a> | [Recon](Recon) | Delete export jobs (and their associated file(s)) based on their IDs. |
+| <a href='ASPM#deleteexecutornode' title='DeleteExecutorNode'>DeleteExecutorNode</a> | [ASPM](ASPM) | Delete a relay node |
 | <a href='Quick-Scan-Pro#deletefile' title='DeleteFile'>DeleteFile</a> | [Quick Scan Pro](Quick-Scan-Pro) | Deletes file by its sha256 identifier. |
 | <a href='Firewall-Policies#deletefirewallpolicies' title='deleteFirewallPolicies'>deleteFirewallPolicies</a> | [Firewall Policies](Firewall-Policies) | Delete a set of Firewall Policies by specifying their IDs |
 | <a href='Host-Group#deletehostgroups' title='deleteHostGroups'>deleteHostGroups</a> | [Host Group](Host-Group) | Delete a set of Host Groups by specifying their IDs |
+| <a href='ASPM#deleteintegration' title='DeleteIntegration'>DeleteIntegration</a> | [ASPM](ASPM) | Delete an existing integration by its ID |
+| <a href='ASPM#deleteintegrationtask' title='DeleteIntegrationTask'>DeleteIntegrationTask</a> | [ASPM](ASPM) | Delete an existing integration task by its ID |
 | <a href='IOA-Exclusions#deleteioaexclusionsv1' title='deleteIOAExclusionsV1'>deleteIOAExclusionsV1</a> | [IOA Exclusions](IOA-Exclusions) | Delete the IOA exclusions by id |
 | <a href='ML-Exclusions#deletemlexclusionsv1' title='deleteMLExclusionsV1'>deleteMLExclusionsV1</a> | [ML Exclusions](ML-Exclusions) | Delete the ML exclusions by id |
 | <a href='Recon#deletenotificationsv1' title='DeleteNotificationsV1'>DeleteNotificationsV1</a> | [Recon](Recon) | Delete notifications based on IDs. Notifications cannot be recovered after they are deleted. |
 | <a href='Custom-Storage#deleteobject' title='DeleteObject'>DeleteObject</a> | [Custom Storage](Custom-Storage) | Delete the specified object |
+| <a href="Custom-Storage#deleteversionedobject" title="DeleteVersionedObject">DeleteVersionedObject</a> | [Custom Storage](Custom-Storage) | Delete the specified versioned object. |
 | <a href='Filevantage#deletepolicies' title='deletePolicies'>deletePolicies</a> | [Filevantage](Filevantage) | Deletes 1 or more policies. |
 | <a href='Image-Assessment-Policies#deletepolicy' title='DeletePolicy'>DeletePolicy</a> | [Image Assessment Policies](Image-Assessment-Policies) | Delete Image Assessment Policy by policy UUID |
 | <a href='Image-Assessment-Policies#deletepolicygroup' title='DeletePolicyGroup'>DeletePolicyGroup</a> | [Image Assessment Policies](Image-Assessment-Policies) | Delete Image Assessment Policy Group entities |
@@ -183,6 +197,7 @@
 | <a href='Filevantage#deletescheduledexclusions' title='deleteScheduledExclusions'>deleteScheduledExclusions</a> | [Filevantage](Filevantage) | Deletes 1 or more scheduled exclusions from the provided policy id. |
 | <a href='Sensor-Update-Policies#deletesensorupdatepolicies' title='deleteSensorUpdatePolicies'>deleteSensorUpdatePolicies</a> | [Sensor Update Policy](Sensor-Update-Policy) | Delete a set of Sensor Update Policies by specifying their IDs |
 | <a href='Sensor-Visibility-Exclusions#deletesensorvisibilityexclusionsv1' title='deleteSensorVisibilityExclusionsV1'>deleteSensorVisibilityExclusionsV1</a> | [Sensor Visibility Exclusions](Sensor-Visibility-Exclusions) | Delete the sensor visibility exclusions by id |
+| <a href='ASPM#deletetags' title='DeleteTags'>DeleteTags</a> | [ASPM](ASPM) | Remove existing tags |
 | <a href='User-Management#deleteuser' title='DeleteUser'>DeleteUser</a> | [User Management](User-Management) | Deprecated : Please use DELETE /user-management/entities/users/v1. Delete a user permanently |
 | <a href='MSSP#deleteusergroupmembers' title='deleteUserGroupMembers'>deleteUserGroupMembers</a> | [MSSP (Flight Control)](MSSP) | Delete user group members entry. |
 | <a href='MSSP#deleteusergroups' title='deleteUserGroups'>deleteUserGroups</a> | [MSSP (Flight Control)](MSSP) | Delete user groups by ID. |
@@ -190,6 +205,7 @@
 | <a href='Iocs#devicescount' title='DevicesCount'>DevicesCount</a> | [IOCs](IOCs) | Number of hosts in your customer account that have observed a given custom IOC |
 | <a href='Iocs#devicesranon' title='DevicesRanOn'>DevicesRanOn</a> | [IOCs](IOCs) | Find hosts that have observed a given custom IOC. For details about those hosts, use GET /devices/entities/devices/v1 |
 | <a href='D4C-Registration#discovercloudazuredownloadcertificate' title='DiscoverCloudAzureDownloadCertificate'>DiscoverCloudAzureDownloadCertificate</a> | [D4C Registration](D4C-Registration) | Returns JSON object(s) that contain the base64 encoded certificate for a service principal. |
+| <a href='Downloads#downloadfile' title='DownloadFile'>DownloadFile</a> | [Downloads](Downloads) | Retrieve a pre-signed URL for the requested file. |
 | <a href='Sensor-Download#downloadsensorinstallerbyid' title='DownloadSensorInstallerById'>DownloadSensorInstallerById</a> | [Sensor Download](Sensor-Download) | Download sensor installer by SHA256 ID |
 | <a href='Sensor-Download#downloadsensorinstallerbyidv2' title='DownloadSensorInstallerByIdV2'>DownloadSensorInstallerByIdV2</a> | [Sensor Download](Sensor-Download) | Download sensor installer by SHA256 ID |
 | <a href='Hosts#entities_perform_action' title='entities_perform_action'>entities_perform_action</a> | [Hosts](Hosts) | Performs the specified action on the provided group IDs. |
@@ -197,7 +213,10 @@
 | <a href='ThreatGraph#entities_vertices_get' title='entities_vertices_get'>entities_vertices_get</a> | [ThreatGraph](ThreatGraph) | Retrieve metadata for a given vertex ID |
 | <a href='ThreatGraph#entities_vertices_getv2' title='entities_vertices_getv2'>entities_vertices_getv2</a> | [ThreatGraph](ThreatGraph) | Retrieve metadata for a given vertex ID |
 | <a href='User-Management#entitiesrolesv1' title='entitiesRolesV1'>entitiesRolesV1</a> | [User Management](User-Management) | Get info about a role |
+| <a href='Downloads#enumeratefile' title='EnumerateFile'>EnumerateFile</a> | [Downloads](Downloads) | Enumerate a list of files available for CID. |
 | <a href='API-Integrations#executecommand' title='ExecuteCommand'>ExecuteCommand</a> | [API Integrations](API-Integrations) | Execute a command. |
+| <a href='API-Integrations#executecommandproxy' title='ExecuteCommandProxy'>ExecuteCommandProxy</a> | [API Integrations](API-Integrations) | Execute a command and proxy the response directly. |
+| <a href='ASPM#executequery' title='ExecuteQuery'>ExecuteQuery</a> | [ASPM](ASPM) | Execute a query. The syntax used is identical to that of the query page. |
 | <a href='Compliance-Assessments#extaggregateclusterassessments' title='extAggregateClusterAssessments'>extAggregateClusterAssessments</a> | [Compliance Assessments](Compliance-Assessments) | Get the assessments for each cluster. |
 | <a href='Compliance-Assessments#extaggregatefailedcontainersbyrulespath' title='extAggregateFailedContainersByRulesPath'>extAggregateFailedContainersByRulesPath</a> | [Compliance Assessments](Compliance-Assessments) | Get the containers grouped into rules on which they failed. |
 | <a href='Compliance-Assessments#extaggregatefailedcontainerscountbyseverity' title='extAggregateFailedContainersCountBySeverity'>extAggregateFailedContainersCountBySeverity</a> | [Compliance Assessments](Compliance-Assessments) | Get the failed containers count grouped into severity levels. |
@@ -221,9 +240,11 @@
 | <a href='Kubernetes-Protection#findcontainerscountaffectedbyzerodayvulnerabilities' title='FindContainersCountAffectedByZeroDayVulnerabilities'>FindContainersCountAffectedByZeroDayVulnerabilities</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve containers count affected by zero day vulnerabilities |
 | <a href='Discover#get_accounts' title='get_accounts'>get_accounts</a> | [Discover](Discover) | Get details on accounts by providing one or more IDs. |
 | <a href='Discover#get_applications' title='get_applications'>get_applications</a> | [Discover](Discover) | Get details on applications by providing one or more IDs. |
+| <a href='DataScanner#get_data_scanner_tasks' title='get_data_scanner_tasks'>get_data_scanner_tasks</a> | [DataScanner](DataScanner) | Retrieve pending tasks. |
 | <a href='Firewall-Management#get_events' title='get_events'>get_events</a> | [Firewall Management](Firewall-Management) | Get events entities by ID and optionally version |
 | <a href='Firewall-Management#get_firewall_fields' title='get_firewall_fields'>get_firewall_fields</a> | [Firewall Management](Firewall-Management) | Get the firewall field specifications by ID |
 | <a href='Discover#get_hosts' title='get_hosts'>get_hosts</a> | [Discover](Discover) | Get details on assets by providing one or more IDs. |
+| <a href='DataScanner#get_image_registry_credentials' title='get_image_registry_credentials'>get_image_registry_credentials</a> | [DataScanner](DataScanner) | Retrieves image registry credentials. |
 | <a href='Discover-Iot#get_iot_hosts' title='get_iot_hosts'>get_iot_hosts</a> | [Discover](Discover) | Get details on IoT assets by providing one or more IDs. |
 | <a href='Discover#get_logins' title='get_logins'>get_logins</a> | [Discover](Discover) | Get details on logins by providing one or more IDs. |
 | <a href='ODS#get_malicious_files_by_ids' title='get_malicious_files_by_ids'>get_malicious_files_by_ids</a> | [ODS](Ods) | Get malicious files by ids. |
@@ -233,6 +254,8 @@
 | <a href='Firewall-Management#get_platforms' title='get_platforms'>get_platforms</a> | [Firewall Management](Firewall-Management) | Get platforms by ID, e.g., windows or mac or droid |
 | <a href='Custom-IOA#get_platformsmixin0' title='get_platformsMixin0'>get_platformsMixin0</a> | [Custom IOA](Custom-IOA) | Get platforms by ID. |
 | <a href='Firewall-Management#get_policy_containers' title='get_policy_containers'>get_policy_containers</a> | [Firewall Management](Firewall-Management) | Get policy container entities by policy ID |
+| <a href='Identity-Protection#get_policy_rules' title='get_policy_rules'>get_policy_rules</a> | [Identity Protection](Identity-Protection) | Get policy rules. |
+| <a href='Identity-Protection#get_policy_rules_query' title='get_policy_rules_query'>get_policy_rules_query</a> | [Identity Protection](Identity-Protection) | Query policy rule IDs. |
 | <a href='Firewall-Management#get_rule_groups' title='get_rule_groups'>get_rule_groups</a> | [Firewall Management](Firewall-Management) | Get rule group entities by ID. These groups do not contain their rule entites, just the rule IDs in precedence order. |
 | <a href='Custom-IOA#get_rule_groupsmixin0' title='get_rule_groupsMixin0'>get_rule_groupsMixin0</a> | [Custom IOA](Custom-IOA) | Get rule groups by ID. |
 | <a href='Custom-IOA#get_rule_types' title='get_rule_types'>get_rule_types</a> | [Custom IOA](Custom-IOA) | Get rule types by ID. |
@@ -281,6 +304,7 @@
 | <a href='CSPM-Registration#getconfigurationdetections' title='GetConfigurationDetections'>GetConfigurationDetections</a> | [CSPM Registration](CSPM-Registration) | Get list of active misconfigurations |
 | <a href='FileVantage#getcontents' title='getContents'>getContents</a> | [FileVantage](FileVantage) | Retrieves the content captured for the provided change ID. |
 | <a href='Falcon-Container#getcredentials' title='GetCredentials'>GetCredentials</a> | [Falcon Container](Falcon-Container) | Gets the registry credentials |
+| <a href='Cloud-Snapshots#getcredentialsiac' title='GetCredentialsIAC'>GetCredentialsIAC</a> | [Cloud Snapshots](Cloud-Snapshots) | Retrieve the registry credentials (external endpoint). |
 | <a href='Provision#getcredentialsmixin0' title='GetCredentialsMixin0'>GetCredentialsMixin0</a> | [Provision](Provision) | Gets the registry credentials |
 | <a href='CSPM-Registration#getcspmawsaccount' title='GetCSPMAwsAccount'>GetCSPMAwsAccount</a> | [CSPM Registration](CSPM-Registration) | Returns information about the current status of an AWS account. |
 | <a href='CSPM-Registration#getcspmawsaccountscriptsattachment' title='GetCSPMAwsAccountScriptsAttachment'>GetCSPMAwsAccountScriptsAttachment</a> | [CSPM Registration](CSPM-Registration) | Return a script for customer to run in their cloud environment to grant us access to their AWS environment as a downloadable attachment. |
@@ -305,6 +329,7 @@
 | <a href='D4C-Registration#getd4cgcpserviceaccountsext' title='GetD4CGCPServiceAccountsExt'>GetD4CGCPServiceAccountsExt</a> | [D4C Registration](D4C-Registration) | Returns the service account id and client email for external clients. |
 | <a href='D4C-Registration#getd4cgcpuserscriptsattachment' title='GetD4CGCPUserScriptsAttachment'>GetD4CGCPUserScriptsAttachment</a> | [D4C Registration](D4C-Registration) | Return a script for customer to run in their cloud environment to grant us access to their GCP environment as a downloadable attachment |
 | <a href='Device-Control-Policies#getdefaultdevicecontrolpolicies' title='getDefaultDeviceControlPolicies'>getDefaultDeviceControlPolicies</a> | [Device Control Policies](Device-Control-Policies) | Retrieve the configuration for a Default Device Control Policy |
+| <a href='Delivery-Settings#getdeliverysettings' title='GetDeliverySettings'>GetDeliverySettings</a> | [Delivery Settings](Delivery-Settings) | Get Delivery Settings. |
 | <a href='Detects#getdetectsummaries' title='GetDetectSummaries'>GetDetectSummaries</a> | [Detects](Detects) | View information about detections |
 | <a href='Device-Control-Policies#getdevicecontrolpolicies' title='getDeviceControlPolicies'>getDeviceControlPolicies</a> | [Device Control Policies](Device-Control-Policies) | Retrieve a set of Device Control Policies by specifying their IDs |
 | <a href='Falcon-Complete-Dashboard#getdevicecountcollectionqueriesbyfilter' title='GetDeviceCountCollectionQueriesByFilter'>GetDeviceCountCollectionQueriesByFilter</a> | [Falcon Complete Dashboard](Falcon-Complete-Dashboard) | Retrieve device count collection Ids that match the provided FQL filter, criteria with scrolling enabled |
@@ -314,6 +339,7 @@
 | <a href='D4C-Registration#getdiscovercloudazureuserscripts' title='GetDiscoverCloudAzureUserScripts'>GetDiscoverCloudAzureUserScripts</a> | [D4C Registration](D4C-Registration) | Return a script for customer to run in their cloud environment to grant us access to their Azure environment |
 | <a href='D4C-Registration#getdiscovercloudazureuserscriptsattachment' title='GetDiscoverCloudAzureUserScriptsAttachment'>GetDiscoverCloudAzureUserScriptsAttachment</a> | [D4C Registration](D4C-Registration) | Return a script for customer to run in their cloud environment to grant us access to their Azure environment as a downloadable attachment |
 | <a href='Drift-Indicators#getdriftindicatorsvaluesbydate' title='GetDriftIndicatorsValuesByDate'>GetDriftIndicatorsValuesByDate</a> | [Drift Indicators](Drift-Indicators) | Returns the count of Drift Indicators by the date. by default it's for 7 days. |
+| <a href='ASPM#getexecutornodes' title='GetExecutorNodes'>GetExecutorNodes</a> | [ASPM](ASPM) | Get all the relay nodes |
 | <a href='Spotlight-Evaluation-Logic#getevaluationlogic' title='getEvaluationLogic'>getEvaluationLogic</a> | [Spotlight Evaluation Logic](Spotlight-Evaluation-Logic) | Get details on evaluation logic items by providing one or more IDs. |
 | <a href='Configuration-Assessment-Evaluation-Logic#getevaluationlogicmixin0' title='getEvaluationLogicMixin0'>getEvaluationLogicMixin0</a> | [Configuration Assessment Evaluation Logic](Configuration-Assessment-Evaluation-Logic) | Get details on evaluation logic items by providing one or more finding IDs. |
 | <a href='Tailored-Intelligence#geteventsbody' title='GetEventsBody'>GetEventsBody</a> | [Tailored Intelligence](Tailored-Intelligence) | Get event body for the provided event ID |
@@ -329,6 +355,9 @@
 | <a href='Host-Migration#gethostmigrationsv1' title='GetHostMigrationsV1'>GetHostMigrationsV1</a> | [Host Migration](Host-Migration) | Get host migration details. |
 | <a href='Incidents#getincidents' title='GetIncidents'>GetIncidents</a> | [Incidents](Incidents) | Get details on incidents by providing incident IDs |
 | <a href='Ioc#getindicatorsreport' title='GetIndicatorsReport'>GetIndicatorsReport</a> | [IOC](IOC) | Launch an indicators report creation job |
+| <a href='ASPM#getintegrations' title='GetIntegrations'>GetIntegrations</a> | [ASPM](ASPM) | Get a list of all the integrations |
+| <a href='ASPM#getintegrationtasks' title='GetIntegrationTasks'>GetIntegrationTasks</a> | [ASPM](ASPM) | Get all the integration tasks |
+| <a href='ASPM#getintegrationtypes' title='GetIntegrationTypes'>GetIntegrationTypes</a> | [ASPM](ASPM) | Get all the integration types |
 | <a href='Intel#getintelactorentities' title='GetIntelActorEntities'>GetIntelActorEntities</a> | [Intel](Intel) | Retrieve specific actors using their actor IDs. |
 | <a href='Intel#getintelindicatorentities' title='GetIntelIndicatorEntities'>GetIntelIndicatorEntities</a> | [Intel](Intel) | Retrieve specific indicators using their indicator IDs. |
 | <a href='Intel#getintelreportentities' title='GetIntelReportEntities'>GetIntelReportEntities</a> | [Intel](Intel) | Retrieve specific reports using their report IDs. |
@@ -358,7 +387,9 @@
 | <a href='Recon#getnotificationstranslatedv1' title='GetNotificationsTranslatedV1'>GetNotificationsTranslatedV1</a> | [Recon](Recon) | Get notifications based on their IDs. IDs can be retrieved using the GET /queries/notifications/v1 endpoint. This endpoint will return translated notification content. The only target language available is English. |
 | <a href='Recon#getnotificationsv1' title='GetNotificationsV1'>GetNotificationsV1</a> | [Recon](Recon) | Get notifications based on their IDs. IDs can be retrieved using the GET /queries/notifications/v1 endpoint. |
 | <a href='Custom-Storage#getobject' title='GetObject'>GetObject</a> | [Custom Storage](Custom-Storage) | Get the bytes for the specified object |
+| <a href="Custom-Storage#getversionedobject" title="GetVersionedObject">GetVersionedObject</a> | [Custom Storage](Custom-Storage) | Get the bytes for the specified object. |
 | <a href='Custom-Storage#getobjectmetadata' title='GetObjectMetadata'>GetObjectMetadata</a> | [Custom Storage](Custom-Storage) | Get the metadata for the specified object |
+| <a href="Custom-Storage#getversionedobjectmetadata" title="GetVersionedObjectMetadata">GetVersionedObjectMetadata</a> | [Custom Storage](Custom-Storage) | Get the metadata for the specified object. |
 | <a href='Hosts#getonlinestate_v1' title='GetOnlineState_V1'>GetOnlineState_V1</a> | [Hosts](Hosts) | Get the online status for one or more hosts by specifying each host’s unique ID. <BR/><BR/>Successful requests return an HTTP 200 response and the status for each host identified by a `state` of `online`, `offline`, or `unknown` for each host, identified by host `id`.<BR/><BR/>Make a `GET` request to `/devices/queries/devices/v1` to get a list of host IDs. |
 | <a href='Filevantage#getpolicies' title='getPolicies'>getPolicies</a> | [Filevantage](Filevantage) | Retrieves the configuration for 1 or more policies. |
 | <a href='Prevention-Policies#getpreventionpolicies' title='getPreventionPolicies'>getPreventionPolicies</a> | [Prevention Policy](Prevention-Policy) | Retrieve a set of Prevention Policies by specifying their IDs |
@@ -396,10 +427,14 @@
 | <a href='Sensor-Download#getsensorinstallersentitiesv2' title='GetSensorInstallersEntitiesV2'>GetSensorInstallersEntitiesV2</a> | [Sensor Download](Sensor-Download) | Get sensor installer details by provided SHA256 IDs |
 | <a href='Sensor-Update-Policies#getsensorupdatepolicies' title='getSensorUpdatePolicies'>getSensorUpdatePolicies</a> | [Sensor Update Policy](Sensor-Update-Policy) | Retrieve a set of Sensor Update Policies by specifying their IDs |
 | <a href='Sensor-Update-Policies#getsensorupdatepoliciesv2' title='getSensorUpdatePoliciesV2'>getSensorUpdatePoliciesV2</a> | [Sensor Update Policy](Sensor-Update-Policy) | Retrieve a set of Sensor Update Policies with additional support for uninstall protection by specifying their IDs |
+| <a href='Sensor-Usage#getsensorusageweekly' title='GetSensorUsageWeekly'>GetSensorUsageWeekly</a> | [Sensor Usage](Sensor-Usage) | Fetches weekly average. Each data point represents the average of how many unique AIDs were seen per week for the previous 28 days. |
 | <a href='Sensor-Visibility-Exclusions#getsensorvisibilityexclusionsv1' title='getSensorVisibilityExclusionsV1'>getSensorVisibilityExclusionsV1</a> | [Sensor Visibility Exclusions](Sensor-Visibility-Exclusions) | Get a set of Sensor Visibility Exclusions by specifying their IDs |
+| <a href='ASPM#getservicescount' title='GetServicesCount'>GetServicesCount</a> | [ASPM](ASPM) | Get the total amount of existing services |
+| <a href='ASPM#getserviceviolationtypes' title='GetServiceViolationTypes'>GetServiceViolationTypes</a> | [ASPM](ASPM) | Get the different types of violation |
 | <a href='Kubernetes-Protection#getstaticscripts' title='GetStaticScripts'>GetStaticScripts</a> | [Kubernetes Protection](Kubernetes-Protection) | Gets static bash scripts that are used during registration |
 | <a href='Falconx-Sandbox#getsubmissions' title='GetSubmissions'>GetSubmissions</a> | [Falcon Intelligence Sandbox](Falconx-Sandbox) | Check the status of a sandbox analysis. Time required for analysis varies but is usually less than 15 minutes. |
 | <a href='Falconx-Sandbox#getsummaryreports' title='GetSummaryReports'>GetSummaryReports</a> | [Falcon Intelligence Sandbox](Falconx-Sandbox) | Get a short summary version of a sandbox report. |
+| <a href='ASPM#gettags' title='GetTags'>GetTags</a> | [ASPM](ASPM) | Get all tags |
 | <a href='MSSP#getusergroupmembersbyid' title='getUserGroupMembersByID'>getUserGroupMembersByID</a> | [MSSP (Flight Control)](MSSP) | Deprecated : Please use GET /mssp/entities/user-group-members/v2. Get user group members by user group ID. |
 | <a href='MSSP#getusergroupmembersbyidv2' title='getUserGroupMembersByIDV2'>getUserGroupMembersByIDV2</a> | [MSSP (Flight Control)](MSSP) | Get user group members by user group ID. |
 | <a href='MSSP#getusergroupsbyid' title='getUserGroupsByID'>getUserGroupsByID</a> | [MSSP (Flight Control)](MSSP) | Deprecated : Please use GET /entities/user-groups/v2. Get user groups by ID. |
@@ -409,6 +444,7 @@
 | <a href='Spotlight-Vulnerabilities#getvulnerabilities' title='getVulnerabilities'>getVulnerabilities</a> | [Spotlight Vulnerabilities](Spotlight-Vulnerabilities) | Get details on vulnerabilities by providing one or more IDs |
 | <a href='User-Management#grantuserroleids' title='GrantUserRoleIds'>GrantUserRoleIds</a> | [User Management](User-Management) | Deprecated : Please use POST /user-management/entities/user-role-actions/v1. Assign one or more roles to a user |
 | <a href='Kubernetes-Protection#groupcontainersbymanaged' title='GroupContainersByManaged'>GroupContainersByManaged</a> | [Kubernetes Protection](Kubernetes-Protection) | Group the containers by Managed |
+| <a href='DataScanner#handle' title='handle'>handle</a> | [DataScanner](DataScanner) | Produces the input message into the corresponding Kafka topic. |
 | <a href='Filevantage#highvolumequerychanges' title='highVolumeQueryChanges'>highVolumeQueryChanges</a> | [Filevantage](Filevantage) | Returns 1 or more change ids |
 | <a href='Host-Migration#hostmigrationsactionsv1' title='HostMigrationsActionsV1'>HostMigrationsActionsV1</a> | [Host Migration](Host-Migration) | Perform an action on host migrations. |
 | <a href='Host-Migration#hostmigrationaggregatesv1' title='HostMigrationAggregatesV1'>HostMigrationAggregatesV1</a> | [Host Migration](Host-Migration) | Get host migration aggregates as specified via json in request body. |
@@ -429,6 +465,7 @@
 | <a href='Event-Streams#listavailablestreamsoauth2' title='listAvailableStreamsOAuth2'>listAvailableStreamsOAuth2</a> | [Event Streams](Event-Streams) | Discover all event streams in your environment |
 | <a href='Kubernetes-Protection#listazureaccounts' title='ListAzureAccounts'>ListAzureAccounts</a> | [Kubernetes Protection](Kubernetes-Protection) | Provides the azure subscriptions registered to Kubernetes Protection |
 | <a href='Custom-Storage#listobjects' title='ListObjects'>ListObjects</a> | [Custom Storage](Custom-Storage) | List the object keys in the specified collection in alphabetical order |
+| <a href="Custom-Storage#listobjectsbyversion" title="ListObjectsByVersion">ListObjectsByVersion</a> | [Custom Storage](Custom-Storage) | List the object keys in the specified collection in alphabetical order. |
 | <a href='Foundry-Logscale#listreposv1' title='ListReposV1'>ListReposV1</a> | [Foundry Logscale](Foundry-Logscale) | Lists available repositories and views |
 | <a href='Foundry-Logscale#listviewv1' title='ListViewV1'>ListViewV1</a> | [Foundry Logscale](Foundry-Logscale) | List views |
 | <a href='Host-Migration#migrationsactionsv1' title='MigrationsActionsV1'>MigrationsActionsV1</a> | [Host Migration](Host-Migration) | Perform an action on a migration job. |
@@ -449,8 +486,10 @@
 | <a href='Response-Policies#performrtresponsepoliciesaction' title='performRTResponsePoliciesAction'>performRTResponsePoliciesAction</a> | [Response Policies](Response-Policies) | Perform the specified action on the Response Policies specified in the request |
 | <a href='Sensor-Update-Policies#performsensorupdatepoliciesaction' title='performSensorUpdatePoliciesAction'>performSensorUpdatePoliciesAction</a> | [Sensor Update Policy](Sensor-Update-Policy) | Perform the specified action on the Sensor Update Policies specified in the request |
 | <a href='Ioc#platform_query_v1' title='platform_query_v1'>platform_query_v1</a> | [IOC](IOC) | Query Platforms. |
+| <a href='Identity-Protection#post_policy_rules' title='post_policy_rules'>post_policy_rules</a> | [Identity Protection](Identity-Protection) | Create policy rules. |
 | <a href='Alerts#postaggregatesalertsv1' title='PostAggregatesAlertsV1'>PostAggregatesAlertsV1</a> | [Alerts](Alerts) | retrieves aggregate values for Alerts across all CIDs |
 | <a href='Alerts#postaggregatesalertsv2' title='PostAggregatesAlertsV2'>PostAggregatesAlertsV2</a> | [Alerts](Alerts) | retrieves aggregate values for Alerts across all CIDs |
+| <a href='Delivery-Settings#postdeliverysettings' title='PostDeliverySettings'>PostDeliverySettings</a> | [Delivery Settings](Delivery-Settings) | Create Delivery Settings. |
 | <a href='Hosts#postdevicedetailsv2' title='PostDeviceDetailsV2'>PostDeviceDetailsV2</a> | [Hosts](Hosts) | Get details on one or more hosts by providing host IDs in a POST body.  Supports up to a maximum 5000 IDs. |
 | <a href='Alerts#postentitiesalertsv1' title='PostEntitiesAlertsV1'>PostEntitiesAlertsV1</a> | [Alerts](Alerts) | retrieves all Alerts given their ids |
 | <a href='Alerts#postentitiesalertsv2' title='PostEntitiesAlertsV2'>PostEntitiesAlertsV2</a> | [Alerts](Alerts) | retrieves all Alerts given their composite ids |
@@ -463,6 +502,7 @@
 | <a href='Iocs#processesranon' title='ProcessesRanOn'>ProcessesRanOn</a> | [IOCs](IOCs) | Search for processes associated with a custom IOC |
 | <a href='Cloud-Connect-AWS#provisionawsaccounts' title='ProvisionAWSAccounts'>ProvisionAWSAccounts</a> | [Cloud Connect AWS](Cloud-Connect-AWS) | Provision AWS Accounts by specifying details about the accounts to provision |
 | <a href='Custom-Storage#putobject' title='PutObject'>PutObject</a> | [Custom Storage](Custom-Storage) | Put the specified new object at the given key or overwrite an existing object at the given key |
+| <a href="Custom-Storage#putobjectbyversion" title="PutObjectByVersion">PutObjectByVersion</a> | [Custom Storage](Custom-Storage) | Put the specified new object at the given key or overwrite an existing object at the given key. |
 | <a href='ThreatGraph#queries_edgetypes_get' title='queries_edgetypes_get'>queries_edgetypes_get</a> | [ThreatGraph](ThreatGraph) | Show all available edge types |
 | <a href='User-Management#queriesrolesv1' title='queriesRolesV1'>queriesRolesV1</a> | [User Management](User-Management) | Show role IDs for all roles available in your customer account. For more information on each role, provide the role ID to `/user-management/entities/roles/v1`. |
 | <a href='Discover#query_accounts' title='query_accounts'>query_accounts</a> | [Discover](Discover) | Search for accounts in your environment by providing an FQL (Falcon Query Language) filter and paging details. Returns a set of account IDs which match the filter criteria. |
@@ -595,6 +635,7 @@
 | <a href='Kubernetes-Protection#readcontainercount' title='ReadContainerCount'>ReadContainerCount</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve container counts |
 | <a href='Kubernetes-Protection#readcontainercountbyregistry' title='ReadContainerCountByRegistry'>ReadContainerCountByRegistry</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve top container image registries |
 | <a href='Kubernetes-Protection#readcontainerimagedetectionscountbydate' title='ReadContainerImageDetectionsCountByDate'>ReadContainerImageDetectionsCountByDate</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve count of image assessment detections on running containers over a period of time |
+| <a href='Kubernetes-Protection#readcontainerenrichment' title='ReadContainerEnrichment'>ReadContainerEnrichment</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve container enrichment data |
 | <a href='Kubernetes-Protection#readcontainerimagesbymostused' title='ReadContainerImagesByMostUsed'>ReadContainerImagesByMostUsed</a> | [Kubernetes Protection](Kubernetes-Protection) | Bucket container by image-digest |
 | <a href='Kubernetes-Protection#readcontainerimagesbystate' title='ReadContainerImagesByState'>ReadContainerImagesByState</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve count of image states running on containers |
 | <a href='Kubernetes-Protection#readcontainersbydaterangecount' title='ReadContainersByDateRangeCount'>ReadContainersByDateRangeCount</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve containers by date range counts |
@@ -603,6 +644,7 @@
 | <a href='Kubernetes-Protection#readdeploymentcombined' title='ReadDeploymentCombined'>ReadDeploymentCombined</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve kubernetes deployments identified by the provided filter criteria |
 | <a href='Cloud-Snapshots#readdeploymentscombined' title='ReadDeploymentsCombined'>ReadDeploymentsCombined</a> | [Cloud Snapshots](Cloud-Snapshots) | Search for snapshot jobs identified by the provided filter. |
 | <a href='Kubernetes-Protection#readdeploymentcount' title='ReadDeploymentCount'>ReadDeploymentCount</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve deployment counts |
+| <a href='Kubernetes-Protection#readdeploymentenrichment' title='ReadDeploymentEnrichment'>ReadDeploymentEnrichment</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve deployment enrichment data |
 | <a href='Cloud-Snapshots#readdeploymentsentities' title='ReadDeploymentsEntities'>ReadDeploymentsEntities</a> | [Cloud Snapshots](Cloud-Snapshots) | Retrieve snapshot jobs identified by the provided IDs. |
 | <a href='Kubernetes-Protection#readdeploymentsbydaterangecount' title='ReadDeploymentsByDateRangeCount'>ReadDeploymentsByDateRangeCount</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve deployments by date range counts |
 | <a href='Container-Detections#readdetections' title='ReadDetections'>ReadDetections</a> | [Container Detections](Container-Detections) | Retrieve image assessment detection entities identified by the provided filter criteria |
@@ -611,10 +653,13 @@
 | <a href='Container-Detections#readdetectionscountbytype' title='ReadDetectionsCountByType'>ReadDetectionsCountByType</a> | [Container Detections](Container-Detections) | Aggregate counts of detections by detection type |
 | <a href='Kubernetes-Protection#readdistinctcontainerimagecount' title='ReadDistinctContainerImageCount'>ReadDistinctContainerImageCount</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve count of distinct images running on containers |
 | <a href='Drift-Indicators#readdriftindicatorscount' title='ReadDriftIndicatorsCount'>ReadDriftIndicatorsCount</a> | [Drift Indicators](Drift-Indicators) | Returns the total count of Drift indicators over a time period |
+| <a href='Drift-Indicators#readdriftindicatorentities' title='ReadDriftIndicatorEntities'>ReadDriftIndicatorEntities</a> | [Drift Indicators](Drift-Indicators) | Retrieve Drift Indicator entities identified by the provided IDs |
 | <a href='Falcon-Container-Cli#readimagevulnerabilities' title='ReadImageVulnerabilities'>ReadImageVulnerabilities</a> | [Falcon Container Cli](Falcon-Container-Cli) | Retrieve known vulnerabilities for the provided image |
 | <a href='Kubernetes-Protection#readkubernetesiombydaterange' title='ReadKubernetesIomByDateRange'>ReadKubernetesIomByDateRange</a> | [Kubernetes Protection](Kubernetes-Protection) | Returns the count of Kubernetes IOMs by the date. by default it's for 7 days. |
 | <a href='Kubernetes-Protection#readkubernetesiomcount' title='ReadKubernetesIomCount'>ReadKubernetesIomCount</a> | [Kubernetes Protection](Kubernetes-Protection) | Returns the total count of Kubernetes IOMs over the past seven days |
 | <a href='Kubernetes-Protection#readkubernetesiomentities' title='ReadKubernetesIomEntities'>ReadKubernetesIomEntities</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve Kubernetes IOM entities identified by the provided IDs |
+| <a href='Kubernetes-Protection#readnamespacecount' title='ReadNamespaceCount'>ReadNamespaceCount</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve namespace counts |
+| <a href='Kubernetes-Protection#readnamespacesbydaterangecount' title='ReadNamespacesByDateRangeCount'>ReadNamespacesByDateRangeCount</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve namespaces by date range counts |
 | <a href='Kubernetes-Protection#readnodecombined' title='ReadNodeCombined'>ReadNodeCombined</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve kubernetes nodes identified by the provided filter criteria |
 | <a href='Kubernetes-Protection#readnodecount' title='ReadNodeCount'>ReadNodeCount</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve node counts |
 | <a href='Kubernetes-Protection#readnodeenrichment' title='ReadNodeEnrichment'>ReadNodeEnrichment</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve node enrichment data |
@@ -626,6 +671,7 @@
 | <a href='Container-Packages#readpackagescombined' title='ReadPackagesCombined'>ReadPackagesCombined</a> | [Container Packages](Container-Packages) | Retrieve packages identified by the provided filter criteria |
 | <a href='Container-Packages#readpackagescombinedexport' title='ReadPackagesCombinedExport'>ReadPackagesCombinedExport</a> | [Container Packages](Container-Packages) | Retrieve packages identified by the provided filter criteria for the purpose of export |
 | <a href='Container-Packages#readpackagescountbyzeroday' title='ReadPackagesCountByZeroDay'>ReadPackagesCountByZeroDay</a> | [Container Packages](Container-Packages) | Retrieve packages count affected by zero day vulnerabilities |
+| <a href='Kubernetes-Protection#readpodenrichment' title='ReadPodEnrichment'>ReadPodEnrichment</a> | [Kubernetes Protection](Kubernetes-Protection) | Retrieve pod enrichment data |
 | <a href='Image-Assessment-Policies#readpolicies' title='ReadPolicies'>ReadPolicies</a> | [Image Assessment Policies](Image-Assessment-Policies) | Get all Image Assessment policies |
 | <a href='Image-Assessment-Policies#readpolicyexclusions' title='ReadPolicyExclusions'>ReadPolicyExclusions</a> | [Image Assessment Policies](Image-Assessment-Policies) | Retrieve Image Assessment Policy Exclusion entities |
 | <a href='Image-Assessment-Policies#readpolicygroups' title='ReadPolicyGroups'>ReadPolicyGroups</a> | [Image Assessment Policies](Image-Assessment-Policies) | Retrieve Image Assessment Policy Group entities |
@@ -694,6 +740,7 @@
 | <a href='Real-Time-Response#rtr_pulsesession' title='RTR_PulseSession'>RTR_PulseSession</a> | [Real Time Response](Real-Time-Response) | Refresh a session timeout on a single host. |
 | <a href='Real-Time-Response-Admin#rtr_updatescripts' title='RTR_UpdateScripts'>RTR_UpdateScripts</a> | [Real Time Response Admin](Real-Time-Response-Admin) | Upload a new scripts to replace an existing one. |
 | <a href='Real-Time-Response-Audit#rtrauditsessions' title='RTRAuditSessions'>RTRAuditSessions</a> | [Real Time Response Audit](Real-Time-Response-Audit) | Get all the RTR sessions created for a customer in a specified duration |
+| <a href='ASPM#runintegrationtask' title='RunIntegrationTask'>RunIntegrationTask</a> | [ASPM](ASPM) | Run an integration task by its ID |
 | <a href='Quick-Scan#scansamples' title='ScanSamples'>ScanSamples</a> | [Quick Scan](Quick-Scan) | Submit a volume of files for ml scanning. Time required for analysis increases with the number of samples in a volume but usually it should take less than 1 minute |
 | <a href='ODS#schedule_scan' title='schedule_scan'>schedule_scan</a> | [ODS](Ods) | Create ODS scan and start or schedule scan for the given scan request. |
 | <a href='Scheduled-Reports#scheduled_reports_get' title='scheduled_reports_get'>scheduled_reports_get</a> | [Scheduled Reports](Scheduled-Reports) | Retrieve scheduled reports for the provided report IDs. |
@@ -707,6 +754,9 @@
 | <a href='Drift-Indicators#searchdriftindicators' title='SearchDriftIndicators'>SearchDriftIndicators</a> | [Drift Indicators](Drift-Indicators) | Retrieve all drift indicators that match the given query |
 | <a href='Kubernetes-Protection#searchkubernetesioms' title='SearchKubernetesIoms'>SearchKubernetesIoms</a> | [Kubernetes Protection](Kubernetes-Protection) | Search Kubernetes IOMs by the provided search criteria. this endpoint returns a list of Kubernetes IOM UUIDs matching the query |
 | <a href='Custom-Storage#searchobjects' title='SearchObjects'>SearchObjects</a> | [Custom Storage](Custom-Storage) | Search for objects that match the specified filter criteria (returns metadata, not actual objects) |
+| <a href="Custom-Storage#searchobjectsbyversion" title="SearchObjectsByVersion">SearchObjectsByVersion</a> | [Custom Storage](Custom-Storage) | Search for objects that match the specified filter criteria (returns metadata, not actual objects). |
+| <a href='ASPM#servicenowgetdeployments' title='ServiceNowGetDeployments'>ServiceNowGetDeployments</a> | [ASPM](ASPM) | Get ServiceNow deployments. |
+| <a href='ASPM#servicenowgetservices' title='ServiceNowGetServices'>ServiceNowGetServices</a> | [ASPM](ASPM) | Get ServiceNow services. |
 | <a href='Device-Control-Policies#setdevicecontrolpoliciesprecedence' title='setDeviceControlPoliciesPrecedence'>setDeviceControlPoliciesPrecedence</a> | [Device Control Policies](Device-Control-Policies) | Sets the precedence of Device Control Policies based on the order of IDs specified in the request. The first ID specified will have the highest precedence and the last ID specified will have the lowest. You must specify all non-Default Policies for a platform when updating precedence |
 | <a href='Firewall-Policies#setfirewallpoliciesprecedence' title='setFirewallPoliciesPrecedence'>setFirewallPoliciesPrecedence</a> | [Firewall Policies](Firewall-Policies) | Sets the precedence of Firewall Policies based on the order of IDs specified in the request. The first ID specified will have the highest precedence and the last ID specified will have the lowest. You must specify all non-Default Policies for a platform when updating precedence |
 | <a href='Prevention-Policies#setpreventionpoliciesprecedence' title='setPreventionPoliciesPrecedence'>setPreventionPoliciesPrecedence</a> | [Prevention Policy](Prevention-Policy) | Sets the precedence of Prevention Policies based on the order of IDs specified in the request. The first ID specified will have the highest precedence and the last ID specified will have the lowest. You must specify all non-Default Policies for a platform when updating precedence |
@@ -727,6 +777,7 @@
 | <a href='Firewall-Management#update_network_locations_precedence' title='update_network_locations_precedence'>update_network_locations_precedence</a> | [Firewall Management](Firewall-Management) | Updates the network locations precedence according to the list of ids provided. |
 | <a href='Firewall-Management#update_policy_container' title='update_policy_container'>update_policy_container</a> | [Firewall Management](Firewall-Management) | Update an identified policy container, including local logging functionality. |
 | <a href='Firewall-Management#update_policy_container_v1' title='update_policy_container_v1'>update_policy_container_v1</a> | [Firewall Management](Firewall-Management) | Update an identified policy container. WARNING: This endpoint is deprecated in favor of v2, using this endpoint could disable your local logging setting. |
+| <a href='DataScanner#update_data_scanner_tasks' title='update_data_scanner_tasks'>update_data_scanner_tasks</a> | [DataScanner](DataScanner) | Reports back on task status. |
 | <a href='Firewall-Management#update_rule_group' title='update_rule_group'>update_rule_group</a> | [Firewall Management](Firewall-Management) | Update name, description, or enabled status of a rule group, or create, edit, delete, or reorder rules |
 | <a href='Firewall-Management#update_rule_group_validation' title='update_rule_group_validation'>update_rule_group_validation</a> | [Firewall Management](Firewall-Management) | Validates the request of updating name, description, or enabled status of a rule group, or create, edit, delete, or reorder rules |
 | <a href='Custom-IOA#update_rule_groupmixin0' title='update_rule_groupMixin0'>update_rule_groupMixin0</a> | [Custom IOA](Custom-IOA) | Update a rule group. The following properties can be modified: name, description, enabled. |
@@ -748,9 +799,12 @@
 | <a href='Device-Control-Policies#updatedevicecontrolpolicies' title='updateDeviceControlPolicies'>updateDeviceControlPolicies</a> | [Device Control Policies](Device-Control-Policies) | Update Device Control Policies by specifying the ID of the policy and details to update |
 | <a href='Hosts#updatedevicetags' title='UpdateDeviceTags'>UpdateDeviceTags</a> | [Hosts](Hosts) | Append or remove one or more Falcon Grouping Tags on one or more hosts.  Tags must be of the form FalconGroupingTags/ |
 | <a href='D4C-Registration#updatediscovercloudazureaccountclientid' title='UpdateDiscoverCloudAzureAccountClientID'>UpdateDiscoverCloudAzureAccountClientID</a> | [D4C Registration](D4C-Registration) | Update an Azure service account in our system by with the user-created client_id created with the public key we've provided |
+| <a href='ASPM#updateexecutornode' title='UpdateExecutorNode'>UpdateExecutorNode</a> | [ASPM](ASPM) | Update an existing relay node |
 | <a href='Firewall-Policies#updatefirewallpolicies' title='updateFirewallPolicies'>updateFirewallPolicies</a> | [Firewall Policies](Firewall-Policies) | Update Firewall Policies by specifying the ID of the policy and details to update |
 | <a href='Host-Group#updatehostgroups' title='updateHostGroups'>updateHostGroups</a> | [Host Group](Host-Group) | Update Host Groups by specifying the ID of the group and details to update |
 | <a href='IOA-Exclusions#updateioaexclusionsv1' title='updateIOAExclusionsV1'>updateIOAExclusionsV1</a> | [IOA Exclusions](IOA-Exclusions) | Update the IOA exclusions |
+| <a href='ASPM#updateintegration' title='UpdateIntegration'>UpdateIntegration</a> | [ASPM](ASPM) | Update an existing integration by its ID |
+| <a href='ASPM#updateintegrationtask' title='UpdateIntegrationTask'>UpdateIntegrationTask</a> | [ASPM](ASPM) | Update an existing integration task by its ID |
 | <a href='ML-Exclusions#updatemlexclusionsv1' title='updateMLExclusionsV1'>updateMLExclusionsV1</a> | [ML Exclusions](ML-Exclusions) | Update the ML exclusions |
 | <a href='Recon#updatenotificationsv1' title='UpdateNotificationsV1'>UpdateNotificationsV1</a> | [Recon](Recon) | Update notification status or assignee. Accepts bulk requests |
 | <a href='Filevantage#updatepolicies' title='updatePolicies'>updatePolicies</a> | [Filevantage](Filevantage) | Updates the general information of the provided policy. |
@@ -781,6 +835,8 @@
 | <a href='Falconx-Sandbox#uploadsamplev2' title='UploadSampleV2'>UploadSampleV2</a> | [Falcon Intelligence Sandbox](Falconx-Sandbox) | Upload a file for sandbox analysis. After uploading, use `/falconx/entities/submissions/v1` to start analyzing the file. |
 | <a href='Sample-Uploads#uploadsamplev3' title='UploadSampleV3'>UploadSampleV3</a> | [Sample Uploads](Sample-Uploads) | Upload a file for further cloud analysis. After uploading, call the specific analysis API endpoint. |
 | <a href='Firewall-Management#upsert_network_locations' title='upsert_network_locations'>upsert_network_locations</a> | [Firewall Management](Firewall-Management) | Updates the network locations provided, and return the ID. |
+| <a href='ASPM#upsertbusinessapplications' title='UpsertBusinessApplications'>UpsertBusinessApplications</a> | [ASPM](ASPM) | Create or Update Business Applications |
+| <a href='ASPM#upserttags' title='UpsertTags'>UpsertTags</a> | [ASPM](ASPM) | Create new or update existing tag. You can update unique tags table or regular tags table. |
 | <a href='User-Management#useractionv1' title='userActionV1'>userActionV1</a> | [User Management](User-Management) | Apply actions to one or more User. Available action names: reset_2fa, reset_password. User UUIDs can be provided in `ids` param as part of request payload. |
 | <a href='User-Management#userrolesactionv1' title='userRolesActionV1'>userRolesActionV1</a> | [User Management](User-Management) | Grant or Revoke one or more role(s) to a user against a CID. User UUID, CID and Role ID(s) can be provided in request payload. Available Action(s) : grant, revoke |
 | <a href='CSPM-Registration#validatecspmgcpserviceaccountext' title='ValidateCSPMGCPServiceAccountExt'>ValidateCSPMGCPServiceAccountExt</a> | [CSPM Registration](CSPM-Registration) | Validates credentials for a service account |

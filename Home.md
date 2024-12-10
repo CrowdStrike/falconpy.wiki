@@ -33,6 +33,7 @@ There are currently 71 Service Classes defined that provide an interface to indi
 | :---- | :--- | :--- |
 | Alerts | [Alerts](Alerts) | CrowdStrike Falcon Alerts |
 | API Integrations | [APIIntegrations](API-Integrations) | CrowdStrike Falcon API Integrations |
+| ASPM | [ASPM](ASPM) | CrowdStrike Falcon ASPM |
 | Certificate Based Exclusions | [CertificateBasedExclusions](Certificate-Based-Exclusions) | CrowdStrike Falcon Certificate Based Exclusions |
 | Cloud Connect AWS <BR/>![Deprecated](https://img.shields.io/badge/-deprecated-red) | [CloudConnectAWS](Cloud-Connect-Aws) <BR/>![Deprecated](https://img.shields.io/badge/-deprecated-red) | CrowdStrike Falcon Discover for Cloud and Containers (AWS) |
 | Cloud Snapshots | [Cloud Snapshots](Cloud-Snapshots) | CrowdStrike Falcon Horizon Cloud Snapshots |
@@ -48,9 +49,12 @@ There are currently 71 Service Classes defined that provide an interface to indi
 | Custom IOA | [CustomIOA](Custom-IOA) | CrowdStrike Falcon Custom Indicators of Attack |
 | Custom Storage | [CustomStorage](Custom-Storage) | CrowdStrike Falcon Custom Storage |
 | D4C Registration <BR/>![Deprecated](https://img.shields.io/badge/-deprecated-red) | [D4CRegistration](D4C-Registration) <BR/>![Deprecated](https://img.shields.io/badge/-deprecated-red) | CrowdStrike Falcon Discover for Cloud and Containers (Azure / GCP) |
+| DataScanner | [DataScanner](DataScanner) | CrowdStrike Falcon DataScanner |
+| Delivery Settings | [Delivery Settings](Delivery-Settings) | CrowdStrike Falcon Delivery Settings |
 | Detects | [Detects](Detects) | CrowdStrike Falcon Detections |
 | Device Control Policies | [DeviceControlPolicies](device-control-policies) | CrowdStrike Falcon Device Control |
 | Discover | [Discover](Discover) | CrowdStrike Falcon Discover |
+| Downloads | [Downloads](Downloads) | CrowdStrike Falcon Downloads |
 | Drift Indicators | [DriftIndicators](Drift-Indicators) | CrowdStrike Falcon Drift Indicators |
 | Event Streams | [EventStreams](Event-Streams) | CrowdStrike Falcon Event Streams |
 | Exposure Management | [ExposureManagement](Exposure-Management) | CrowdStrike Falcon Exposure Management |
@@ -96,6 +100,7 @@ There are currently 71 Service Classes defined that provide an interface to indi
 | Scheduled Reports | [ScheduledReports](Scheduled-Reports) | CrowdStrike Falcon Scheduled Reports |
 | Sensor Download | [SensorDownload](Sensor-Download) | CrowdStrike Falcon Sensor Download |
 | Sensor Update Policy | [SensorUpdatePolicy](Sensor-Update-Policy) | CrowdStrike Falcon Sensor Policy Management |
+| Sensor Usage | [SensorUsage](Sensor-Usage) | CrowdStrike Sensor Usage |
 | Sensor Visibility Exclusions | [SensorVisibilityExclusions](Sensor-Visibility-Exclusions) | CrowdStrike Falcon Sensor Visibility Exclusions |
 | Spotlight Evaluation Logic | [SpotlightEvaluationLogic](Spotlight-Evaluation-Logic) | CrowdStrike Falcon Spotlight Evaluation Logic |
 | Spotlight Vulnerabilities | [SpotlightVulnerabilities](Spotlight-Vulnerabilities) | CrowdStrike Falcon Spotlight |

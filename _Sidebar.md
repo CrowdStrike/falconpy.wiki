@@ -20,6 +20,7 @@
 * __Service Collections__
     + [Alerts](Alerts)
     + [API Integrations](API-Integrations)
+    + [ASPM](ASPM)
     + [Certificate Based Exclusions](Certificate-Based-Exclusions)
     + [Cloud Connect AWS](Cloud-Connect-AWS) <small>_(deprecated)_</small>
     + [Cloud Snapshots](Cloud-Snapshots)
@@ -35,9 +36,12 @@
     + [Custom IOAs](Custom-IOA)
     + [Custom Storage](Custom-Storage)
     + [D4C Registration](D4C-Registration) <small>_(deprecated)_</small>
+    + [DataScanner](DataScanner)
+    + [Delivery Settings](Delivery-Settings)
     + [Detects](Detects)
     + [Device Control Policies](Device-Control-Policies)
     + [Discover](Discover)
+    + [Downloads](Downloads)
     + [Drift Indicators](Drift-Indicators)
     + [Event Streams](Event-Streams)
     + [Exposure Management](Exposure-Management)
@@ -83,6 +87,7 @@
     + [Scheduled Reports](Scheduled-Reports)
     + [Sensor Download](Sensor-Download)
     + [Sensor Update Policy](Sensor-Update-Policy)
+    + [Sensor Usage](Sensor-Usage)
     + [Sensor Visibility Exclusions](Sensor-Visibility-Exclusions)
     + [Spotlight Evaluation Logic](Spotlight-Evaluation-Logic)
     + [Spotlight Vulnerabilities](Spotlight-Vulnerabilities)
