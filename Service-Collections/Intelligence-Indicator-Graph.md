@@ -10,9 +10,9 @@
 ## Table of Contents
 | Operation ID | Description |
 | :--- | :--- |
-| <table><tr><td colspan='2'>__[GetIndicatorAggregates](#getindicatoraggregates)__</td></tr><tr><td>PEP8</td><td>[aggregate_indicators](#getindicatoraggregates)</td></tr></table> | Get indicator aggregates as specified via json in request body. |
-| <table><tr><td colspan='2'>__[LookupIndicators](#lookupindicators)__</td></tr><tr><td>PEP8</td><td>[lookup_indicators](#lookupindicators)</td></tr></table> | Get indicators based on their value. |
-| <table><tr><td colspan='2'>__[SearchIndicators](#searchindicators)__</td></tr><tr><td>PEP8</td><td>[search](#searchindicators)</td></tr></table> | Search indicators based on FQL filter. |
+| <table><tr><td colspan='2'>__[GetIndicatorAggregates](#getindicatoraggregates)__</td></tr><tr><td>PEP 8</td><td>[aggregate_indicators](#getindicatoraggregates)</td></tr></table> | Get indicator aggregates as specified via json in request body. |
+| <table><tr><td colspan='2'>__[LookupIndicators](#lookupindicators)__</td></tr><tr><td>PEP 8</td><td>[lookup_indicators](#lookupindicators)</td></tr></table> | Get indicators based on their value. |
+| <table><tr><td colspan='2'>__[SearchIndicators](#searchindicators)__</td></tr><tr><td>PEP 8</td><td>[search](#searchindicators)</td></tr></table> | Search indicators based on FQL filter. |
 
 #### Passing credentials
 > **WARNING**
@@ -43,7 +43,7 @@ Get indicator aggregates as specified via json in request body.
 #### Keyword Arguments
 | Name | Service  |  Uber  | Type  | Data type | Description |
 | :---- | :---: | :---: | :---- | :-------- | :---------- |
-| __body__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![Uber Class Support](https://img.shields.io/badge/-Yes-green) | body | _dictionary_ | Full body payload as a dictionary. Not required when using other keywords. |
+| __body__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![Uber Class Support](https://img.shields.io/badge/-Required-red) | body | _dictionary_ | Full body payload in JSON format |
 | __date_ranges__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![No Uber Class Support](https://img.shields.io/badge/-No-inactive) | body | _list of dictionaries_ | Applies to date_range aggregations. <BR/><BR/>Example:<BR/>[<BR/>&nbsp;&nbsp;{<BR/>&nbsp;&nbsp;&nbsp;&nbsp;"from": "2016-05-28T09:00:31Z",<BR/>&nbsp;&nbsp;&nbsp;&nbsp;"to": "2016-05-30T09:00:31Z"<BR/>&nbsp;&nbsp;},<BR/>&nbsp;&nbsp;{<BR/>&nbsp;&nbsp;&nbsp;&nbsp;"from": "2016-06-01T09:00:31Z",<BR/>&nbsp;&nbsp;&nbsp;&nbsp;"to": "2016-06-10T09:00:31Z"<BR/>&nbsp;&nbsp;}<BR/>]|
 | __exclude__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![No Uber Class Support](https://img.shields.io/badge/-No-inactive) | body | _string_ | Elements to exclude. |
 | __extended_bounds__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![No Uber Class Support](https://img.shields.io/badge/-No-inactive) | body | _dictionary_ | Extended aggregate boundaries. Contains `max` and `min` values as strings.<BR/></BR>Example: <BR/>&nbsp;&nbsp;{<BR/>&nbsp;&nbsp;&nbsp;&nbsp;"max": "string",<BR/>&nbsp;&nbsp;&nbsp;&nbsp;"min": "string"<br/>&nbsp;&nbsp;}<BR/> |
@@ -71,6 +71,7 @@ Get indicator aggregates as specified via json in request body.
 ```python
 from falconpy import IntelligenceIndicatorGraph
 
+# Do not hardcode API credentials!
 falcon = IntelligenceIndicatorGraph(client_id=CLIENT_ID,
                                     client_secret=CLIENT_SECRET
                                     )
@@ -115,6 +116,7 @@ print(response)
 ```python
 from falconpy import IntelligenceIndicatorGraph
 
+# Do not hardcode API credentials!
 falcon = IntelligenceIndicatorGraph(client_id=CLIENT_ID,
                                     client_secret=CLIENT_SECRET
                                     )
@@ -159,6 +161,7 @@ print(response)
 ```python
 from falconpy import APIHarnessV2
 
+# Do not hardcode API credentials!
 falcon = APIHarnessV2(client_id=CLIENT_ID,
                       client_secret=CLIENT_SECRET
                       )
@@ -207,6 +210,8 @@ response = falcon.command("GetIndicatorAggregates", body=body_payload)
 print(response)
 ```
 
+> Back to [Table of Contents](#table-of-contents)
+
 ### LookupIndicators
 Get indicators based on their value.
 
@@ -237,6 +242,7 @@ Get indicators based on their value.
 ```python
 from falconpy import IntelligenceIndicatorGraph
 
+# Do not hardcode API credentials!
 falcon = IntelligenceIndicatorGraph(client_id=CLIENT_ID,
                                     client_secret=CLIENT_SECRET
                                    )
@@ -249,6 +255,7 @@ print(response)
 ```python
 from falconpy import IntelligenceIndicatorGraph
 
+# Do not hardcode API credentials!
 falcon = IntelligenceIndicatorGraph(client_id=CLIENT_ID,
                                     client_secret=CLIENT_SECRET
                                    )
@@ -261,6 +268,7 @@ print(response)
 ```python
 from falconpy import APIHarnessV2
 
+# Do not hardcode API credentials!
 falcon = APIHarnessV2(client_id=CLIENT_ID,
                       client_secret=CLIENT_SECRET
                       )
@@ -272,6 +280,8 @@ body_payload = {
 response = falcon.command("LookupIndicators", body=body_payload)
 print(response)
 ```
+
+> Back to [Table of Contents](#table-of-contents)
 
 ### SearchIndicators
 Search indicators based on FQL filter.
@@ -294,7 +304,7 @@ Search indicators based on FQL filter.
 | Name | Service  |  Uber  | Type  | Data type | Description |
 | :---- | :---: | :---: | :---- | :-------- | :---------- |
 | __body__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![Uber Class Support](https://img.shields.io/badge/-Required-red) | body | _dictionary_ | Full body payload as JSON formatted dictionary. |
-| __filter__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![Uber Class Support](https://img.shields.io/badge/-No-inactive) | body | _string_ | FQL formatted filter. |
+| __filter__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![Uber Class Support](https://img.shields.io/badge/-No-inactive) | body | _string_ | FQL formatted filter. <BR/><BR/>Filter parameters include: Type, LastUpdated, KillChain, MaliciousConfidence, MaliciousConfidenceValidatedTime, FirstSeen, LastSeen, Adversaries.Name, Adversaries.Slug, Reports.Title, Reports.Slug, Threats.FamilyName, Vulnerabilities.CVE, Sectors.Name, FileDetails.SHA256, FileDetails.SHA1, FileDetails.MD5, DomainDetails.Detail, IPv4Details.IPv4, IPv6Details.IPv6, URLDetails.URL and others. |
 | __limit__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![Uber Class Support](https://img.shields.io/badge/-Yes-green) | query | _integer_ | Limit |
 | __offset__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![Uber Class Support](https://img.shields.io/badge/-Yes-green) | query | _string_ | Offset |
 | __parameters__ | ![Service Class Support](https://img.shields.io/badge/-Yes-green) | ![Uber Class Support](https://img.shields.io/badge/-Yes-green) | query | _dictionary_ | Full query parameters payload as a dictionary, not required when using other keywords. |
@@ -308,6 +318,7 @@ Search indicators based on FQL filter.
 ```python
 from falconpy import IntelligenceIndicatorGraph
 
+# Do not hardcode API credentials!
 falcon = IntelligenceIndicatorGraph(client_id=CLIENT_ID,
                                     client_secret=CLIENT_SECRET
                                     )
@@ -327,6 +338,7 @@ print(response)
 ```python
 from falconpy import IntelligenceIndicatorGraph
 
+# Do not hardcode API credentials!
 falcon = IntelligenceIndicatorGraph(client_id=CLIENT_ID,
                                     client_secret=CLIENT_SECRET
                                     )
@@ -349,6 +361,7 @@ print(response)
 ```python
 from falconpy import APIHarnessV2
 
+# Do not hardcode API credentials!
 falcon = APIHarnessV2(client_id=CLIENT_ID,
                       client_secret=CLIENT_SECRET
                       )
@@ -367,3 +380,5 @@ response = falcon.command("SearchIndicators", limit="string", offset="string", b
 
 print(response)
 ```
+
+> Back to [Table of Contents](#table-of-contents)
